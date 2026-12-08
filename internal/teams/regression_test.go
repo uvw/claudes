@@ -32,10 +32,11 @@ func TestRemoveDoesNotFollowAJunction(t *testing.T) {
 	if out, err := exec.Command("cmd", "/c", "mklink", "/J", filepath.Join(team, "link"), outside).CombinedOutput(); err != nil {
 		t.Fatalf("mklink: %v %s", err, out)
 	}
-	old := time.Now().Add(-30 * 24 * time.Hour)
-	os.Chtimes(team, old, old)
-	os.Chtimes(filepath.Join(team, "link"), old, old)
-	folders, err := st.Leftovers(map[string]bool{}, time.Now())
+	// Leftovers ages the directory by the junction's own time, which is just
+	// now, and os.Chtimes cannot change it because it follows the junction. A
+	// cutoff of time.Now can share its clock tick, so the cutoff is an hour
+	// ahead.
+	folders, err := st.Leftovers(map[string]bool{}, time.Now().Add(time.Hour))
 	if err != nil || len(folders) != 1 {
 		t.Fatalf("leftovers %v, err %v", folders, err)
 	}
