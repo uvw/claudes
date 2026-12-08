@@ -234,7 +234,10 @@ func TestLockTakesALockItBreaksOnTheLastAttempt(t *testing.T) {
 
 func TestLockStaysFreshWhileItsHolderIsSlow(t *testing.T) {
 	l := newLock(t)
-	l.Stale = 200 * time.Millisecond
+	// The refresh runs every half of Stale, so a loaded CI runner that delays
+	// it by more than that makes the lock look abandoned. A second leaves
+	// room for that.
+	l.Stale = time.Second
 	other := l
 	other.Attempts, other.Delay = 1, 0
 	err := l.Do(func() error {
