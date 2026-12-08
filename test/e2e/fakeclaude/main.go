@@ -1,6 +1,8 @@
 // Command fakeclaude stands in for the claude command line in the end-to-end
 // tests. It keeps its sessions in the JSON file FAKE_CLAUDE_STATE and appends
-// every call to FAKE_CLAUDE_LOG, one JSON object per line.
+// every call to FAKE_CLAUDE_LOG, one JSON object per line. Calls may overlap,
+// as claudes lists every account at once, so each one holds a lock on the
+// state from reading it to writing it back.
 package main
 
 import (
@@ -13,6 +15,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/uvw/claudes/internal/files"
 	"github.com/uvw/claudes/test/e2e/internal/fake"
 )
 
@@ -27,17 +30,29 @@ func main() {
 		fmt.Fprintln(os.Stderr, "fakeclaude: FAKE_CLAUDE_STATE and FAKE_CLAUDE_LOG must be set")
 		os.Exit(2)
 	}
-	args := os.Args[1:]
-	logCall(logPath, args)
-	st, err := load(statePath)
+	code, err := run(statePath, logPath, os.Args[1:])
 	if err != nil {
-		fail(err.Error())
-	}
-	code := st.handle(args)
-	if err := save(statePath, st); err != nil {
-		fail(err.Error())
+		fmt.Fprintln(os.Stderr, "fakeclaude:", err)
+		os.Exit(2)
 	}
 	os.Exit(code)
+}
+
+func run(statePath, logPath string, args []string) (int, error) {
+	unlock, err := lock(statePath + ".lock")
+	if err != nil {
+		return 0, err
+	}
+	defer unlock()
+	if err := logCall(logPath, args); err != nil {
+		return 0, err
+	}
+	st, err := load(statePath)
+	if err != nil {
+		return 0, err
+	}
+	code := st.handle(args)
+	return code, save(statePath, st)
 }
 
 func (st *state) handle(args []string) int {
@@ -122,10 +137,11 @@ func (st *state) job(op, id string) int {
 	case "respawn":
 		st.start(s)
 	case "rm":
-		st.Sessions = slices.Delete(st.Sessions, i, i+1)
 		if err := os.RemoveAll(filepath.Join(os.Getenv("CLAUDE_CONFIG_DIR"), "jobs", id)); err != nil {
-			fail(err.Error())
+			fmt.Fprintln(os.Stderr, "fakeclaude:", err)
+			return 2
 		}
+		st.Sessions = slices.Delete(st.Sessions, i, i+1)
 	default:
 		fmt.Printf("%s of %s\n", op, s.Name)
 	}
@@ -197,20 +213,36 @@ func (st *state) start(s *fake.Session) {
 	s.PID, s.State, s.Status = st.NextPID, "done", "idle"
 }
 
-func logCall(path string, args []string) {
+// lock takes the file at path as an exclusive lock. A waiter gets it the moment
+// it is free, where files.Lock polls with a backoff that makes a burst of calls
+// take seconds.
+func lock(path string) (unlock func(), err error) {
+	f, err := os.OpenFile(path, os.O_CREATE|os.O_RDWR, 0o644)
+	if err != nil {
+		return nil, err
+	}
+	if err := lockFile(f); err != nil {
+		f.Close()
+		return nil, fmt.Errorf("lock %s: %w", path, err)
+	}
+	return func() {
+		_ = unlockFile(f)
+		f.Close()
+	}, nil
+}
+
+func logCall(path string, args []string) error {
 	wd, _ := os.Getwd()
 	_, cc := os.LookupEnv("CLAUDECODE")
 	_, jd := os.LookupEnv("CLAUDE_JOB_DIR")
 	line, _ := json.Marshal(fake.Call{Args: args, Cwd: wd, ClaudeCode: cc, ClaudeJobDir: jd, ConfigDir: os.Getenv("CLAUDE_CONFIG_DIR")})
 	f, err := os.OpenFile(path, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644)
 	if err != nil {
-		fail(err.Error())
+		return err
 	}
 	_, werr := f.Write(append(line, '\n'))
 	// A failed close can lose the line as surely as a failed write.
-	if err := errors.Join(werr, f.Close()); err != nil {
-		fail(err.Error())
-	}
+	return errors.Join(werr, f.Close())
 }
 
 func load(path string) (*state, error) {
@@ -227,12 +259,7 @@ func save(path string, st *state) error {
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(path, data, 0o644)
-}
-
-func fail(msg string) {
-	fmt.Fprintln(os.Stderr, "fakeclaude:", msg)
-	os.Exit(2)
+	return files.WriteFile(path, data, 0o644)
 }
 
 // rootHelp and agentsHelp hold the lines of the real help that claudes doctor

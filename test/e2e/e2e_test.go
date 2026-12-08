@@ -3,11 +3,14 @@ package e2e
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io/fs"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -767,5 +770,44 @@ func TestEachCallRunsWithTheSessionsAccount(t *testing.T) {
 		if c.Args[0] == "agents" && c.ConfigDir != w.claudeDir && c.ConfigDir != work {
 			t.Errorf("listed with CLAUDE_CONFIG_DIR=%q", c.ConfigDir)
 		}
+	}
+}
+
+// claudes lists every account at once, so the fake must take calls that
+// overlap, as Claude Code does: each list sees a whole state file, and no stop
+// is lost to another call's write.
+func TestTheFakeTakesCallsAtOnce(t *testing.T) {
+	w := newWorld(t)
+	var ids []string
+	for i := range 32 {
+		ids = append(ids, w.bg(fmt.Sprintf("s%02d", i), "idle").ID)
+	}
+	w.start()
+	var calls [][]string
+	for _, id := range ids {
+		calls = append(calls, []string{"stop", id}, []string{"agents", "--json", "--all"})
+	}
+	errs := make([]error, len(calls))
+	var wg sync.WaitGroup
+	for i, args := range calls {
+		wg.Go(func() {
+			cmd := exec.CommandContext(t.Context(), filepath.Join(binDir, "claude"+exe()), args...)
+			cmd.Env = w.environ()
+			if out, err := cmd.CombinedOutput(); err != nil {
+				errs[i] = fmt.Errorf("claude %q: %w\n%s", args, err, out)
+			}
+		})
+	}
+	wg.Wait()
+	if err := errors.Join(errs...); err != nil {
+		t.Fatal(err)
+	}
+	for name, s := range w.state() {
+		if s.PID != 0 {
+			t.Errorf("%s still runs after its stop", name)
+		}
+	}
+	if got := len(w.calls()); got != len(calls) {
+		t.Errorf("the log holds %d calls, want %d", got, len(calls))
 	}
 }
