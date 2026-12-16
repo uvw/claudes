@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.10.0](https://github.com/uvw/claudes/compare/v0.9.1...v0.10.0) (2026-12-16)
+
+
+### Features
+
+* **cli:** restart, pause, resume, and ping a few sessions at a time ([#37](https://github.com/uvw/claudes/issues/37)) ([ea771dc](https://github.com/uvw/claudes/commit/ea771dc0d34b24918537db2daefc89da635f9b4a))
+
+
+### Bug fixes
+
+* **cli:** check only the session in hand when a command lists again ([#36](https://github.com/uvw/claudes/issues/36)) ([9812ad3](https://github.com/uvw/claudes/commit/9812ad3b4c7981731539304c142e93b43c71f39d))
+* **deps:** build with go 1.27.5 for four standard library vulnerabilities ([#33](https://github.com/uvw/claudes/issues/33)) ([1be529f](https://github.com/uvw/claudes/commit/1be529fb505146e8ab054fe0455f6b580feff3ad))
+* **deps:** Bump golang.org/x/sys from 0.50.0 to 0.51.0 in the golang-x group ([#29](https://github.com/uvw/claudes/issues/29)) ([81f92d1](https://github.com/uvw/claudes/commit/81f92d1789ca0778a65c1c37d9b6f8b322e10ce3))
+
 ## [0.9.1](https://github.com/uvw/claudes/compare/v0.9.0...v0.9.1) (2026-11-26)
 
 ### Performance
