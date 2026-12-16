@@ -24,7 +24,8 @@ type lifecycleFlags struct {
 	outdated      bool
 	forget        bool
 	// pinned has bulk commands take pinned sessions too.
-	pinned bool
+	pinned   bool
+	parallel countFlag
 	// pingDefault is what --ping sends: the config's ping.text, or the
 	// built-in prompt.
 	pingDefault string
@@ -178,15 +179,15 @@ func calendarStart(word string, now time.Time) (start time.Time, ok bool) {
 	return time.Date(y, m, d, 0, 0, 0, 0, now.Location()), true
 }
 
-// countFlag is a flag that takes a whole number, 0 or more.
-type countFlag struct{ n int }
+// countFlag takes a whole number no smaller than least.
+type countFlag struct{ n, least int }
 
 func (c *countFlag) String() string { return strconv.Itoa(c.n) }
 
 func (c *countFlag) Set(s string) error {
 	n, err := strconv.Atoi(s)
-	if err != nil || n < 0 {
-		return fmt.Errorf("must be a whole number, 0 or more, not %q", s)
+	if err != nil || n < c.least {
+		return fmt.Errorf("must be a whole number, %d or more, not %q", c.least, s)
 	}
 	c.n = n
 	return nil

@@ -12,6 +12,8 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -34,8 +36,10 @@ var jobIDPattern = regexp.MustCompile(`^[0-9a-f]{8}$`)
 // respawn, and rm accept only a known 8-character job id. Each call to
 // Sessions moves to the next snapshot, and the last one repeats. A session
 // stopped through the fake shows as stopped until it is resumed, respawned,
-// or the fake moves to a new snapshot.
+// or the fake moves to a new snapshot. It takes concurrent calls, and the
+// hooks run outside its lock.
 type fakeAgents struct {
+	mu        sync.Mutex
 	snapshots [][]claude.Session
 	finished  []claude.Session
 	calls     []string
@@ -61,6 +65,8 @@ type fakeAgents struct {
 	// respawns counts each session's respawns: a respawned session runs as a
 	// new process, so it shows a new PID.
 	respawns map[string]int
+	// lists counts the listings.
+	lists int
 	// resumed are sessions Resume brought back that no snapshot lists.
 	resumed map[string]claude.Session
 	// jobsDir is the jobs directory, where rm deletes a job's files.
@@ -120,6 +126,9 @@ func (f *fakeAgents) Sessions(ctx context.Context, dir claude.ConfigDir, all boo
 	if f.beforeList != nil {
 		f.beforeList()
 	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.lists++
 	if msg, ok := f.failures["list"]; ok {
 		return nil, errors.New(msg)
 	}
@@ -143,6 +152,12 @@ func (f *fakeAgents) Sessions(ctx context.Context, dir claude.ConfigDir, all boo
 
 // sessionID finds the session id for a job id in any snapshot.
 func (f *fakeAgents) sessionID(jobID string) string {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return f.sessionIDLocked(jobID)
+}
+
+func (f *fakeAgents) sessionIDLocked(jobID string) string {
 	for _, snap := range f.snapshots {
 		for _, s := range snap {
 			if s.JobID == jobID {
@@ -162,6 +177,12 @@ func (f *fakeAgents) listed(sessionID string) bool {
 }
 
 func (f *fakeAgents) markDown(sessionID string, down bool) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.markDownLocked(sessionID, down)
+}
+
+func (f *fakeAgents) markDownLocked(sessionID string, down bool) {
 	if f.down == nil {
 		f.down = map[string]bool{}
 	}
@@ -220,14 +241,16 @@ func (f *fakeAgents) Respawn(ctx context.Context, dir claude.ConfigDir, jobID st
 	if f.beforeRespawn != nil {
 		f.beforeRespawn(f.sessionID(jobID))
 	}
+	f.mu.Lock()
 	err := f.job("respawn", jobID)
 	if err == nil {
-		f.markDown(f.sessionID(jobID), false)
+		f.markDownLocked(f.sessionIDLocked(jobID), false)
 		if f.respawns == nil {
 			f.respawns = map[string]int{}
 		}
-		f.respawns[f.sessionID(jobID)]++
+		f.respawns[f.sessionIDLocked(jobID)]++
 	}
+	f.mu.Unlock()
 	f.touch(jobID)
 	return err
 }
@@ -239,10 +262,12 @@ func (f *fakeAgents) Stop(ctx context.Context, dir claude.ConfigDir, jobID strin
 	if f.beforeStop != nil {
 		f.beforeStop(f.sessionID(jobID))
 	}
+	f.mu.Lock()
 	err := f.job("stop", jobID)
 	if err == nil && !f.lagStop {
-		f.markDown(f.sessionID(jobID), true)
+		f.markDownLocked(f.sessionIDLocked(jobID), true)
 	}
+	f.mu.Unlock()
 	f.touch(jobID)
 	return err
 }
@@ -253,6 +278,8 @@ func (f *fakeAgents) Remove(ctx context.Context, dir claude.ConfigDir, jobID str
 	if g := f.in(dir); g != f {
 		return g.Remove(ctx, claude.ConfigDir{}, jobID)
 	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
 	err := f.job("rm", jobID)
 	if err == nil {
 		f.finished = slices.DeleteFunc(slices.Clone(f.finished), func(s claude.Session) bool { return s.JobID == jobID })
@@ -274,9 +301,11 @@ func (f *fakeAgents) Resume(ctx context.Context, dir claude.ConfigDir, sessionID
 	if len(job.Options) > 0 {
 		call += " options=" + strings.Join(job.Options, " ")
 	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
 	err := f.do("resume", call)
 	if err == nil {
-		f.markDown(sessionID, false)
+		f.markDownLocked(sessionID, false)
 		if !f.listed(sessionID) {
 			if f.resumed == nil {
 				f.resumed = map[string]claude.Session{}
@@ -315,25 +344,28 @@ func (f *fakeAgents) Version(context.Context) (string, error) {
 // when the session running claudes stops.
 type cutWriter struct {
 	bytes.Buffer
-	cut bool
+	cut atomic.Bool
 }
 
 func (w *cutWriter) Write(p []byte) (int, error) {
-	if w.cut {
+	if w.cut.Load() {
 		return len(p), nil
 	}
 	return w.Buffer.Write(p)
 }
 
 type harness struct {
+	// mu guards the clock and what the harness records.
+	mu         sync.Mutex
 	app        *App
 	agents     *fakeAgents
 	out, err   *cutWriter
 	root       string
 	terminated []int
-	// terminatedSince is the session start time each Terminate was given.
-	terminatedSince []time.Time
-	execs           [][]string
+	// terminatedSince is the session start time each Terminate was given, and
+	// terminatedListed the listing time.
+	terminatedSince, terminatedListed []time.Time
+	execs                             [][]string
 	// execConfigs is the ConfigDir each exec ran with.
 	execConfigs []claude.ConfigDir
 	chdirs      []string
@@ -379,30 +411,43 @@ func newHarness(t *testing.T, snapshots ...[]claude.Session) *harness {
 		Out:      h.out,
 		Err:      h.err,
 		In:       strings.NewReader(""),
-		Now:      func() time.Time { return h.now },
+		Now: func() time.Time {
+			h.mu.Lock()
+			defer h.mu.Unlock()
+			return h.now
+		},
 		Sleep: func(_ context.Context, d time.Duration) error {
+			h.mu.Lock()
+			defer h.mu.Unlock()
 			h.sleeps = append(h.sleeps, d)
 			h.now = h.now.Add(d)
 			return nil
 		},
 		Started: func(pid int) (time.Time, bool) { return start, true },
 		Alive: func(pid int, _ time.Time) bool {
+			h.mu.Lock()
+			defer h.mu.Unlock()
 			if h.lingers[pid] > 0 {
 				h.lingers[pid]--
 				return true
 			}
 			return false
 		},
-		Terminate: func(pid int, sessionStarted, _ time.Time) error {
+		Terminate: func(pid int, sessionStarted, listedAt time.Time) error {
+			h.mu.Lock()
 			h.terminated = append(h.terminated, pid)
 			h.terminatedSince = append(h.terminatedSince, sessionStarted)
+			h.terminatedListed = append(h.terminatedListed, listedAt)
+			h.mu.Unlock()
+			h.agents.mu.Lock()
 			for _, snap := range h.agents.snapshots {
 				for _, s := range snap {
 					if s.PID == pid {
-						h.agents.markDown(s.SessionID, true)
+						h.agents.markDownLocked(s.SessionID, true)
 					}
 				}
 			}
+			h.agents.mu.Unlock()
 			if pid != 0 && pid == h.hostPID {
 				h.hostDied()
 			}
@@ -450,7 +495,14 @@ func (h *harness) host(s claude.Session) {
 	}
 }
 
-func (h *harness) hostDied() { h.out.cut, h.err.cut = true, true }
+// advance moves the clock on by d, as time passing during a call does.
+func (h *harness) advance(d time.Duration) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	h.now = h.now.Add(d)
+}
+
+func (h *harness) hostDied() { h.out.cut.Store(true); h.err.cut.Store(true) }
 
 // world replaces the fake's snapshots and forgets which sessions it stopped.
 func (h *harness) world(snapshots ...[]claude.Session) {
@@ -518,6 +570,23 @@ func assertCalls(t *testing.T, h *harness, want ...string) {
 	t.Helper()
 	if diff := cmp.Diff(want, h.agents.calls); diff != "" {
 		t.Fatalf("calls (-want +got):\n%s", diff)
+	}
+}
+
+// assertCallsBySession checks the calls of sessions run at once. Each entry of
+// bySession is one session's calls in order; sessions may interleave.
+func assertCallsBySession(t *testing.T, h *harness, bySession ...[]string) {
+	t.Helper()
+	var all []string
+	for _, calls := range bySession {
+		all = append(all, calls...)
+		got := slices.DeleteFunc(slices.Clone(h.agents.calls), func(c string) bool { return !slices.Contains(calls, c) })
+		if diff := cmp.Diff(calls, got); diff != "" {
+			t.Errorf("one session's calls (-want +got):\n%s", diff)
+		}
+	}
+	if diff := cmp.Diff(slices.Sorted(slices.Values(all)), slices.Sorted(slices.Values(h.agents.calls))); diff != "" {
+		t.Fatalf("calls, in any order (-want +got):\n%s", diff)
 	}
 }
 

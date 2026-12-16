@@ -53,7 +53,7 @@ func (app *App) stopSession(ctx context.Context, s claude.Session) error {
 		return errors.New("not running")
 	}
 	if s.Interactive() {
-		return app.Terminate(s.PID, s.Started(), app.listedAt)
+		return app.Terminate(s.PID, s.Started(), s.ListedAt)
 	}
 	if s.JobID == "" {
 		return errors.New("claude agents gave no job id for this session")
@@ -148,13 +148,14 @@ func (app *App) resumeAs(ctx context.Context, dir claude.ConfigDir, sessionID, c
 	}
 	for line := range strings.Lines(out) {
 		if line = strings.TrimSpace(line); strings.HasPrefix(line, "note:") {
-			app.say("%s%s", resumeIndent, line)
+			inLane(ctx, func() { app.say("%s%s", resumeIndent, line) })
 		}
 	}
 	// claude agents lists a resumed session without a PID for about a second,
 	// and a command run in that window would take it for stopped.
+	list := app.waitList(dir)
 	err = app.poll(ctx, startWait, func() (bool, error) {
-		sessions, err := app.Agents.Sessions(ctx, dir, true)
+		sessions, err := list(ctx)
 		if err != nil {
 			return false, err
 		}
@@ -180,8 +181,9 @@ const startWait = 15 * time.Second
 // process lives on for about a second, and a resume until then starts a copy.
 // So this waits for the process too.
 func (app *App) waitGone(ctx context.Context, s claude.Session) error {
+	list := app.waitList(s.ConfigDir)
 	err := app.poll(ctx, stopWait, func() (bool, error) {
-		sessions, err := app.Agents.Sessions(ctx, s.ConfigDir, true)
+		sessions, err := list(ctx)
 		if err != nil {
 			return false, err
 		}
@@ -264,7 +266,7 @@ func (app *App) relaunch(ctx context.Context, s claude.Session, prompt string) e
 	}
 	if err := app.resumeSession(ctx, s.ConfigDir, s.SessionID, s.Cwd, prompt); errors.Is(err, errNotYetRunning) {
 		// Kept parked, so claudes resume brings it back if it never came up.
-		app.warn("claudes: %s: %v.", s.Label(), err)
+		inLane(ctx, func() { app.warn("claudes: %s: %v.", s.Label(), err) })
 		return nil
 	} else if err != nil {
 		return fmt.Errorf("stopped, but not resumed (%w). %s", err, parked)
@@ -280,8 +282,9 @@ const stopSettle = 5 * time.Second
 // so the session is unparked only if it is still running after stopSettle.
 func (app *App) stopFailed(ctx context.Context, s claude.Session, stopErr error) error {
 	hand := context.WithoutCancel(ctx)
+	list := app.waitList(s.ConfigDir)
 	err := app.poll(hand, stopSettle, func() (bool, error) {
-		sessions, err := app.Agents.Sessions(hand, s.ConfigDir, true)
+		sessions, err := list(hand)
 		if err != nil {
 			return false, err
 		}
@@ -304,12 +307,15 @@ const freshFor = 5 * time.Second
 // current is s as claude agents lists it now, listing again when the last
 // listing is older than freshFor, and whether it is still running.
 //
-// A listing taken again checks only s: the command checked every session when
-// it started, and a session it has just restarted can list no status for a
-// moment, which would otherwise stop the rest of the run.
+// A new listing checks only s. The command checked every session at its
+// start, and a session it just restarted can list no status for a moment.
+// Sessions handled at once share the listing, so the first to find it stale
+// lists again for all.
 func (app *App) current(ctx context.Context, s claude.Session) (claude.Session, bool, error) {
+	app.listMu.Lock()
+	defer app.listMu.Unlock()
 	if app.lastList == nil || app.Now().Sub(app.listedAt) >= freshFor {
-		if _, err := app.relist(ctx, app.selected(), true); err != nil {
+		if _, err := app.relistLocked(ctx, app.selected(), true); err != nil {
 			return s, false, err
 		}
 		for _, x := range app.lastList {

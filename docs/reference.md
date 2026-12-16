@@ -353,6 +353,8 @@ ping:
   text: Carry on where you stopped. # what --ping and ping without -m send
 wait:
   timeout: 45m # how long --wait waits; 30m by default
+restart:
+  parallel: 2 # how many sessions bulk commands handle at a time; 4 by default
 output:
   format: json # the default -o of the commands that list or check (see Output)
   dirs: fish # how text tables shorten a long directory: middle, fish, or full
@@ -364,6 +366,10 @@ accounts:
   dirs: # more Claude Code directories, each an account
     work: ~/.claude-work
 ```
+
+`restart.parallel` takes a whole number, 1 or more, and sets the default of
+`--parallel` for `restart`, `pause`, `resume`, and `ping`
+([Sessions at once](guide.md#sessions-at-once)).
 
 `claudes config get` lists every key with its value, and shows `mcp.profiles` as
 one line of JSON. `claudes config set KEY VALUE` changes one and keeps the

@@ -33,14 +33,14 @@ func TestPinnedTakesPinnedSessionsInBulk(t *testing.T) {
 	h.out.Reset()
 	h.agents.calls = nil
 	h.ok(t, "restart", "--pinned")
-	assertCalls(t, h, "respawn "+a.JobID, "respawn "+p.JobID)
+	assertCallsBySession(t, h, []string{"respawn " + a.JobID}, []string{"respawn " + p.JobID})
 	if strings.Contains(h.out.String(), "Pinned, not") {
 		t.Fatalf("--pinned still left a pinned session out:\n%s", h.out)
 	}
 
 	h.agents.calls = nil
 	h.ok(t, "pause", "--pinned")
-	assertCalls(t, h, "stop "+a.JobID, "stop "+p.JobID)
+	assertCallsBySession(t, h, []string{"stop " + a.JobID}, []string{"stop " + p.JobID})
 	if entries, err := h.app.Park.Load(); err != nil || len(entries) != 2 {
 		t.Fatalf("entries %+v, err %v", entries, err)
 	}

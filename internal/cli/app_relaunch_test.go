@@ -97,9 +97,9 @@ func TestRestartPingsSessionsThatAreWaitingOrRunningAShell(t *testing.T) {
 	if len(h.sleeps) != 0 {
 		t.Fatalf("waited for sessions that are not busy: %v", h.sleeps)
 	}
-	assertCalls(t, h,
-		"stop "+waiting.JobID, "resume "+waiting.SessionID+" in waiting prompt="+defaultPing,
-		"stop "+shell.JobID, "resume "+shell.SessionID+" in shell prompt="+defaultPing,
+	assertCallsBySession(t, h,
+		[]string{"stop " + waiting.JobID, "resume " + waiting.SessionID + " in waiting prompt=" + defaultPing},
+		[]string{"stop " + shell.JobID, "resume " + shell.SessionID + " in shell prompt=" + defaultPing},
 	)
 }
 
@@ -330,7 +330,7 @@ func TestCtrlCFinishesTheSessionInHandAndNamesTheRest(t *testing.T) {
 	// The Ctrl-C arrives while alpha is being respawned.
 	h.agents.beforeRespawn = func(string) { h.interrupt() }
 
-	if code := h.run("restart"); code != 130 {
+	if code := h.run("restart", "--parallel", "1"); code != 130 {
 		t.Fatalf("exit %d", code)
 	}
 	assertCalls(t, h, "respawn "+a.JobID)
@@ -347,9 +347,9 @@ func TestRestartLooksAgainBeforeActingOnAStaleListing(t *testing.T) {
 	// The second listing, after busy's ping, shows later mid-turn.
 	h.agents.snapshots = [][]claude.Session{{busy, later}, {stopped(busy), laterBusy}, {busy, laterBusy}}
 	// A stop takes real time, so the first listing is stale by later's turn.
-	h.agents.beforeStop = func(string) { h.now = h.now.Add(10 * time.Second) }
+	h.agents.beforeStop = func(string) { h.advance(10 * time.Second) }
 
-	h.ok(t, "restart", "--ping")
+	h.ok(t, "restart", "--ping", "--parallel", "1")
 	assertCalls(t, h, "stop "+busy.JobID, "resume "+busy.SessionID+" in busy prompt="+defaultPing,
 		"stop "+later.JobID, "resume "+later.SessionID+" in later prompt="+defaultPing)
 	if slices.Contains(h.agents.calls, "respawn "+later.JobID) {

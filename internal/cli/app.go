@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"sync"
 	"time"
 
 	"github.com/uvw/claudes/internal/accounts"
@@ -92,11 +93,12 @@ type App struct {
 	// HostJob is the job id of the background session running claudes, from
 	// CLAUDE_JOB_DIR: a second way to find it when HostID is not set.
 	HostJob string
-	// listedAt is when the sessions a command acts on were listed. A process
-	// that started later only reused a session's PID.
+	// lastList is the last listing and listedAt when it was taken. listMu
+	// guards both.
+	listMu   sync.Mutex
 	listedAt time.Time
-	// lastList is what that listing returned.
 	lastList []claude.Session
+	polls    polls
 	// Config is config.yaml, read from ConfigPath. Flags always win over it.
 	Config     config.Config
 	ConfigPath string
@@ -121,8 +123,10 @@ type App struct {
 	LockPath string
 	// unlockRun releases that lock while this run holds it.
 	unlockRun func()
-	// rep collects what a command did, for -o json and -o yaml.
-	rep *report
+	// rep collects what a command did, for -o json and -o yaml. outMu guards
+	// rep and keeps each output line whole.
+	rep   *report
+	outMu sync.Mutex
 	// endsOnInterrupt marks a command that runs until Ctrl-C, such as
 	// logs -f, so Ctrl-C ends it normally.
 	endsOnInterrupt bool

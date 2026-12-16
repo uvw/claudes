@@ -107,7 +107,7 @@ func TestRestartTargetsByNamePartOrID(t *testing.T) {
 
 	h.ok(t, "restart", "db", reviewer.JobID)
 
-	assertCalls(t, h, "respawn "+db.JobID, "respawn "+reviewer.JobID)
+	assertCallsBySession(t, h, []string{"respawn " + db.JobID}, []string{"respawn " + reviewer.JobID})
 }
 
 func TestRestartTargetErrors(t *testing.T) {
@@ -133,10 +133,9 @@ func TestRestartPingStopsAndResumesBusySessions(t *testing.T) {
 
 	h.ok(t, "restart", "--ping")
 
-	assertCalls(t, h,
-		"stop "+busy.JobID,
-		"resume "+busy.SessionID+" in busy prompt="+defaultPing,
-		"respawn "+idle.JobID,
+	assertCallsBySession(t, h,
+		[]string{"stop " + busy.JobID, "resume " + busy.SessionID + " in busy prompt=" + defaultPing},
+		[]string{"respawn " + idle.JobID},
 	)
 	assertContains(t, h.out.String(), "restarted  busy and pinged")
 }
@@ -261,7 +260,7 @@ func TestRestartFailureIsReportedAndTheRestContinue(t *testing.T) {
 
 	h.fails(t, "restart")
 
-	assertCalls(t, h, "respawn "+bad.JobID, "respawn "+good.JobID)
+	assertCallsBySession(t, h, []string{"respawn " + bad.JobID}, []string{"respawn " + good.JobID})
 	assertContains(t, h.err.String(), "bad: boom")
 }
 
@@ -286,7 +285,7 @@ func TestASIGTERMDuringRestartReportsTheRest(t *testing.T) {
 		time.Sleep(100 * time.Millisecond)
 	}
 
-	if code := h.run("restart"); code != exitInterrupted {
+	if code := h.run("restart", "--parallel", "1"); code != exitInterrupted {
 		t.Fatalf("exit %d, want %d:\n%s\n%s", code, exitInterrupted, h.out, h.err)
 	}
 	assertCalls(t, h, "respawn "+a.JobID)

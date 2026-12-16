@@ -331,3 +331,31 @@ func TestAccountsRefuseWhatClaudesCannotUse(t *testing.T) {
 		}
 	}
 }
+
+func TestRestartParallel(t *testing.T) {
+	path := write(t, "restart:\n  parallel: 2\n")
+	if c := mustLoad(t, path); c.Restart.Parallel != 2 {
+		t.Fatalf("parallel %d", c.Restart.Parallel)
+	}
+	if err := Set(path, "restart.parallel", "6"); err != nil {
+		t.Fatal(err)
+	}
+	c := mustLoad(t, path)
+	if v, _ := Get(c, "restart.parallel"); v != "6" || c.Restart.Parallel != 6 {
+		t.Fatalf("get %q, parallel %d", v, c.Restart.Parallel)
+	}
+	if v, _ := Get(Config{}, "restart.parallel"); v != "" {
+		t.Fatalf("get unset: %q", v)
+	}
+	for _, bad := range []string{"0", "-1", "two", "1.5"} {
+		if err := Set(path, "restart.parallel", bad); err == nil || !strings.Contains(err.Error(), "not a whole number, 1 or more") {
+			t.Errorf("set %q: err %v", bad, err)
+		}
+	}
+	if c := mustLoad(t, write(t, "restart:\n  parallel: ~\n")); c.Restart.Parallel != 0 {
+		t.Fatalf("a null parallel is %d", c.Restart.Parallel)
+	}
+	if _, err := Load(write(t, "restart:\n  workers: 2\n")); err == nil || !strings.Contains(err.Error(), "field workers not found") {
+		t.Fatalf("an unknown key loads: %v", err)
+	}
+}

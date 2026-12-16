@@ -184,8 +184,10 @@ func (app *App) startReport(cmd *cobra.Command) {
 	}
 }
 
-// record adds to the report, when there is one.
+// record adds to the report, when there is one. add must not print.
 func (app *App) record(add func(r *report)) {
+	app.outMu.Lock()
+	defer app.outMu.Unlock()
 	if app.rep != nil {
 		add(app.rep)
 	}
@@ -194,11 +196,15 @@ func (app *App) record(add func(r *report)) {
 // printReport prints the report once. It runs before claudes stops its own
 // session, since nothing prints after that.
 func (app *App) printReport() {
+	app.outMu.Lock()
 	if app.rep == nil || app.rep.printed {
+		app.outMu.Unlock()
 		return
 	}
 	app.rep.printed = true
-	if err := app.rep.format.Encode(app.Out, &app.rep.Report); err != nil {
+	err := app.rep.format.Encode(app.Out, &app.rep.Report)
+	app.outMu.Unlock()
+	if err != nil {
 		app.warn("claudes: cannot print the report: %v", err)
 	}
 }

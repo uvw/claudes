@@ -25,8 +25,9 @@ waiting on a question, or running a shell task comes back idle, so --ping sends
 it a prompt to carry on: it is stopped and resumed with the prompt instead.
 Interactive sessions are left alone unless asked.
 
-The session running claudes goes last, after everything else is printed, because
-stopping it ends this command.`,
+Up to --parallel sessions restart at a time. The session running claudes goes
+last, alone, after everything else is printed, because stopping it ends this
+command.`,
 		ValidArgsFunction: app.completeSessions(runningSession, false),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			return app.restart(cmd.Context(), args, &f)
@@ -40,6 +41,7 @@ stopping it ends this command.`,
 	app.addForce(cmd, forceUsage)
 	cmd.Flags().BoolVarP(&f.outdated, "outdated", "u", false, "only sessions behind the installed Claude Code")
 	f.addPinned(cmd, "without targets, restart pinned sessions too")
+	app.addParallel(cmd, &f.parallel)
 	return cmd
 }
 
@@ -90,48 +92,47 @@ func (app *App) restart(ctx context.Context, targets []string, f *lifecycleFlags
 	}
 
 	others, host := app.host().Split(sel.Chosen)
-	// The first Ctrl-C ends the loop between sessions; the session in hand
-	// finishes under hand, which the Ctrl-C does not cancel.
-	hand := context.WithoutCancel(ctx)
 	var failures []render.Failure
 	var manual, respawned []claude.Session
-	for i, s := range others {
-		if ctx.Err() != nil {
-			notReached(app, others[i:])
-			break
-		}
-		s, running, err := app.current(hand, s)
+	rest := inParallel(ctx, f.parallel.n, others, func(ctx context.Context, s claude.Session) {
+		s, running, err := app.current(ctx, s)
 		switch {
 		case err != nil:
-			failures = append(failures, render.Failure{Label: s.Label(), Reason: err.Error(), Of: s})
-			app.progressFailed(s)
-			continue
+			inLane(ctx, func() {
+				failures = append(failures, render.Failure{Label: s.Label(), Reason: err.Error(), Of: s})
+				app.progressFailed(s)
+			})
+			return
 		case !running:
-			app.progress("skipped", s, ", which stopped meanwhile")
-			continue
+			inLane(ctx, func() { app.progress("skipped", s, ", which stopped meanwhile") })
+			return
 		}
 		prompt := promptFor(s)
-		how, err := app.restartOne(hand, s, prompt, f.interactiveBG)
-		switch {
-		case err != nil:
-			reason := err.Error()
-			if how == restartRespawned {
-				reason += ". If it is down, claudes resume " + shell.Arg(s.ID()) + " brings it back"
+		how, err := app.restartOne(ctx, s, prompt, f.interactiveBG)
+		inLane(ctx, func() {
+			switch {
+			case err != nil:
+				reason := err.Error()
+				if how == restartRespawned {
+					reason += ". If it is down, claudes resume " + shell.Arg(s.ID()) + " brings it back"
+				}
+				failures = append(failures, render.Failure{Label: s.Label(), Reason: reason, Of: s})
+				app.progressFailed(s)
+			case how == restartByHand:
+				manual = append(manual, s)
+				app.progress("stopped", s, "")
+			case prompt != "":
+				app.progress("restarted", s, " and pinged")
+			default:
+				if how == restartRespawned {
+					respawned = append(respawned, s)
+				}
+				app.progress("restarted", s, "")
 			}
-			failures = append(failures, render.Failure{Label: s.Label(), Reason: reason, Of: s})
-			app.progressFailed(s)
-		case how == restartByHand:
-			manual = append(manual, s)
-			app.progress("stopped", s, "")
-		case prompt != "":
-			app.progress("restarted", s, " and pinged")
-		default:
-			if how == restartRespawned {
-				respawned = append(respawned, s)
-			}
-			app.progress("restarted", s, "")
-		}
-	}
+		})
+	})
+	notReached(app, rest)
+	hand := context.WithoutCancel(ctx)
 	failures = append(failures, app.checkBack(hand, respawned)...)
 	printManual(app, "Resume each interactive session in its own terminal, or run claudes resume:", manual)
 	app.printLeftOut(sel, "restarted")

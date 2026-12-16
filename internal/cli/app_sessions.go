@@ -33,8 +33,16 @@ func (app *App) listedIn(ctx context.Context, accts []*account, all bool) ([]cla
 	return sessions, nil
 }
 
-// relist lists the sessions of accts and notes when, without checking them.
+// relist lists the sessions of accts and records when, without the
+// compatibility check.
 func (app *App) relist(ctx context.Context, accts []*account, all bool) ([]claude.Session, error) {
+	app.listMu.Lock()
+	defer app.listMu.Unlock()
+	return app.relistLocked(ctx, accts, all)
+}
+
+// relistLocked is relist for a caller that holds listMu.
+func (app *App) relistLocked(ctx context.Context, accts []*account, all bool) ([]claude.Session, error) {
 	before := app.Now()
 	sessions, err := app.listIn(ctx, accts, all)
 	if err != nil {

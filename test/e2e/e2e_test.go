@@ -219,13 +219,14 @@ func TestBulkRestartLeavesPinnedAndInteractiveAloneAndDoesItsOwnSessionLast(t *t
 	r := w.ok("restart", "--ping")
 
 	got := w.actions()
-	assertArgs(t, got,
-		[]string{"stop", alpha.ID},
-		[]string{"--bg", "--resume", alpha.SessionID, restartPing},
-		[]string{"respawn", beta.ID},
-		[]string{"respawn", host.ID},
+	if len(got) == 0 || !slices.Equal(got[len(got)-1].Args, []string{"respawn", host.ID}) {
+		t.Fatalf("the host was not restarted last: %q", argsOf(got))
+	}
+	assertArgsBySession(t, got[:len(got)-1],
+		[][]string{{"stop", alpha.ID}, {"--bg", "--resume", alpha.SessionID, restartPing}},
+		[][]string{{"respawn", beta.ID}},
 	)
-	assertIn(t, got[1], alpha.Cwd)
+	assertIn(t, callOf(t, got, "--bg", "--resume", alpha.SessionID, restartPing), alpha.Cwd)
 	assertContains(t, r.stdout, "Pinned, not restarted: gamma")
 	assertContains(t, r.stdout, "# console")
 	assertContains(t, r.stdout, "--resume "+console.SessionID)
@@ -257,7 +258,7 @@ func TestPauseThenResumeRoundTripsThroughTheParkFile(t *testing.T) {
 	r := w.ok("pause")
 
 	assertContains(t, r.stdout, "Parked 2 session(s) in "+w.parkPath())
-	assertArgs(t, w.actions(), []string{"stop", alpha.ID}, []string{"stop", beta.ID})
+	assertArgsBySession(t, w.actions(), [][]string{{"stop", alpha.ID}}, [][]string{{"stop", beta.ID}})
 	var parked struct {
 		Version  int
 		Sessions []struct {
@@ -291,12 +292,12 @@ func TestPauseThenResumeRoundTripsThroughTheParkFile(t *testing.T) {
 	assertContains(t, r.stdout, "resumed    alpha and pinged")
 	assertContains(t, r.stdout, "resumed    beta")
 	got := w.actions()
-	assertArgs(t, got,
-		[]string{"--bg", "--resume", alpha.SessionID, restartPing},
-		[]string{"--bg", "--resume", beta.SessionID},
+	assertArgsBySession(t, got,
+		[][]string{{"--bg", "--resume", alpha.SessionID, restartPing}},
+		[][]string{{"--bg", "--resume", beta.SessionID}},
 	)
-	assertIn(t, got[0], alpha.Cwd)
-	assertIn(t, got[1], beta.Cwd)
+	assertIn(t, callOf(t, got, "--bg", "--resume", alpha.SessionID, restartPing), alpha.Cwd)
+	assertIn(t, callOf(t, got, "--bg", "--resume", beta.SessionID), beta.Cwd)
 	if _, err := os.Stat(w.parkPath()); !errors.Is(err, fs.ErrNotExist) {
 		t.Fatalf("park file left after everything resumed: %v", err)
 	}
@@ -760,10 +761,20 @@ func TestEachCallRunsWithTheSessionsAccount(t *testing.T) {
 	w.ok("restart", "--ping")
 
 	got := w.actions()
-	assertArgs(t, got, []string{"respawn", alpha.ID}, []string{"stop", beta.ID}, []string{"--bg", "--resume", beta.SessionID, restartPing})
-	for i, want := range []string{w.claudeDir, work, work} {
-		if got[i].ConfigDir != want {
-			t.Errorf("%q ran with CLAUDE_CONFIG_DIR=%q, want %q", got[i].Args, got[i].ConfigDir, want)
+	assertArgsBySession(t, got,
+		[][]string{{"respawn", alpha.ID}},
+		[][]string{{"stop", beta.ID}, {"--bg", "--resume", beta.SessionID, restartPing}},
+	)
+	for _, c := range []struct {
+		args []string
+		dir  string
+	}{
+		{[]string{"respawn", alpha.ID}, w.claudeDir},
+		{[]string{"stop", beta.ID}, work},
+		{[]string{"--bg", "--resume", beta.SessionID, restartPing}, work},
+	} {
+		if got := callOf(t, got, c.args...); got.ConfigDir != c.dir {
+			t.Errorf("%q ran with CLAUDE_CONFIG_DIR=%q, want %q", got.Args, got.ConfigDir, c.dir)
 		}
 	}
 	for _, c := range w.calls() {

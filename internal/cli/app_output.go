@@ -83,22 +83,26 @@ func (app *App) printDirs(found []dirRow) error {
 
 // say prints to stdout, unless the command prints a report there instead.
 func (app *App) say(format string, args ...any) {
+	app.outMu.Lock()
+	defer app.outMu.Unlock()
 	if app.rep == nil {
 		fmt.Fprintf(app.Out, format+"\n", args...)
 	}
 }
 
 func (app *App) warn(format string, args ...any) {
+	app.outMu.Lock()
+	defer app.outMu.Unlock()
 	fmt.Fprintf(app.Err, format+"\n", args...)
-	app.record(func(r *report) {
-		if !r.printed {
-			r.Warnings = append(r.Warnings, strings.TrimPrefix(fmt.Sprintf(format, args...), "claudes: "))
-		}
-	})
+	if app.rep != nil && !app.rep.printed {
+		app.rep.Warnings = append(app.rep.Warnings, strings.TrimPrefix(fmt.Sprintf(format, args...), "claudes: "))
+	}
 }
 
 // errorLine prints a line to stderr, in red when stderr shows colors.
 func (app *App) errorLine(format string, args ...any) {
+	app.outMu.Lock()
+	defer app.outMu.Unlock()
 	fmt.Fprintln(app.Err, app.errColors.Red(fmt.Sprintf(format, args...)))
 }
 
@@ -143,4 +147,8 @@ func (app *App) setLogLevel(name string) error {
 // test that swaps Err sees the log too.
 type errWriter struct{ app *App }
 
-func (w errWriter) Write(p []byte) (int, error) { return w.app.Err.Write(p) }
+func (w errWriter) Write(p []byte) (int, error) {
+	w.app.outMu.Lock()
+	defer w.app.outMu.Unlock()
+	return w.app.Err.Write(p)
+}

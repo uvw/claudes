@@ -249,11 +249,13 @@ the rules below say.
    `claudes team ls`, before you run them.
 7. **Never pass `--confirm`.** It waits for a y/N on standard input, which you
    cannot answer. Your plan and the user's reply take its place.
-8. **Long runs:** each session can take a minute or more. Give the command a
-   generous tool timeout, or run it in the background. With `--wait`, which
-   waits up to `--timeout` (30 minutes, or `wait.timeout` from
-   `claudes config get`), always run it in the background. If a run is cut off,
-   check `claudes ls -a` and `claudes resume --dry-run` before anything else.
+8. **Long runs:** each session can take a minute or more. `restart`, `pause`,
+   `resume`, and `ping` handle four at a time (`--parallel N`), and your own
+   session goes last, alone. Give the command a generous tool timeout, or run it
+   in the background. With `--wait`, which waits up to `--timeout` (30 minutes,
+   or `wait.timeout` from `claudes config get`), always run it in the
+   background. If a run is cut off, check `claudes ls -a` and
+   `claudes resume --dry-run` before anything else.
 
 On `restart`, always pass `--ping`: it prompts only the sessions that were
 mid-turn, so they carry on instead of coming back idle. On `resume`, `--ping`

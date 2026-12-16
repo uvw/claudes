@@ -27,6 +27,7 @@ adds what an agent needs on top of them.
 | cswap's accounts and profiles                   | `internal/cswap`                                          |
 | The `CLAUDE_CONFIG_DIR` each `claude` call gets | `internal/claude/configdir.go`                            |
 | Stopping, parking, and relaunching              | `internal/cli/app_relaunch.go`                            |
+| Handling sessions a few at a time               | `internal/cli/app_parallel.go`                            |
 | Handing the terminal to `claude`                | `internal/cli/app_handoff.go`                             |
 | The compatibility gate and installed version    | `internal/cli/app_compat.go`, `internal/compat`           |
 | The run lock                                    | `internal/files/runlock.go`, `internal/cli/app_lock.go`   |
@@ -191,6 +192,12 @@ heredoc, and never run it through Prettier.
     `session gc`'s empty, trivial, and headless kinds.** When Claude Code adds a
     type that holds no conversation, add it to `bookkeeping` in
     `internal/transcripts/transcripts.go`, or such sessions pile up.
+
+13. **`restart`, `pause`, `resume`, and `ping` handle sessions at once, through
+    `inParallel`.** Printing or collecting results from a session's work goes
+    through `inLane`, or it lands out of plan order. A test that checks calls
+    across sessions uses `assertCallsBySession`, or `--parallel 1` when the
+    order itself is what it checks.
 
 ## Maintaining this file
 

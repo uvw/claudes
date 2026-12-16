@@ -7,6 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/uvw/claudes/internal/claude"
 	"github.com/uvw/claudes/internal/park"
 	"github.com/uvw/claudes/internal/paths"
 	"github.com/uvw/claudes/internal/render"
@@ -31,6 +32,7 @@ takes those too.`,
 	f.addInteractive(cmd, "also stop interactive sessions", "")
 	f.addPinned(cmd, "without targets, pause pinned sessions too")
 	app.addForce(cmd, forceUsage)
+	app.addParallel(cmd, &f.parallel)
 	return cmd
 }
 
@@ -72,28 +74,27 @@ func (app *App) pause(ctx context.Context, targets []string, f *lifecycleFlags) 
 	}
 
 	others, host := app.host().Split(sel.Chosen)
-	hand := context.WithoutCancel(ctx)
 	var failures []render.Failure
-	for i, s := range others {
-		if ctx.Err() != nil {
-			notReached(app, others[i:])
-			break
-		}
+	rest := inParallel(ctx, f.parallel.n, others, func(ctx context.Context, s claude.Session) {
+		var failed []render.Failure
 		if !paths.IsDir(s.Cwd) {
-			failures = append(failures, render.Failure{Label: s.Label(), Reason: fmt.Sprintf("directory %s is gone, so it was not stopped: it could not be resumed", s.Cwd), Of: s})
+			failed = append(failed, render.Failure{Label: s.Label(), Reason: fmt.Sprintf("directory %s is gone, so it was not stopped: it could not be resumed", s.Cwd), Of: s})
 			if err := app.unpark(s.SessionID); err != nil {
-				failures = append(failures, render.Failure{Label: "park file", Reason: err.Error()})
+				failed = append(failed, render.Failure{Label: "park file", Reason: err.Error()})
 			}
-			app.progressFailed(s)
-			continue
+		} else if err := app.stopSession(ctx, s); err != nil {
+			failed = append(failed, render.Failure{Label: s.Label(), Reason: app.stopFailed(ctx, s, err).Error(), Of: s})
 		}
-		if err := app.stopSession(hand, s); err != nil {
-			failures = append(failures, render.Failure{Label: s.Label(), Reason: app.stopFailed(hand, s, err).Error(), Of: s})
-			app.progressFailed(s)
-			continue
-		}
-		app.progress("paused", s, "")
-	}
+		inLane(ctx, func() {
+			if len(failed) > 0 {
+				failures = append(failures, failed...)
+				app.progressFailed(s)
+				return
+			}
+			app.progress("paused", s, "")
+		})
+	})
+	notReached(app, rest)
 	if parked := app.countParked(sel.Chosen); parked > 0 {
 		app.say("\nParked %d session(s) in %s.", parked, app.Park.Path)
 		app.say("Bring them back with: claudes resume")

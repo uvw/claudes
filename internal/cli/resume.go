@@ -55,6 +55,7 @@ command is printed by every resume until then. --forget drops it instead.`,
 	app.addForce(cmd, forceUsage)
 	cmd.Flags().BoolVar(&f.interactiveBG, "interactive-bg", false, "resume interactive sessions in the background, not print commands")
 	cmd.Flags().BoolVar(&f.forget, "forget", false, "drop the named sessions from the park list without resuming them")
+	app.addParallel(cmd, &f.parallel)
 	return cmd
 }
 
@@ -220,38 +221,36 @@ func (app *App) resume(ctx context.Context, targets []string, f *lifecycleFlags)
 	for _, r := range already {
 		done[r.SessionID] = true
 	}
-	hand := context.WithoutCancel(ctx)
 	var failures []render.Failure
 	var manual []resumable
-	for i, r := range todo {
-		if ctx.Err() != nil {
-			notReached(app, todo[i:])
-			break
-		}
+	rest := inParallel(ctx, f.parallel.n, todo, func(ctx context.Context, r resumable) {
 		if printsCommand(r) {
-			manual = append(manual, r)
-			continue
+			inLane(ctx, func() { manual = append(manual, r) })
+			return
 		}
 		prompt := promptFor(r)
-		err := app.resumeSession(hand, r.dir, r.SessionID, r.Cwd, prompt)
-		switch {
-		case errors.Is(err, errNotYetRunning):
-			// Kept parked, so a second claudes resume finds it if it never
-			// came up; one that did is skipped as running.
-			app.warn("claudes: %s: %v.", r.Label(), err)
-		case err != nil:
-			failures = append(failures, render.Failure{Label: r.Label(), Reason: err.Error(), Of: r})
-			app.progressFailed(r)
-			continue
-		default:
-			done[r.SessionID] = true
-		}
-		if prompt != "" {
-			app.progress("resumed", r, " and pinged")
-		} else {
-			app.progress("resumed", r, "")
-		}
-	}
+		err := app.resumeSession(ctx, r.dir, r.SessionID, r.Cwd, prompt)
+		inLane(ctx, func() {
+			switch {
+			case errors.Is(err, errNotYetRunning):
+				// It stays parked. If it never came up, the next claudes
+				// resume tries again; if it did, that run skips it as running.
+				app.warn("claudes: %s: %v.", r.Label(), err)
+			case err != nil:
+				failures = append(failures, render.Failure{Label: r.Label(), Reason: err.Error(), Of: r})
+				app.progressFailed(r)
+				return
+			default:
+				done[r.SessionID] = true
+			}
+			if prompt != "" {
+				app.progress("resumed", r, " and pinged")
+			} else {
+				app.progress("resumed", r, "")
+			}
+		})
+	})
+	notReached(app, rest)
 
 	printManual(app, "Resume each interactive session in its own terminal:", manual)
 	var kept []park.Entry
