@@ -37,6 +37,7 @@ it.
 | [35](#35-session-search-masks-secrets-in-what-it-prints)                             | session search masks secrets in what it prints                              |
 | [36](#36-claudes-records-what-it-trashes-and-restores-without-replacing)             | claudes records what it trashes, and restores without replacing             |
 | [37](#37-each-claude-code-directory-is-an-account-and-every-command-covers-them-all) | Each Claude Code directory is an account, and every command covers them all |
+| [38](#38-bulk-commands-handle-four-sessions-at-a-time-and-the-host-goes-alone)       | Bulk commands handle four sessions at a time, and the host goes alone       |
 
 ## 3. Anything else goes to `claude agents`
 
@@ -562,3 +563,28 @@ cswap's rate limit; a `--all-accounts` flag with one account by default, which
 would leave a bulk restart missing sessions unless the user remembered it; and
 setting `CLAUDE_CONFIG_DIR` to `~/.claude` for that account, which Claude Code
 treats as another login.
+
+## 38. Bulk commands handle four sessions at a time, and the host goes alone
+
+`restart`, `pause`, `resume`, and `ping` handle up to four sessions at a time,
+and `--parallel` or `restart.parallel` changes it
+([Sessions at once](guide.md#sessions-at-once)). The session running claudes
+goes last, alone, once every other session has finished. The first Ctrl-C lets
+the sessions in flight finish and starts no more.
+
+Why: each session takes about 1.7 s, most of it waiting for its stop to land, so
+one at a time a `restart --outdated` across 20 sessions takes about 35 s, the
+stretch an emergency tool keeps you watching. Each respawn starts a `claude`
+process and its MCP servers, so 20 at once would spike CPU and memory and send a
+burst of logins to the keychain. Four keeps most of the speedup at a bounded
+load. The host goes alone because stopping it ends claudes, so every other
+session's report line, resume command, and park write must be out first. A
+session cannot be stopped halfway safely, so a Ctrl-C lets those in flight
+finish, and the rest stay untouched and listed. Waits share each `claude agents`
+listing of an account, so four sessions in flight list it once per poll, not
+four times. Progress and the report keep the plan's order, so they read the same
+however the sessions finish.
+
+Weighed: every session at once, which brings the load above; one at a time,
+which `--parallel 1` keeps; and printing each line as its session finishes,
+which scrambles the plan's order and the report's.

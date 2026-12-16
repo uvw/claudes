@@ -92,9 +92,9 @@ func TestPingTakesSeveralSessions(t *testing.T) {
 	h.agents.snapshots = [][]claude.Session{{a, b}}
 
 	h.ok(t, "ping", "alpha", "beta", "-m", "sup dude")
-	assertCalls(t, h,
-		"stop "+a.JobID, "resume "+a.SessionID+" in alpha prompt=sup dude",
-		"stop "+b.JobID, "resume "+b.SessionID+" in beta prompt=sup dude",
+	assertCallsBySession(t, h,
+		[]string{"stop " + a.JobID, "resume " + a.SessionID + " in alpha prompt=sup dude"},
+		[]string{"stop " + b.JobID, "resume " + b.SessionID + " in beta prompt=sup dude"},
 	)
 	assertContains(t, h.out.String(), "pinged     alpha")
 	assertContains(t, h.out.String(), "pinged     beta")
@@ -135,7 +135,7 @@ func TestPingNamesTheSessionsCtrlCLeftAlone(t *testing.T) {
 	h.agents.snapshots = [][]claude.Session{{a, b, c}}
 	h.agents.beforeStop = func(string) { h.interrupt() }
 
-	if code := h.run("ping", "alpha", "beta", "gamma"); code != exitInterrupted {
+	if code := h.run("ping", "--parallel", "1", "alpha", "beta", "gamma"); code != exitInterrupted {
 		t.Fatalf("exit %d", code)
 	}
 	assertCalls(t, h, "stop "+a.JobID, "resume "+a.SessionID+" in alpha prompt="+pingShort)

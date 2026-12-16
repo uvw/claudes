@@ -66,7 +66,7 @@ func TestANewerClaudeCodeWarnsOnce(t *testing.T) {
 	if n := strings.Count(h.err.String(), "Claude Code 2.9.0 is newer than claudes was tested with"); n != 1 {
 		t.Fatalf("warned %d times:\n%s", n, h.err)
 	}
-	assertCalls(t, h, "respawn "+alpha.JobID, "respawn "+beta.JobID)
+	assertCallsBySession(t, h, []string{"respawn " + alpha.JobID}, []string{"respawn " + beta.JobID})
 }
 
 func TestTheVersionIsCached(t *testing.T) {
@@ -279,9 +279,9 @@ func TestARestartedSessionWithoutAStatusYetDoesNotStopTheRun(t *testing.T) {
 	starting.Status = ""
 	h.agents.snapshots = [][]claude.Session{{alpha, beta}, {starting, beta}}
 	// Each respawn takes long enough that the next session is listed again.
-	h.agents.beforeRespawn = func(string) { h.now = h.now.Add(freshFor) }
+	h.agents.beforeRespawn = func(string) { h.advance(freshFor) }
 
-	h.ok(t, "restart", "alpha", "beta")
+	h.ok(t, "restart", "--parallel", "1", "alpha", "beta")
 
 	assertCalls(t, h, "respawn "+alpha.JobID, "respawn "+beta.JobID)
 }
@@ -293,9 +293,9 @@ func TestASessionListedAgainWithoutAStatusIsRefused(t *testing.T) {
 	odd := beta
 	odd.Status = ""
 	h.agents.snapshots = [][]claude.Session{{alpha, beta}, {alpha, odd}}
-	h.agents.beforeRespawn = func(string) { h.now = h.now.Add(freshFor) }
+	h.agents.beforeRespawn = func(string) { h.advance(freshFor) }
 
-	h.fails(t, "restart", "alpha", "beta")
+	h.fails(t, "restart", "--parallel", "1", "alpha", "beta")
 
 	assertCalls(t, h, "respawn "+alpha.JobID)
 	assertContains(t, h.err.String(), "beta is running but has no status")

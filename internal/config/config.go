@@ -31,6 +31,7 @@ import (
 type Config struct {
 	Ping     Ping     `yaml:"ping"`
 	Wait     Wait     `yaml:"wait"`
+	Restart  Restart  `yaml:"restart"`
 	Output   Output   `yaml:"output"`
 	MCP      MCP      `yaml:"mcp"`
 	Accounts Accounts `yaml:"accounts"`
@@ -80,6 +81,31 @@ type Ping struct {
 // Wait holds how long --wait waits by default.
 type Wait struct {
 	Timeout Duration `yaml:"timeout"`
+}
+
+// Restart holds how many sessions restart, pause, resume, and ping handle at
+// a time.
+type Restart struct {
+	Parallel Count `yaml:"parallel"`
+}
+
+// Count is a whole number, 1 or more; 0 means it is not set.
+type Count int
+
+// UnmarshalYAML implements yaml.Unmarshaler. It takes a number, quoted or not,
+// since config set writes every value as a string. A null value is no
+// setting.
+func (c *Count) UnmarshalYAML(n *yaml.Node) error {
+	if isNull(n) {
+		*c = 0
+		return nil
+	}
+	v, err := strconv.Atoi(n.Value)
+	if err != nil || v < 1 {
+		return fmt.Errorf("line %d: %q is not a whole number, 1 or more", n.Line, n.Value)
+	}
+	*c = Count(v)
+	return nil
 }
 
 // Output holds the default -o format of ls and where, and how text tables
@@ -156,6 +182,12 @@ var Keys = []Key{
 			return ""
 		}
 		return time.Duration(c.Wait.Timeout).String()
+	}, false},
+	{"restart.parallel", "how many sessions restart, pause, resume, and ping handle at a time: 4 unless set", func(c Config) string {
+		if c.Restart.Parallel == 0 {
+			return ""
+		}
+		return strconv.Itoa(int(c.Restart.Parallel))
 	}, false},
 	{"output.format", "the default -o of the commands that list or report: text, json, or yaml", func(c Config) string { return c.Output.Format }, false},
 	{"output.dirs", "how text tables shorten a directory too long for its column: middle, fish, or full", func(c Config) string { return c.Output.Dirs }, false},

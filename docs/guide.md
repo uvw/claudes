@@ -88,6 +88,7 @@ writing. A session with no process runs no subagents or shells, whatever its
 | `-u`, `--outdated`  | `restart`                                                          | Only sessions on an older Claude Code                             |
 | `--pinned`          | `restart`, `pause`, `gc`                                           | Without targets, take pinned sessions too                         |
 | `--forget`          | `resume`                                                           | Drop the named sessions from the park list                        |
+| `--parallel N`      | `restart`, `pause`, `resume`, `ping`                               | Handle up to N sessions at a time; 4 by default                   |
 | `--older-than AGE`  | `gc`                                                               | Without targets, only sessions finished over AGE ago; 7d          |
 | `--force`           | `restart`, `pause`, `resume`, `ping`, `stop`, `gc`, `pin`, `unpin` | Act although a compatibility check failed                         |
 | `--account ACCOUNT` | every command that lists or acts on sessions                       | Only that account's sessions; see [Accounts](#accounts)           |
@@ -103,6 +104,20 @@ letter case, which stands for the local midnight that starts it: `today`,
 month). So `session ls -l today` lists the sessions active since midnight, and
 `session gc --older-than month` takes the sessions last active before this month
 began. `--timeout` and `wait.timeout` take `30m` or `1h30m`, not days.
+
+### Sessions at once
+
+`restart`, `pause`, `resume`, and `ping` handle up to four sessions at a time.
+`--parallel N` changes that for one run, and `restart.parallel` in
+[Configuration](reference.md#configuration) changes the default for all four.
+`--parallel 1` handles them one after another. Each restart starts a `claude`
+process and its MCP servers, so four keeps the load bounded.
+
+Progress lines and the report keep the plan's order, however the sessions
+finish, so a slow session holds back the lines after it. Sessions in flight that
+wait for a stop or a start share each `claude agents` listing of their account.
+The session running claudes still goes last, alone, once every other session has
+finished.
 
 ## Naming sessions
 
@@ -149,18 +164,19 @@ claudes is built to restart and stop sessions without losing work:
    `--permission-mode`, so a ping, a restart, or `resume` keeps them.
 5. **Restarts are checked.** After a restart, claudes checks that each respawned
    session is running again.
-6. **Its own session goes last.** The session running claudes is handled after
-   everything else is printed, because stopping it ends the command.
+6. **Its own session goes last.** The session running claudes is handled alone,
+   after every other session has finished and everything else is printed,
+   because stopping it ends the command.
 7. **Agent teams stay intact.** Stopping a session that leads an agent team also
    stops its teammates, and in-process teammates cannot be resumed. So bulk
    `restart` and `pause` leave such a lead alone. Named, with every other
    session you want, it goes ahead: the plan, `stop`, and `ping` name the
    teammates that stop with it, and a pinged lead can start them again. Check
    the `AGENTS` column of `claudes ls` before you `stop` or `ping` one.
-8. **Ctrl-C is graceful.** The first one finishes the session in hand, leaves
-   the rest untouched, and lists them. A second one ends claudes at once. On
-   macOS and Linux, SIGTERM and SIGHUP do the same, so a tool's timeout or a
-   closed terminal still gets the report.
+8. **Ctrl-C is graceful.** The first one lets the sessions in hand finish,
+   starts no more, and lists the rest, untouched. A second one ends claudes at
+   once. On macOS and Linux, SIGTERM and SIGHUP do the same, so a tool's timeout
+   or a closed terminal still gets the report.
 9. **Unfamiliar data stops it.** See
    [Compatibility](reference.md#compatibility).
 10. **One claudes changes sessions at a time.** Commands that stop, start,

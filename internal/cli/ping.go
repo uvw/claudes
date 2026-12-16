@@ -9,6 +9,7 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/uvw/claudes/internal/claude"
 	"github.com/uvw/claudes/internal/render"
 	"github.com/uvw/claudes/internal/target"
 )
@@ -19,6 +20,7 @@ const pingShort = "Pick up where you left off."
 
 func (app *App) pingCommand() *cobra.Command {
 	var message string
+	var parallel countFlag
 	cmd := &cobra.Command{
 		Use:   "ping TARGET...",
 		Short: "Send background sessions a message, or a prompt to carry on",
@@ -61,34 +63,33 @@ message that starts with - is refused, since claude would read it as an option.`
 				}
 			}
 			app.warnTeams(picked)
-			hand := context.WithoutCancel(ctx)
 			var failures []render.Failure
-			for i, s := range picked {
-				if ctx.Err() != nil {
-					notReached(app, picked[i:])
-					break
-				}
+			rest := inParallel(ctx, parallel.n, picked, func(ctx context.Context, s claude.Session) {
 				var err error
 				if s.Running() {
-					err = app.relaunch(hand, s, text)
-				} else if err = app.resumeSession(hand, s.ConfigDir, s.SessionID, s.Cwd, text); errors.Is(err, errNotYetRunning) {
-					app.warn("claudes: %s: %v.", s.Label(), err)
+					err = app.relaunch(ctx, s, text)
+				} else if err = app.resumeSession(ctx, s.ConfigDir, s.SessionID, s.Cwd, text); errors.Is(err, errNotYetRunning) {
+					inLane(ctx, func() { app.warn("claudes: %s: %v.", s.Label(), err) })
 					err = nil
 				} else if err != nil {
 					err = fmt.Errorf("not resumed (%w). Run: %s", err, s.ManualCommand())
 				}
-				if err != nil {
-					failures = append(failures, render.Failure{Label: s.Label(), Reason: err.Error(), Of: s})
-					app.progressFailed(s)
-					continue
-				}
-				app.progress("pinged", s, "")
-			}
+				inLane(ctx, func() {
+					if err != nil {
+						failures = append(failures, render.Failure{Label: s.Label(), Reason: err.Error(), Of: s})
+						app.progressFailed(s)
+						return
+					}
+					app.progress("pinged", s, "")
+				})
+			})
+			notReached(app, rest)
 			return app.reportFailures(failures)
 		},
 	}
 	cmd.Flags().StringVarP(&message, "message", "m", "", "the message to send, rather than ping.text")
 	app.addForce(cmd, forceUsage)
+	app.addParallel(cmd, &parallel)
 	return cmd
 }
 

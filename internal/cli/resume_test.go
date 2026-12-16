@@ -47,9 +47,9 @@ func TestResumeBringsParkedSessionsBackAndClearsTheFile(t *testing.T) {
 
 	h.ok(t, "resume", "--ping")
 
-	assertCalls(t, h,
-		"resume "+a.SessionID+" in alpha prompt=",
-		"resume "+busy.SessionID+" in busy prompt="+defaultPing,
+	assertCallsBySession(t, h,
+		[]string{"resume " + a.SessionID + " in alpha prompt="},
+		[]string{"resume " + busy.SessionID + " in busy prompt=" + defaultPing},
 	)
 	if _, err := os.Stat(h.app.Park.Path); !errors.Is(err, os.ErrNotExist) {
 		t.Fatalf("park file still there: %v", err)

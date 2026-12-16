@@ -355,6 +355,46 @@ func assertArgs(t *testing.T, calls []fake.Call, want ...[]string) {
 	}
 }
 
+// assertArgsBySession checks the calls of sessions claudes handles at once:
+// each of bySession is one session's calls, in order, and the sessions' calls
+// may interleave in any order.
+func assertArgsBySession(t *testing.T, calls []fake.Call, bySession ...[][]string) {
+	t.Helper()
+	got := argsOf(calls)
+	var all [][]string
+	for _, want := range bySession {
+		all = append(all, want...)
+		mine := slices.DeleteFunc(slices.Clone(got), func(args []string) bool {
+			return !slices.ContainsFunc(want, func(w []string) bool { return slices.Equal(w, args) })
+		})
+		if diff := cmp.Diff(want, mine); diff != "" {
+			t.Errorf("one session's calls (-want +got):\n%s", diff)
+		}
+	}
+	key := func(args []string) string { return strings.Join(args, "\x00") }
+	sorted := func(list [][]string) []string {
+		out := make([]string, 0, len(list))
+		for _, args := range list {
+			out = append(out, key(args))
+		}
+		slices.Sort(out)
+		return out
+	}
+	if diff := cmp.Diff(sorted(all), sorted(got)); diff != "" {
+		t.Fatalf("calls, in any order (-want +got):\n%s", diff)
+	}
+}
+
+// callOf is the call made with args.
+func callOf(t *testing.T, calls []fake.Call, args ...string) fake.Call {
+	t.Helper()
+	i := slices.IndexFunc(calls, func(c fake.Call) bool { return slices.Equal(c.Args, args) })
+	if i < 0 {
+		t.Fatalf("no call %q in %q", args, argsOf(calls))
+	}
+	return calls[i]
+}
+
 func assertContains(t *testing.T, text, want string) {
 	t.Helper()
 	if !strings.Contains(text, want) {

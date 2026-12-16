@@ -37,7 +37,7 @@ func TestPauseSavesTheListBeforeStopping(t *testing.T) {
 
 	h.ok(t, "pause")
 
-	assertCalls(t, h, "stop "+a.JobID, "stop "+busy.JobID)
+	assertCallsBySession(t, h, []string{"stop " + a.JobID}, []string{"stop " + busy.JobID})
 	entries, err := h.app.Park.Load()
 	if err != nil || len(entries) != 2 {
 		t.Fatalf("entries %v, err %v", entries, err)
