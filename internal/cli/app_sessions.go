@@ -23,6 +23,18 @@ func (app *App) listed(ctx context.Context, all bool) ([]claude.Session, error) 
 
 // listedIn is listed for the sessions of accts.
 func (app *App) listedIn(ctx context.Context, accts []*account, all bool) ([]claude.Session, error) {
+	sessions, err := app.relist(ctx, accts, all)
+	if err != nil {
+		return nil, err
+	}
+	if err := app.compatible(ctx, sessions); err != nil {
+		return nil, err
+	}
+	return sessions, nil
+}
+
+// relist lists the sessions of accts and notes when, without checking them.
+func (app *App) relist(ctx context.Context, accts []*account, all bool) ([]claude.Session, error) {
 	before := app.Now()
 	sessions, err := app.listIn(ctx, accts, all)
 	if err != nil {
@@ -30,9 +42,6 @@ func (app *App) listedIn(ctx context.Context, accts []*account, all bool) ([]cla
 	}
 	app.listedAt, app.lastList = before, sessions
 	app.log().Debug("listed sessions", "all", all, "count", len(sessions))
-	if err := app.compatible(ctx, sessions); err != nil {
-		return nil, err
-	}
 	return sessions, nil
 }
 

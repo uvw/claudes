@@ -303,10 +303,21 @@ const freshFor = 5 * time.Second
 
 // current is s as claude agents lists it now, listing again when the last
 // listing is older than freshFor, and whether it is still running.
+//
+// A listing taken again checks only s: the command checked every session when
+// it started, and a session it has just restarted can list no status for a
+// moment, which would otherwise stop the rest of the run.
 func (app *App) current(ctx context.Context, s claude.Session) (claude.Session, bool, error) {
 	if app.lastList == nil || app.Now().Sub(app.listedAt) >= freshFor {
-		if _, err := app.listed(ctx, true); err != nil {
+		if _, err := app.relist(ctx, app.selected(), true); err != nil {
 			return s, false, err
+		}
+		for _, x := range app.lastList {
+			if x.SessionID == s.SessionID && x.ConfigDir == s.ConfigDir {
+				if err := app.compatible(ctx, []claude.Session{x}); err != nil {
+					return s, false, err
+				}
+			}
 		}
 	}
 	for _, x := range app.lastList {

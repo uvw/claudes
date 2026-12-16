@@ -393,7 +393,9 @@ interface. So before a command changes anything, claudes checks what it read:
 
 - A session kind, status, job id, or session id it doesn't recognize, or an
   entry in `pins.json` that isn't a job id, stops the command before it acts.
-  `--force` goes ahead anyway, with a warning.
+  `--force` goes ahead anyway, with a warning. A command that lists sessions
+  again partway through checks only the session it is about to act on, since a
+  session it has just restarted can show no status for a moment.
 - A Claude Code outside the range claudes was tested with gets a warning, once
   per run. The installed version is cached for six hours.
 
