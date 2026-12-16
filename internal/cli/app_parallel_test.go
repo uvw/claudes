@@ -14,8 +14,8 @@ import (
 	"github.com/uvw/claudes/internal/claude"
 )
 
-// gate holds each call that enters it until n are inside at once, which only
-// happens when that many run at once, and counts the most inside at a time.
+// gate holds each call until n are inside, which happens only when n run at
+// once, and records the most inside at a time.
 type gate struct {
 	t      *testing.T
 	n      int

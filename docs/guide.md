@@ -114,10 +114,8 @@ began. `--timeout` and `wait.timeout` take `30m` or `1h30m`, not days.
 process and its MCP servers, so four keeps the load bounded.
 
 Progress lines and the report keep the plan's order, however the sessions
-finish, so a slow session holds back the lines after it. Sessions in flight that
-wait for a stop or a start share each `claude agents` listing of their account.
-The session running claudes still goes last, alone, once every other session has
-finished.
+finish, so a slow session holds back the lines after it. The session running
+claudes goes last, alone, once every other session has finished.
 
 ## Naming sessions
 

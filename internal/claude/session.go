@@ -35,8 +35,8 @@ type Session struct {
 	// ConfigDir is how claude reaches the account claudes listed the session
 	// under, which every call for it passes on.
 	ConfigDir ConfigDir `json:"-"`
-	// ListedAt is when claudes listed the session. A process that started
-	// later only reused its PID.
+	// ListedAt is when claudes listed the session. A process with its PID
+	// that started later is another process.
 	ListedAt time.Time `json:"-"`
 }
 

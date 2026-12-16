@@ -233,8 +233,8 @@ func (app *App) resume(ctx context.Context, targets []string, f *lifecycleFlags)
 		inLane(ctx, func() {
 			switch {
 			case errors.Is(err, errNotYetRunning):
-				// Kept parked, so a second claudes resume finds it if it
-				// never came up; one that did is skipped as running.
+				// It stays parked. If it never came up, the next claudes
+				// resume tries again; if it did, that run skips it as running.
 				app.warn("claudes: %s: %v.", r.Label(), err)
 			case err != nil:
 				failures = append(failures, render.Failure{Label: r.Label(), Reason: err.Error(), Of: r})

@@ -355,9 +355,8 @@ func assertArgs(t *testing.T, calls []fake.Call, want ...[]string) {
 	}
 }
 
-// assertArgsBySession checks the calls of sessions claudes handles at once:
-// each of bySession is one session's calls, in order, and the sessions' calls
-// may interleave in any order.
+// assertArgsBySession checks the calls of sessions run at once. Each entry of
+// bySession is one session's calls in order; sessions may interleave.
 func assertArgsBySession(t *testing.T, calls []fake.Call, bySession ...[][]string) {
 	t.Helper()
 	got := argsOf(calls)

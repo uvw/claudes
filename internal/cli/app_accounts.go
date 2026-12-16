@@ -130,9 +130,9 @@ func (app *App) accountAt(dir claude.ConfigDir) *account {
 // --account names, or else the one claudes runs as.
 func (app *App) resumeAccount() *account { return app.selected()[0] }
 
-// listIn lists the sessions of each of accts, each stamped with when; all
-// adds finished background sessions. With several accounts, an error names
-// the account.
+// listIn lists the sessions of accts and stamps each with ListedAt. all adds
+// finished background sessions. With several accounts, an error names the
+// account.
 //
 // The accounts are listed at once: each claude agents call spends most of its
 // 300 ms or so starting claude, so one after another the waits add up.

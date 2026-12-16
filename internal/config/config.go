@@ -92,9 +92,8 @@ type Restart struct {
 // Count is a whole number, 1 or more; 0 means it is not set.
 type Count int
 
-// UnmarshalYAML implements yaml.Unmarshaler. It takes a number, quoted or not,
-// since config set writes every value as a string. A null value is no
-// setting.
+// UnmarshalYAML takes a number, quoted or not, since config set writes every
+// value as a string. Null means unset.
 func (c *Count) UnmarshalYAML(n *yaml.Node) error {
 	if isNull(n) {
 		*c = 0

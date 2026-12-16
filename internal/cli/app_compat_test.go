@@ -269,9 +269,8 @@ func TestSessionMvAndResumeBgRefuseAListTheyDoNotRecognize(t *testing.T) {
 	assertContains(t, h.err.String(), "going ahead with --force")
 }
 
-// A session restart just respawned lists no status for a moment. Listing again
-// for the next session must not refuse it, since restart does not act on it
-// again.
+// A session restart just respawned lists no status for a moment. Listing
+// again for the next session must not refuse it.
 func TestARestartedSessionWithoutAStatusYetDoesNotStopTheRun(t *testing.T) {
 	h := newHarness(t)
 	alpha, beta := h.bg("alpha", "idle"), h.bg("beta", "idle")

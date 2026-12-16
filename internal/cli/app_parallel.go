@@ -13,12 +13,12 @@ import (
 )
 
 // defaultParallel is how many sessions restart, pause, resume, and ping handle
-// at a time. Each restart starts a claude process and its MCP servers, so all
-// at once would spike CPU, memory, and keychain logins.
+// at a time. Each restart starts claude and its MCP servers, so all at once
+// spikes CPU, memory, and keychain logins.
 const defaultParallel = 4
 
-// addParallel adds --parallel, which defaults to restart.parallel from the
-// config, or to defaultParallel.
+// addParallel adds --parallel, which defaults to restart.parallel, else
+// defaultParallel.
 func (app *App) addParallel(cmd *cobra.Command, n *countFlag) {
 	*n = countFlag{n: defaultParallel, least: 1}
 	if p := int(app.Config.Restart.Parallel); p > 0 {
@@ -27,17 +27,17 @@ func (app *App) addParallel(cmd *cobra.Command, n *countFlag) {
 	cmd.Flags().Var(n, "parallel", "how many sessions to handle at a time")
 }
 
-// inParallel runs do for each of items, up to n at a time, starting them in
-// order. Once ctx ends, as at the first Ctrl-C, it starts no more and returns
-// the items it never started; those in flight finish, since do runs under ctx
-// without its cancel. do prints through inLane.
+// inParallel runs do for each item, up to n at a time, in order. Once ctx
+// ends, as at the first Ctrl-C, it starts no more and returns the items it
+// never started. Items in flight finish, since do gets ctx without its cancel.
+// do prints through inLane.
 func inParallel[T any](ctx context.Context, n int, items []T, do func(ctx context.Context, item T)) (notStarted []T) {
 	hand := context.WithoutCancel(ctx)
 	all := &lanes{queued: make([][]func(), len(items)), done: make([]bool, len(items))}
 	slots := make(chan struct{}, max(n, 1))
 	var wg sync.WaitGroup
-	// A panic goes on in the caller's goroutine once the rest finish, so the
-	// deferred calls up the stack, such as freeing the run lock, still run.
+	// A panic is raised again in the caller once the rest finish, so deferred
+	// calls such as freeing the run lock still run.
 	var panicked atomic.Pointer[any]
 	for i, item := range items {
 		slots <- struct{}{}
@@ -51,8 +51,8 @@ func inParallel[T any](ctx context.Context, n int, items []T, do func(ctx contex
 					panicked.CompareAndSwap(nil, &r)
 				}
 			}()
-			// The lane prints before the slot frees, so with one slot each
-			// item's output is out before the next item starts.
+			// The lane finishes before the slot frees, so with one slot each
+			// item's output prints before the next item starts.
 			defer func() { <-slots }()
 			defer all.finish(i)
 			do(context.WithValue(hand, laneKey{}, lane{all, i}), item)
@@ -65,9 +65,9 @@ func inParallel[T any](ctx context.Context, n int, items []T, do func(ctx contex
 	return notStarted
 }
 
-// lanes holds the output of items that run at once, so it prints in their
-// order: the first unfinished item prints as it goes, and each later one keeps
-// its output until every item before it has finished.
+// lanes prints the output of items that run at once in item order. The first
+// unfinished item prints as it goes, and each later one holds its output until
+// every item before it finishes.
 type lanes struct {
 	mu     sync.Mutex
 	head   int
@@ -84,9 +84,8 @@ type lane struct {
 type laneKey struct{}
 
 // inLane runs print, which prints or collects one item's results, in the order
-// of the item ctx belongs to. Outside inParallel it runs at once. The calls of
-// every lane run one at a time, so print may append to what they share, and
-// must not call inLane itself.
+// of ctx's item. Outside inParallel it runs at once. Calls never overlap, so
+// print may append to shared results, but it must not call inLane.
 func inLane(ctx context.Context, print func()) {
 	l, ok := ctx.Value(laneKey{}).(lane)
 	if !ok {
@@ -102,8 +101,8 @@ func inLane(ctx context.Context, print func()) {
 	l.all.queued[l.i] = append(l.all.queued[l.i], print)
 }
 
-// finish marks item i done, and prints what the items after it kept, up to the
-// next one still running.
+// finish marks item i done and prints the held output of the items after it,
+// up to the next unfinished one.
 func (all *lanes) finish(i int) {
 	all.mu.Lock()
 	defer all.mu.Unlock()
@@ -119,11 +118,11 @@ func (all *lanes) finish(i int) {
 	}
 }
 
-// polls lets the waits of sessions in flight share claude agents listings, so
-// each poll lists an account once however many sessions wait on it.
+// polls lets concurrent waits share claude agents listings: one listing per
+// account per poll, however many sessions wait.
 type polls struct {
 	mu sync.Mutex
-	// started counts the listings started, and numbers each.
+	// started numbers the listings.
 	started int
 	// flights are the listings running now, by account.
 	flights map[claude.ConfigDir]*flight
@@ -137,10 +136,9 @@ type flight struct {
 	err      error
 }
 
-// waitList returns a function that lists the sessions of dir's account,
-// finished ones too, for a wait that starts now. Each call returns a listing
-// that started after the wait's previous look, and waits that look while one
-// runs share it.
+// waitList returns a lister for one wait on dir's account, finished sessions
+// included. Each call returns a listing that started after the wait's previous
+// call, shared with other waits that call while it runs.
 func (app *App) waitList(dir claude.ConfigDir) func(ctx context.Context) ([]claude.Session, error) {
 	p := &app.polls
 	p.mu.Lock()
@@ -171,9 +169,9 @@ func (app *App) waitList(dir claude.ConfigDir) func(ctx context.Context) ([]clau
 					return nil, ctx.Err()
 				}
 			}
-			// A listing that started before this wait last looked may
-			// predate what it waits for, and one that another wait's Ctrl-C
-			// cut short says nothing.
+			// Skip a listing that started before this wait's last call, since
+			// it may predate what the wait is for, and one another wait's
+			// Ctrl-C cut short.
 			if f.n <= seen || errors.Is(f.err, context.Canceled) && ctx.Err() == nil {
 				continue
 			}

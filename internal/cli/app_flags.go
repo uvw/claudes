@@ -179,7 +179,7 @@ func calendarStart(word string, now time.Time) (start time.Time, ok bool) {
 	return time.Date(y, m, d, 0, 0, 0, 0, now.Location()), true
 }
 
-// countFlag is a flag that takes a whole number, least or more.
+// countFlag takes a whole number no smaller than least.
 type countFlag struct{ n, least int }
 
 func (c *countFlag) String() string { return strconv.Itoa(c.n) }

@@ -36,8 +36,8 @@ var jobIDPattern = regexp.MustCompile(`^[0-9a-f]{8}$`)
 // respawn, and rm accept only a known 8-character job id. Each call to
 // Sessions moves to the next snapshot, and the last one repeats. A session
 // stopped through the fake shows as stopped until it is resumed, respawned,
-// or the fake moves to a new snapshot. It takes calls at once, as claudes
-// makes them for sessions it handles at once; the hooks run outside its lock.
+// or the fake moves to a new snapshot. It takes concurrent calls, and the
+// hooks run outside its lock.
 type fakeAgents struct {
 	mu        sync.Mutex
 	snapshots [][]claude.Session
@@ -355,8 +355,7 @@ func (w *cutWriter) Write(p []byte) (int, error) {
 }
 
 type harness struct {
-	// mu guards the clock and what the harness records, since claudes
-	// handles sessions at once.
+	// mu guards the clock and what the harness records.
 	mu         sync.Mutex
 	app        *App
 	agents     *fakeAgents
@@ -574,9 +573,8 @@ func assertCalls(t *testing.T, h *harness, want ...string) {
 	}
 }
 
-// assertCallsBySession checks the calls when sessions run at once: each of
-// bySession is one session's calls, in order, and the sessions' calls may
-// interleave in any order.
+// assertCallsBySession checks the calls of sessions run at once. Each entry of
+// bySession is one session's calls in order; sessions may interleave.
 func assertCallsBySession(t *testing.T, h *harness, bySession ...[]string) {
 	t.Helper()
 	var all []string

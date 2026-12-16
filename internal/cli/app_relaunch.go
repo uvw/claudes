@@ -307,12 +307,10 @@ const freshFor = 5 * time.Second
 // current is s as claude agents lists it now, listing again when the last
 // listing is older than freshFor, and whether it is still running.
 //
-// A listing taken again checks only s: the command checked every session when
-// it started, and a session it has just restarted can list no status for a
-// moment, which would otherwise stop the rest of the run.
-//
-// Sessions handled at once share the listing, so one that finds it stale lists
-// again for all of them.
+// A new listing checks only s. The command checked every session at its
+// start, and a session it just restarted can list no status for a moment.
+// Sessions handled at once share the listing, so the first to find it stale
+// lists again for all.
 func (app *App) current(ctx context.Context, s claude.Session) (claude.Session, bool, error) {
 	app.listMu.Lock()
 	defer app.listMu.Unlock()

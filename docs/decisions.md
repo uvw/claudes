@@ -572,18 +572,16 @@ and `--parallel` or `restart.parallel` changes it
 goes last, alone, once every other session has finished. The first Ctrl-C lets
 the sessions in flight finish and starts no more.
 
-Why: each session takes about 1.7 s, most of it waiting for its stop to land, so
-one at a time a `restart --outdated` across 20 sessions takes about 35 s, the
-stretch an emergency tool keeps you watching. Each respawn starts a `claude`
-process and its MCP servers, so 20 at once would spike CPU and memory and send a
-burst of logins to the keychain. Four keeps most of the speedup at a bounded
-load. The host goes alone because stopping it ends claudes, so every other
-session's report line, resume command, and park write must be out first. A
-session cannot be stopped halfway safely, so a Ctrl-C lets those in flight
-finish, and the rest stay untouched and listed. Waits share each `claude agents`
-listing of an account, so four sessions in flight list it once per poll, not
-four times. Progress and the report keep the plan's order, so they read the same
-however the sessions finish.
+Why: each session takes about 1.7 s, mostly waiting for its stop to land. One at
+a time, a `restart --outdated` across 20 sessions takes about 35 s. Each respawn
+starts `claude` and its MCP servers, so 20 at once spikes CPU and memory and
+sends a burst of logins to the keychain. Four keeps most of the speedup at a
+bounded load. The host goes alone because stopping it ends claudes, so every
+other session's report line, resume command, and park write must come first. A
+session cannot be safely stopped halfway, so a Ctrl-C lets those in flight
+finish and lists the rest untouched. Waits share each account's `claude agents`
+listing, so four sessions in flight list it once per poll. Progress and the
+report keep the plan's order however the sessions finish.
 
 Weighed: every session at once, which brings the load above; one at a time,
 which `--parallel 1` keeps; and printing each line as its session finishes,
