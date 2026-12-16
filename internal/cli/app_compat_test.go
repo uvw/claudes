@@ -269,6 +269,38 @@ func TestSessionMvAndResumeBgRefuseAListTheyDoNotRecognize(t *testing.T) {
 	assertContains(t, h.err.String(), "going ahead with --force")
 }
 
+// A session restart just respawned lists no status for a moment. Listing again
+// for the next session must not refuse it, since restart does not act on it
+// again.
+func TestARestartedSessionWithoutAStatusYetDoesNotStopTheRun(t *testing.T) {
+	h := newHarness(t)
+	alpha, beta := h.bg("alpha", "idle"), h.bg("beta", "idle")
+	starting := alpha
+	starting.Status = ""
+	h.agents.snapshots = [][]claude.Session{{alpha, beta}, {starting, beta}}
+	// Each respawn takes long enough that the next session is listed again.
+	h.agents.beforeRespawn = func(string) { h.now = h.now.Add(freshFor) }
+
+	h.ok(t, "restart", "alpha", "beta")
+
+	assertCalls(t, h, "respawn "+alpha.JobID, "respawn "+beta.JobID)
+}
+
+// The session being acted on is still checked when it is listed again.
+func TestASessionListedAgainWithoutAStatusIsRefused(t *testing.T) {
+	h := newHarness(t)
+	alpha, beta := h.bg("alpha", "idle"), h.bg("beta", "idle")
+	odd := beta
+	odd.Status = ""
+	h.agents.snapshots = [][]claude.Session{{alpha, beta}, {alpha, odd}}
+	h.agents.beforeRespawn = func(string) { h.now = h.now.Add(freshFor) }
+
+	h.fails(t, "restart", "alpha", "beta")
+
+	assertCalls(t, h, "respawn "+alpha.JobID)
+	assertContains(t, h.err.String(), "beta is running but has no status")
+}
+
 func TestARunningSessionWithoutAStatusIsRefused(t *testing.T) {
 	h := newHarness(t)
 	h.agents.snapshots = [][]claude.Session{{h.bg("alpha", "")}}
