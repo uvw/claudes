@@ -1,6 +1,6 @@
 module github.com/uvw/claudes/tools
 
-go 1.27.4
+go 1.27.5
 
 tool (
 	github.com/google/go-licenses/v2
