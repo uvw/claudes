@@ -128,6 +128,20 @@ func TestReadTallyKnowsTheAPIRequestRoute(t *testing.T) {
 	}
 }
 
+// Claude Code records where the data a session read came from, and which
+// session a copy was made from. Neither holds conversation.
+func TestReadTallyKnowsTheDataFlowRecords(t *testing.T) {
+	a := activityOf(t, []string{
+		`{"type":"derived-from","sessions":["s0"],"sessionId":"s","v":1}`,
+		`{"type":"user","entrypoint":"sdk-cli","message":{"role":"user","content":"ping"}}`,
+		`{"type":"data-flow-records","records":[],"snapshot":{},"sessionId":"s","v":1}`,
+		`{"type":"data-flow-incomplete","codes":[],"sessionId":"s","v":1}`,
+	})
+	if !a.Complete() || !a.Headless {
+		t.Fatalf("complete %v, headless %v", a.Complete(), a.Headless)
+	}
+}
+
 func TestReadTallyTellsHeadlessSessionsByTheirEntryPoint(t *testing.T) {
 	for _, tc := range []struct {
 		what    string
