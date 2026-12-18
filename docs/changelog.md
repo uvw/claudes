@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.11.0](https://github.com/uvw/claudes/compare/v0.10.1...v0.11.0) (2026-12-18)
+
+
+### Features
+
+* **cli:** export and import past sessions across machines ([#49](https://github.com/uvw/claudes/issues/49)) ([a704261](https://github.com/uvw/claudes/commit/a704261d671d5cc0e683a5ec87feb49b135c097b))
+* **cli:** list sessions by directory with path targets and --in ([#48](https://github.com/uvw/claudes/issues/48)) ([fcdf198](https://github.com/uvw/claudes/commit/fcdf198b0c641b816e12fedbc9af377597e672d6))
+* **cli:** move sessions between accounts, and add short flags, aliases, and config defaults ([#45](https://github.com/uvw/claudes/issues/45)) ([523b05e](https://github.com/uvw/claudes/commit/523b05e1294b1d42478e609b169d889524ccfae5))
+
+
+### Bug fixes
+
+* **cli:** report a job claude rm left listed, and test against claude code 2.1.353 ([#43](https://github.com/uvw/claudes/issues/43)) ([2ff6d1d](https://github.com/uvw/claudes/commit/2ff6d1dad90ea4c3792f651ac8c514e407911349))
+* **jobs:** count running monitors under SHELLS ([#47](https://github.com/uvw/claudes/issues/47)) ([0af9ea9](https://github.com/uvw/claudes/commit/0af9ea9bb334c119f6d0c213dee20067c3722d0b))
+
 ## [0.10.1](https://github.com/uvw/claudes/compare/v0.10.0...v0.10.1) (2026-12-18)
 
 ### Bug fixes
