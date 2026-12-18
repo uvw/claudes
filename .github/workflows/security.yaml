@@ -58,7 +58,7 @@ jobs:
       - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           # Pinned, so a new zizmor release cannot turn this job red on its own.
-          version: 1.32.0
+          version: 1.33.1
           # SARIF for code scanning. It exits 0 on a finding.
           advanced-security: true
 
