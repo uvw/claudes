@@ -128,8 +128,9 @@ claudes cd api                   # jump to a session's directory (see Shell setu
 claudes doctor                   # check claudes against the installed Claude Code
 ```
 
-`restart`, `pause`, `resume`, and `gc` take `--dry-run` to show their plan
-first. `ping`, `stop`, `pin`, and `unpin` act on the sessions you name.
+`restart`, `hop`, `pause`, `resume`, `gc`, and `session gc` take `--dry-run` to
+show their plan first. `ping`, `stop`, `pin`, and `unpin` act on the sessions
+you name.
 
 ## Install
 
@@ -195,7 +196,7 @@ how they act and keep work safe.
 
 With several Claude accounts, such as the profiles
 [claude-swap](https://github.com/realiti4/claude-swap) runs sessions in, every
-command covers each account, and `--account ACCOUNT` narrows it to one.
+command covers each account, and `--account ACCOUNT` (`-A`) narrows it to one.
 [Accounts](https://github.com/uvw/claudes/blob/main/docs/guide.md#accounts) says
 how claudes finds them.
 
@@ -231,7 +232,7 @@ Every session with a transcript, past or running (`claudes s` and
 | `session mv TARGET DIR`          | Copy one to another directory, so it resumes there       |
 | `session export TARGET`          | Write one to an archive, to take to another machine      |
 | `session import FILE`            | Unpack an archive, with its paths mapped to this machine |
-| `session du`                     | Disk space by directory; `--top N` for the biggest       |
+| `session du [TARGET...]`         | Disk space by directory; `--top N` for the biggest       |
 | `session triage`                 | Sort them into remove, review, and keep                  |
 | `session gc [TARGET...]`         | Move empty, copied, and leftover sessions to the trash   |
 | `session restore [TARGET...]`    | Put back what claudes moved to the trash                 |

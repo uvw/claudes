@@ -13,7 +13,7 @@ Pick a format with `-o`:
 | `session ls`, `show`, `where`, `du`, `search`, and `triage` | text, json, yaml | `output.format`, or text |
 | `doctor`, `doctor env`                                      | text, json, yaml | `output.format`, or text |
 | `mcp ls`, `mcp profiles`                                    | text, json, yaml | `output.format`, or text |
-| `restart`, `pause`, `resume`, `ping`, and `stop`            | text, json, yaml | text                     |
+| `restart`, `hop`, `pause`, `resume`, `ping`, and `stop`     | text, json, yaml | text                     |
 | `gc`, `pin`, `unpin`, `session gc`, `session restore`       | text, json, yaml | text                     |
 | `logs`                                                      | text, json       | text                     |
 
@@ -27,6 +27,7 @@ A few cases differ:
 3. `logs -o json` prints the transcript records themselves, one per line.
 4. `session restore` without targets prints the list in [Restoring](#restoring),
    and with targets a [report](#reports).
+5. `session export -o FILE` names the archive it writes, not a format.
 
 Text tables and plans cut a name longer than 40 characters, and
 `session ls --wide` a git branch longer than 24, with `…`. A branch loses its
@@ -103,7 +104,8 @@ keeps growing over the session's life, so it is not the size of the context.
 
 #### Past sessions
 
-`session ls` prints a list of these, and `session show` prints one:
+`session ls` and `session where` print a list of these, and `session show`
+prints one:
 
 | Field                   | Meaning                                                     |
 | ----------------------- | ----------------------------------------------------------- |
@@ -255,7 +257,7 @@ and values.
 
 #### Reports
 
-`restart`, `pause`, `resume`, `ping`, `stop`, `gc`, `pin`, `unpin`,
+`restart`, `hop`, `pause`, `resume`, `ping`, `stop`, `gc`, `pin`, `unpin`,
 `session gc`, and `session restore` with targets print one report when they
 finish:
 
@@ -382,7 +384,7 @@ session:
 ```
 
 `restart.parallel` takes a whole number, 1 or more, and sets the default of
-`--parallel` for `restart`, `pause`, `resume`, and `ping`
+`--parallel` for `restart`, `hop`, `pause`, `resume`, and `ping`
 ([Sessions at once](guide.md#sessions-at-once)).
 
 `restart.ping`, `ls.all`, `ls.wide`, `session.resume.bg`, and `session.ls.wide`
@@ -467,23 +469,26 @@ names are relative, with `/` between their parts:
 
 `manifest.json` holds:
 
-| Field            | Meaning                                                          |
-| ---------------- | ---------------------------------------------------------------- |
-| `format`         | The archive format, 1. `import` refuses any other                |
-| `sessionId`      | The session id, which `import` keeps                             |
-| `name`           | Its name, or left out                                            |
-| `cwd`            | The directory it ran in                                          |
-| `repoDir`        | The top directory of the git repository `cwd` is in, or left out |
-| `remote`         | The repository's `origin` URL, which `import` finds a clone by   |
-| `branch`         | The branch checked out at export                                 |
-| `gitStatus`      | What `git status --porcelain` printed, one line each             |
-| `home`           | The home directory, which `import` maps to its own               |
-| `os`             | The OS, as Go names it: `darwin`, `linux`, or `windows`          |
-| `claudeVersion`  | The Claude Code that wrote the transcript                        |
-| `claudesVersion` | The claudes that wrote the archive                               |
-| `exportedAt`     | When it was written                                              |
-| `backgroundJob`  | Whether agent view had a job for it, which does not travel       |
-| `pinned`         | Whether that job was pinned, which does not travel               |
+| Field            | Meaning                                                        |
+| ---------------- | -------------------------------------------------------------- |
+| `format`         | The archive format, 1. `import` refuses any other              |
+| `sessionId`      | The session id, which `import` keeps                           |
+| `name`           | Its name                                                       |
+| `cwd`            | The directory it ran in                                        |
+| `repoDir`        | The top directory of the git repository `cwd` is in            |
+| `remote`         | The repository's `origin` URL, which `import` finds a clone by |
+| `branch`         | The branch checked out at export                               |
+| `gitStatus`      | What `git status --porcelain` printed, one line each           |
+| `home`           | The home directory, which `import` maps to its own             |
+| `os`             | The OS, as Go names it: `darwin`, `linux`, or `windows`        |
+| `claudeVersion`  | The Claude Code that wrote the transcript                      |
+| `claudesVersion` | The claudes that wrote the archive                             |
+| `exportedAt`     | When it was written                                            |
+| `backgroundJob`  | Whether agent view had a job for it, which does not travel     |
+| `pinned`         | Whether that job was pinned, which does not travel             |
+
+Every field but `format`, `sessionId`, `cwd`, `home`, `os`, and `exportedAt` is
+left out when it is empty or false.
 
 The archive is written with mode 0600, into a temporary file beside it that is
 renamed into place. `import` refuses an archive with any other entry, a link, an

@@ -111,8 +111,8 @@ type Wait struct {
 	Timeout Duration `yaml:"timeout"`
 }
 
-// Restart holds how many sessions restart, pause, resume, and ping handle at
-// a time, and whether restart, hop, and resume ping by default.
+// Restart holds how many sessions restart, hop, pause, resume, and ping handle
+// at a time, and whether restart, hop, and resume ping by default.
 type Restart struct {
 	Parallel Count  `yaml:"parallel"`
 	Ping     Switch `yaml:"ping"`
@@ -278,7 +278,7 @@ var Keys = []Key{
 		}
 		return time.Duration(c.Wait.Timeout).String()
 	}, false},
-	{"restart.parallel", "how many sessions restart, pause, resume, and ping handle at a time: 4 unless set", func(c Config) string {
+	{"restart.parallel", "how many sessions restart, hop, pause, resume, and ping handle at a time: 4 unless set", func(c Config) string {
 		return countValue(c.Restart.Parallel)
 	}, false},
 	{"restart.ping", "whether restart, hop, and resume ping as --ping does: true or false", func(c Config) string { return c.Restart.Ping.value() }, false},

@@ -159,9 +159,10 @@ heredoc, and never run it through Prettier.
 4. **`~/.claude/jobs/` and `claude agents --json` are not stable Claude Code
    interfaces.** `internal/compat` checks what claudes reads, and a write
    command refuses what it does not recognize. When the weekly Compatibility
-   workflow opens an issue, run `claudes doctor`, update `kinds`, `statuses`, or
-   `commands` in `internal/compat` as needed, refresh the scrubbed samples in
-   `internal/compat/testdata` from the run's log, and raise `compat.Tested`.
+   workflow opens an issue, run `claudes doctor`, update `kinds`, `statuses`,
+   `commands`, or `flags` in `internal/compat` as needed, refresh the scrubbed
+   samples in `internal/compat/testdata` from the run's log, and raise
+   `compat.Tested`.
 5. **`pins.json` must stay byte-compatible with agent view.** It is a JSON array
    indented by two spaces with no trailing newline, written atomically under a
    `pins.json.lock` directory that goes stale after five seconds. Unpinning also
@@ -197,11 +198,11 @@ heredoc, and never run it through Prettier.
     type that holds no conversation, add it to `bookkeeping` in
     `internal/transcripts/transcripts.go`, or such sessions pile up.
 
-13. **`restart`, `pause`, `resume`, and `ping` handle sessions at once, through
-    `inParallel`.** Printing or collecting results from a session's work goes
-    through `inLane`, or it lands out of plan order. A test that checks calls
-    across sessions uses `assertCallsBySession`, or `--parallel 1` when the
-    order itself is what it checks.
+13. **`restart`, `hop`, `pause`, `resume`, and `ping` handle sessions at once,
+    through `inParallel`.** Printing or collecting results from a session's work
+    goes through `inLane`, or it lands out of plan order. A test that checks
+    calls across sessions uses `assertCallsBySession`, or `--parallel 1` when
+    the order itself is what it checks.
 
 14. **A moving session stays parked, with its `park.Move`, until its old job is
     removed.** `finishMove` removes the old job only once the session runs under

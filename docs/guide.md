@@ -35,10 +35,11 @@ stays correct if claudes adds a command of the same name. In PowerShell with
 never receives a bare `--`. `claudes COMMAND --help` describes each command and
 its flags.
 
-Some commands answer to a second name: `respawn` for `restart`, `tell` for
-`ping`, `up` for `resume`, `down` for `pause`, `kill` for `stop`, `log` for
-`logs`, `info` for `session show`, and `teams` for `team`. `team` alone runs
-`team ls`. `restart --all` is `restart --pinned`, as in `claude respawn --all`.
+Some commands answer to a second name: `list` for `ls`, `respawn` for `restart`,
+`tell` for `ping`, `up` for `resume`, `down` for `pause`, `kill` for `stop`,
+`log` for `logs`, `info` for `session show`, and `teams` for `team`. `team`
+alone runs `team ls`. `restart --all` is `restart --pinned`, as in
+`claude respawn --all`.
 
 A ping cuts off a turn in progress, and each session takes the `-m` message as
 its next prompt. Without `-m`, `ping` sends "Pick up where you left off.". Every
@@ -109,10 +110,12 @@ writing. A session with no process runs no subagents or shells, whatever its
 | `-o`, `--output`          | the commands in [Output](reference.md#output)                      | Print `text`, `json`, or `yaml`                                     |
 | `-v`, `--verbose`         | every command                                                      | Log each `claude` call and step to stderr                           |
 
-`hop` takes the flags of `restart` except `--outdated` and `--pinned`.
-`restart --to ACCOUNT` moves the named sessions to ACCOUNT, as `hop` does; see
-[Moving sessions](#moving-sessions). `session gc` takes `--older-than` too, but
-there it has no default and picks sessions idle that long. `session mv` and
+`hop` takes the flags of `restart` except `--outdated`, `--pinned`, `--all`, and
+`--to`. `restart --to ACCOUNT` moves the named sessions to ACCOUNT, as `hop`
+does; see [Moving sessions](#moving-sessions). `session gc` takes `--older-than`
+too, but there it has no default and picks sessions idle that long.
+`session restore` takes `--dry-run` and `--confirm` too, and `session import`
+takes `--dry-run`. `session mv`, `session export`, `session import`, and
 `session resume --bg` take a `--force` of their own, which `--help` describes.
 `--older-than` and `--since` take days, such as `7d`, as well as `12h` or `30m`.
 They also take a calendar word, in any letter case, which stands for the local
@@ -122,19 +125,17 @@ active since midnight, and `session gc --older-than month` takes the sessions
 last active before this month began. `--since all` sets no limit. `--timeout`
 and `wait.timeout` take `30m` or `1h30m`, not days.
 
-`config.yaml` sets the defaults of some flags, and the flag still wins for one
-run, as in `--ping=false` or `--since all`. The keys are `restart.ping`,
-`ls.all`, `ls.wide`, `session.ls.wide`, `session.ls.since`, `session.resume.bg`,
-`logs.tail` (for `logs -f`), and `session.gc.kinds`
-([Configuration](reference.md#configuration)). Safeguards get no default, and
-neither do `--interactive` and `--pinned`, which widen what a bulk command
-picks.
+`config.yaml` sets the defaults of some flags, such as `restart.ping` for
+`--ping` and `ls.all` for `-a`, and the flag still wins for one run, as in
+`--ping=false` or `--since all`. [Configuration](reference.md#configuration)
+lists them. Safeguards get no default, and neither do `--interactive` and
+`--pinned`, which widen what a bulk command picks.
 
 ### Sessions at once
 
-`restart`, `pause`, `resume`, and `ping` handle up to four sessions at a time.
-`--parallel N` changes that for one run, and `restart.parallel` in
-[Configuration](reference.md#configuration) changes the default for all four.
+`restart`, `hop`, `pause`, `resume`, and `ping` handle up to four sessions at a
+time. `--parallel N` changes that for one run, and `restart.parallel` in
+[Configuration](reference.md#configuration) changes the default for all of them.
 `--parallel 1` handles them one after another. Each restart starts a `claude`
 process and its MCP servers, so four keeps the load bounded.
 

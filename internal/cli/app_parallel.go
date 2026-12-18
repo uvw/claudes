@@ -12,9 +12,9 @@ import (
 	"github.com/uvw/claudes/internal/claude"
 )
 
-// defaultParallel is how many sessions restart, pause, resume, and ping handle
-// at a time. Each restart starts claude and its MCP servers, so all at once
-// spikes CPU, memory, and keychain logins.
+// defaultParallel is how many sessions restart, hop, pause, resume, and ping
+// handle at a time. Each restart starts claude and its MCP servers, so all at
+// once spikes CPU, memory, and keychain logins.
 const defaultParallel = 4
 
 // addParallel adds --parallel, which defaults to restart.parallel, else
