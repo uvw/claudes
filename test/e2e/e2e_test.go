@@ -837,7 +837,8 @@ func TestEachCallRunsWithTheSessionsAccount(t *testing.T) {
 }
 
 // hop stops a session under its own account, starts a job for it under the
-// new one with the old job's name and options, and removes the old job.
+// new one with the old job's name and options and the setting that keeps it
+// from asking about its new account, and removes the old job.
 func TestHopMovesASessionToAnotherAccount(t *testing.T) {
 	w := newWorld(t)
 	work := filepath.Join(w.root, "work-claude")
@@ -855,7 +856,8 @@ func TestHopMovesASessionToAnotherAccount(t *testing.T) {
 	w.ok("hop", "alpha", "work")
 
 	got := w.actions()
-	resume := []string{"--bg", "--name=alpha", "--model", "m", "--resume", alpha.SessionID}
+	resume := []string{"--bg", "--name=alpha", "--model", "m",
+		"--settings", `{"env":{"CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG":"1"}}`, "--resume", alpha.SessionID}
 	assertArgs(t, got, []string{"stop", alpha.ID}, resume, []string{"rm", alpha.ID})
 	for _, c := range []struct {
 		args []string

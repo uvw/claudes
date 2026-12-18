@@ -137,3 +137,21 @@ func TestOneEachKeepsOneEventPerRecord(t *testing.T) {
 		t.Fatal("no events gave some")
 	}
 }
+
+func TestOwnerIsTheAccountTheFirstOwnerRecordNames(t *testing.T) {
+	path := filepath.Join(t.TempDir(), sid+".jsonl")
+	write(t, path, time.Now(),
+		`{"type":"user","message":{"role":"user","content":"session-owner"}}`+"\n",
+		`{"type":"session-owner","accountUuid":"u1","organizationUuid":"o1","sessionId":"`+sid+`"}`+"\n",
+		`{"type":"session-owner","accountUuid":"u2","sessionId":"`+sid+`"}`)
+	if owner, err := Owner(path); err != nil || owner != "u1" {
+		t.Fatalf("got %q, %v", owner, err)
+	}
+	write(t, path, time.Now(), `{"type":"user"}`+"\n")
+	if owner, err := Owner(path); err != nil || owner != "" {
+		t.Fatalf("no owner record: got %q, %v", owner, err)
+	}
+	if _, err := Owner(filepath.Join(t.TempDir(), "gone.jsonl")); err == nil {
+		t.Fatal("a missing transcript read")
+	}
+}

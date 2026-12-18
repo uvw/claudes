@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/uvw/claudes/internal/claude"
@@ -12,6 +13,10 @@ import (
 	"github.com/uvw/claudes/internal/shell"
 	"github.com/uvw/claudes/internal/transcripts"
 )
+
+// noDialog is the setting a move adds so the session does not stop to ask
+// about its new account.
+const noDialog = `--settings {"env":{"CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG":"1"}}`
 
 // movable gives s what a move reads: its job's saved options under from, and
 // its transcript in to's projects directory.
@@ -47,7 +52,7 @@ func TestAMoveStopsHereResumesThereRepinsAndRemovesTheOldJobLast(t *testing.T) {
 	h.ok(t, "restart", "alpha", "--to", "work", "--ping")
 
 	assertCalls(t, h, "stop "+alpha.JobID, "rm "+alpha.JobID)
-	assertOtherCalls(t, work, "resume "+alpha.SessionID+" in alpha prompt="+defaultPing+" name=alpha options=--model opus")
+	assertOtherCalls(t, work, "resume "+alpha.SessionID+" in alpha prompt="+defaultPing+" name=alpha options=--model opus "+noDialog)
 	assertContains(t, h.out.String(), "moved      alpha and pinged")
 	if entries := parked(t, h); len(entries) != 0 {
 		t.Fatalf("still parked: %+v", entries)
@@ -82,7 +87,7 @@ func TestAMoveIntoClaudesOwnAccountRemovesTheJobUnderTheOther(t *testing.T) {
 	h.ok(t, "hop", "beta", "~/.claude")
 
 	assertOtherCalls(t, work, "stop "+beta.JobID, "rm "+beta.JobID)
-	assertCalls(t, h, "resume "+beta.SessionID+" in beta prompt= name=beta")
+	assertCalls(t, h, "resume "+beta.SessionID+" in beta prompt= name=beta options="+noDialog)
 }
 
 func TestAFailedResumeLeavesTheSessionParkedAndItsOldJob(t *testing.T) {
@@ -93,7 +98,7 @@ func TestAFailedResumeLeavesTheSessionParkedAndItsOldJob(t *testing.T) {
 	h.agents.snapshots = [][]claude.Session{{alpha}}
 	h.pin(t, alpha)
 	h.movable(t, alpha, own, acct, "--model", "opus")
-	resume := "resume " + alpha.SessionID + " in alpha prompt= name=alpha options=--model opus"
+	resume := "resume " + alpha.SessionID + " in alpha prompt= name=alpha options=--model opus " + noDialog
 	work.failures = map[string]string{resume: "boom"}
 
 	h.fails(t, "hop", "alpha", "work")
@@ -106,7 +111,7 @@ func TestAFailedResumeLeavesTheSessionParkedAndItsOldJob(t *testing.T) {
 	}
 	e := entries[0]
 	if e.AccountDir != acct.Dir || e.JobID != alpha.JobID || e.Move == nil || e.Move.FromDir != h.root ||
-		!slices.Equal(e.Move.Options, []string{"--model", "opus"}) || !e.Move.Pinned {
+		!slices.Equal(e.Move.Options, append([]string{"--model", "opus"}, strings.Fields(noDialog)...)) || !e.Move.Pinned {
 		t.Fatalf("parked %+v, move %+v", e, e.Move)
 	}
 
@@ -186,7 +191,7 @@ func TestAMoveSkipsASessionAlreadyThere(t *testing.T) {
 	h.ok(t, "hop", "alpha", "beta", "work")
 
 	assertCalls(t, h, "stop "+alpha.JobID, "rm "+alpha.JobID)
-	assertOtherCalls(t, work, "resume "+alpha.SessionID+" in alpha prompt= name=alpha")
+	assertOtherCalls(t, work, "resume "+alpha.SessionID+" in alpha prompt= name=alpha options="+noDialog)
 	assertContains(t, h.out.String(), "Already in account work, left as they are: beta")
 
 	h.out.Reset()
@@ -221,7 +226,7 @@ func TestAMoveRefusesAJobWithoutSavedOptionsUnlessForced(t *testing.T) {
 	assertCalls(t, h)
 
 	h.ok(t, "hop", "alpha", "work", "--force")
-	assertOtherCalls(t, work, "resume "+alpha.SessionID+" in alpha prompt= name=alpha")
+	assertOtherCalls(t, work, "resume "+alpha.SessionID+" in alpha prompt= name=alpha options="+noDialog)
 }
 
 func TestTheHostMovesLastAndStaysParkedForResume(t *testing.T) {
@@ -242,7 +247,7 @@ func TestTheHostMovesLastAndStaysParkedForResume(t *testing.T) {
 	h.ok(t, "hop", "host", "beta", "work", "--ping")
 
 	assertCalls(t, h, "stop "+beta.JobID, "rm "+beta.JobID, "stop "+host.JobID)
-	assertOtherCalls(t, work, "resume "+beta.SessionID+" in beta prompt= name=beta")
+	assertOtherCalls(t, work, "resume "+beta.SessionID+" in beta prompt= name=beta options="+noDialog)
 	assertContains(t, h.out.String(), "this session: moved last")
 	entries := parked(t, h)
 	if len(entries) != 1 || entries[0].SessionID != host.SessionID || entries[0].AccountDir != acct.Dir || entries[0].Move == nil {
@@ -300,6 +305,43 @@ func TestCtrlCDuringAMoveFinishesItAndLeavesTheRest(t *testing.T) {
 	h.exits(t, exitInterrupted, "hop", "alpha", "beta", "work", "--parallel", "1")
 
 	assertCalls(t, h, "stop "+a.JobID, "rm "+a.JobID)
-	assertOtherCalls(t, work, "resume "+a.SessionID+" in alpha prompt= name=alpha")
+	assertOtherCalls(t, work, "resume "+a.SessionID+" in alpha prompt= name=alpha options="+noDialog)
 	assertContains(t, h.err.String(), "Not reached after Ctrl-C, left as they were: beta")
+}
+
+// A session moving back to the account that started it drops the setting an
+// earlier move added, and keeps its own.
+func TestAMoveHomeTurnsTheAccountQuestionBackOn(t *testing.T) {
+	h := newHarness(t)
+	own := h.app.Accounts[0]
+	acct, work := h.account("work")
+	alpha := h.bg("alpha", "idle")
+	h.agents.snapshots = [][]claude.Session{{alpha}}
+	h.movable(t, alpha, own, acct, "--model", "opus", "--settings", `{"env":{"A":"b","CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG":"1"}}`)
+	writeFile(t, acct.ConfigFile, `{"oauthAccount":{"accountUuid":"u-work"}}`)
+	writeFile(t, filepath.Join(acct.Dir, "projects", transcripts.Folder(alpha.Cwd), alpha.SessionID+".jsonl"),
+		`{"type":"session-owner","accountUuid":"u-work","sessionId":"`+alpha.SessionID+`"}`+"\n")
+
+	h.ok(t, "hop", "alpha", "work")
+
+	assertOtherCalls(t, work, "resume "+alpha.SessionID+` in alpha prompt= name=alpha options=--model opus --settings {"env":{"A":"b"}}`)
+	if strings.Contains(h.out.String(), "may ask") {
+		t.Fatalf("says it may ask:\n%s", h.out.String())
+	}
+}
+
+// claudes does not edit a settings file, so the plan says the session may stop
+// to ask.
+func TestAMoveSaysASessionWithASettingsFileMayAsk(t *testing.T) {
+	h := newHarness(t)
+	own := h.app.Accounts[0]
+	acct, work := h.account("work")
+	alpha := h.bg("alpha", "idle")
+	h.agents.snapshots = [][]claude.Session{{alpha}}
+	h.movable(t, alpha, own, acct, "--settings", "/tmp/settings.json")
+
+	h.ok(t, "hop", "alpha", "work")
+
+	assertContains(t, h.out.String(), "may ask to approve work: answer it in claudes attach")
+	assertOtherCalls(t, work, "resume "+alpha.SessionID+" in alpha prompt= name=alpha options=--settings /tmp/settings.json")
 }

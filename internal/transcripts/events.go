@@ -1,10 +1,13 @@
 package transcripts
 
 import (
+	"bufio"
 	"bytes"
 	"cmp"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -276,4 +279,33 @@ func OneEach(events []Event) []Event {
 		out = append(out, e)
 	}
 	return out
+}
+
+// Owner is the account a session's transcript says started it, from its
+// first session-owner record, or "" when it has none.
+func Owner(path string) (string, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return "", err
+	}
+	defer f.Close()
+	r := bufio.NewReader(f)
+	for {
+		line, err := r.ReadBytes('\n')
+		if bytes.Contains(line, []byte(`"session-owner"`)) {
+			var rec struct {
+				Type    string `json:"type"`
+				Account string `json:"accountUuid"`
+			}
+			if json.Unmarshal(line, &rec) == nil && rec.Type == "session-owner" && rec.Account != "" {
+				return rec.Account, nil
+			}
+		}
+		if errors.Is(err, io.EOF) {
+			return "", nil
+		}
+		if err != nil {
+			return "", err
+		}
+	}
 }

@@ -43,6 +43,9 @@ type moving struct {
 	// job is what claude --bg --resume gets there: empty when the account
 	// already has a job for the session, which then wakes.
 	job claude.NewJob
+	// asks is a session Claude Code may still stop to ask about its new
+	// account.
+	asks bool
 }
 
 // planMoves checks that each session can come back under to before any of
@@ -57,9 +60,11 @@ func (app *App) planMoves(ctx context.Context, sessions []claude.Session, to *ac
 		return nil, err
 	}
 	projects := transcripts.Store{Dir: filepath.Join(to.Dir, "projects")}
+	target := accountUUID(to)
 	out := map[string]moving{}
 	for _, s := range sessions {
-		if _, err := projects.Find(s.SessionID, s.Cwd); err != nil {
+		path, err := projects.Find(s.SessionID, s.Cwd)
+		if err != nil {
 			return nil, refusal(fmt.Errorf("%s cannot move to %s: claude there would not find its transcript (%w)", s.Label(), to.Name, err))
 		}
 		m := moving{move: park.Move{FromDir: app.accountOf(s).Dir, Name: s.Name}}
@@ -86,12 +91,40 @@ func (app *App) planMoves(ctx context.Context, sessions []claude.Session, to *ac
 			}
 			m.move.Options, m.move.Pinned = options, pins[s.JobID]
 		}
-		if !wakes {
+		owner, _ := transcripts.Owner(path)
+		home := owner != "" && owner == target
+		m.move.Options, m.asks = switchAccount(m.move.Options, home)
+		if wakes {
+			m.asks = !home
+		} else {
 			m.job = claude.NewJob{Name: s.Name, Options: m.move.Options}
 		}
 		out[s.SessionID] = m
 	}
 	return out, nil
+}
+
+// switchAccount turns the account question off for a session leaving the
+// account that started it, and back on for one going home. asks is true when
+// it cannot turn the question off.
+func switchAccount(options []string, home bool) (_ []string, asks bool) {
+	if home {
+		return claude.DisallowAccountSwitch(options), false
+	}
+	allowed, err := claude.AllowAccountSwitch(options)
+	if err != nil {
+		return options, true
+	}
+	return allowed, false
+}
+
+// accountUUID is the account a's Claude Code is signed in as, or "".
+func accountUUID(a *account) string {
+	c, err := claude.ReadConfig(a.ConfigFile)
+	if err != nil {
+		return ""
+	}
+	return c.AccountUUID()
 }
 
 // move is restart --to and hop.
@@ -127,6 +160,9 @@ func (app *App) move(ctx context.Context, sel selection.Selection, dests []*acco
 		}
 		if plans[s.SessionID].move.Pinned {
 			note = render.JoinNotes(note, "pinned there too")
+		}
+		if plans[s.SessionID].asks && !byHand(s) {
+			note = render.JoinNotes(note, "may ask to approve "+to.Name+": answer it in claudes attach")
 		}
 		note = render.JoinNotes(note, app.teamNote(s), app.accountNote(s))
 		rows = append(rows, render.PlanRow{ID: s.ID(), Name: s.Label(), Label: render.Dash(s.Activity()), Cwd: s.Cwd, Note: note})
