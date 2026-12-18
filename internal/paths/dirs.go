@@ -27,6 +27,29 @@ func Within(dir, root string) bool {
 	return ok
 }
 
+// Root is dir as an absolute path, with a leading ~ expanded to the home
+// directory and links followed, as sessions record their directories.
+func Root(dir string) (string, error) {
+	if rest, ok := strings.CutPrefix(dir, "~"); ok && (rest == "" || os.IsPathSeparator(rest[0])) {
+		home, err := os.UserHomeDir()
+		if err != nil {
+			return "", err
+		}
+		dir = home + rest
+	}
+	abs, err := filepath.Abs(dir)
+	if err != nil {
+		return "", err
+	}
+	return Resolved(abs), nil
+}
+
+// Under reports whether dir, as a session records it or with its links
+// followed, is root or below it.
+func Under(dir, root string) bool {
+	return Within(dir, root) || Within(Resolved(dir), root)
+}
+
 // Resolved is dir with links followed, or dir when it is gone.
 func Resolved(dir string) string {
 	if real, err := filepath.EvalSymlinks(dir); err == nil {

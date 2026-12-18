@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+
+	"github.com/uvw/claudes/internal/shell"
 )
 
 type ref struct{ name, id string }
@@ -69,7 +71,7 @@ func TestAMissNamesTheTargetThatMatchedNothing(t *testing.T) {
 	if !errors.As(err, &miss) || !miss.NoMatch || miss.Missed != "carry on" {
 		t.Fatalf("err %#v", err)
 	}
-	_, err = Match([]string{"nothing"}, sessions)
+	_, err = Match([]string{"nothing"}, sessions, nil)
 	if !errors.As(err, &miss) || !miss.NoMatch || miss.Missed != "nothing" {
 		t.Fatalf("err %#v", err)
 	}
@@ -89,7 +91,7 @@ func TestMatchPatterns(t *testing.T) {
 		{[]string{"242e*"}, "db-upgrade-plan"},
 		{[]string{"?review"}, ""},
 	} {
-		got, err := Match(tc.tokens, sessions)
+		got, err := Match(tc.tokens, sessions, nil)
 		if tc.want == "" {
 			if err == nil {
 				t.Errorf("%v: matched %q", tc.tokens, names(got))
@@ -109,11 +111,11 @@ func TestMatchWordsArePartOfANameOrTheStartOfAnID(t *testing.T) {
 		"abf0":   "code-reviewer",
 		"bd4d":   "trends-review,xbd4dy",
 	} {
-		if got, err := Match([]string{word}, sessions); err != nil || names(got) != want {
+		if got, err := Match([]string{word}, sessions, nil); err != nil || names(got) != want {
 			t.Errorf("%s: got %q, err %v; want %q", word, names(got), err, want)
 		}
 	}
-	if got, err := Match([]string{"f009"}, sessions); err == nil {
+	if got, err := Match([]string{"f009"}, sessions, nil); err == nil {
 		t.Fatalf("f009 matched the middle of an id: %q", names(got))
 	}
 }
@@ -125,21 +127,21 @@ func TestAShortWordNeverMatchesAnID(t *testing.T) {
 		if err != nil || names(got) != want {
 			t.Errorf("Resolve %s: got %q, err %v; want %q", word, names(got), err, want)
 		}
-		if got, err := Match([]string{word}, agents); err != nil || names(got) != want {
+		if got, err := Match([]string{word}, agents, nil); err != nil || names(got) != want {
 			t.Errorf("Match %s: got %q, err %v; want %q", word, names(got), err, want)
 		}
 	}
 }
 
 func TestMatchDropsDuplicates(t *testing.T) {
-	if got, err := Match([]string{"db", "242e8b07"}, sessions); err != nil || names(got) != "db-upgrade-plan" {
+	if got, err := Match([]string{"db", "242e8b07"}, sessions, nil); err != nil || names(got) != "db-upgrade-plan" {
 		t.Fatalf("got %q, %v", names(got), err)
 	}
 }
 
 func TestMatchErrors(t *testing.T) {
 	for token, want := range map[string]string{"nothing": `no session matches "nothing"`, "[abc": "bad pattern"} {
-		if _, err := Match([]string{token}, sessions); err == nil || !strings.Contains(err.Error(), want) {
+		if _, err := Match([]string{token}, sessions, nil); err == nil || !strings.Contains(err.Error(), want) {
 			t.Errorf("%s: err %v; want %q", token, err, want)
 		}
 	}
@@ -160,7 +162,40 @@ func TestAnEmptyTargetNamesNoSession(t *testing.T) {
 	if _, err := Resolve([]string{" "}, sessions); err == nil || !strings.Contains(err.Error(), "empty target") {
 		t.Fatalf("Resolve: %v", err)
 	}
-	if _, err := Match([]string{"x", ""}, sessions); err == nil || !strings.Contains(err.Error(), "empty target") {
+	if _, err := Match([]string{"x", ""}, sessions, nil); err == nil || !strings.Contains(err.Error(), "empty target") {
+		t.Fatalf("Match: %v", err)
+	}
+}
+
+func TestAPathStartsWithADotATildeOrASlash(t *testing.T) {
+	for token, want := range map[string]bool{
+		".": true, "..": true, "./api": true, "../api": true, "~": true, "~/src/api": true, "/abs/path": true,
+		".hidden": true, "api.v2": false, "api": false, "plan*": false, "242e8b07": false, "a/b": false,
+	} {
+		if got := IsPath(token); got != want {
+			t.Errorf("IsPath(%q) = %v, want %v", token, got, want)
+		}
+	}
+}
+
+func TestAPathIsRefusedWhereNoDirectorySelects(t *testing.T) {
+	var pathErr *PathError
+	if _, err := Resolve([]string{"db", "."}, sessions); !errors.As(err, &pathErr) || pathErr.Path != "." {
+		t.Fatalf("Resolve: %v", err)
+	}
+	if _, err := Match([]string{"./sub"}, sessions, nil); !errors.As(err, &pathErr) || !strings.Contains(err.Error(), "claudes ls "+shell.Arg("./sub")) {
+		t.Fatalf("Match: %v", err)
+	}
+}
+
+func TestAPathSelectsWhatInHolds(t *testing.T) {
+	// Here a path holds the sessions whose name starts with it, less its dot.
+	in := func(path string, r ref) bool { return strings.HasPrefix(r.name, strings.TrimPrefix(path, ".")) }
+	got, missed, err := Filter([]string{".code", "trends", ".nothing"}, sessions, in)
+	if err != nil || names(got) != "code-reviewer,trends-review" || len(missed) != 1 || missed[0] != ".nothing" {
+		t.Fatalf("got %q, missed %q, err %v", names(got), missed, err)
+	}
+	if _, err := Match([]string{".nothing"}, sessions, in); err == nil || !strings.Contains(err.Error(), `no session matches ".nothing"`) {
 		t.Fatalf("Match: %v", err)
 	}
 }

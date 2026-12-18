@@ -75,3 +75,39 @@ func TestGoneAndIsDir(t *testing.T) {
 		t.Error("IsDir")
 	}
 }
+
+func TestRootExpandsTheHomeDirectoryAndFollowsLinks(t *testing.T) {
+	home, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
+	t.Chdir(home)
+	for dir, want := range map[string]string{
+		"~":                      home,
+		"~/src/api":              filepath.Join(home, "src", "api"),
+		".":                      home,
+		"./src":                  filepath.Join(home, "src"),
+		"~api":                   filepath.Join(home, "~api"),
+		filepath.Join(home, "x"): filepath.Join(home, "x"),
+	} {
+		if got, err := Root(dir); err != nil || got != want {
+			t.Errorf("Root(%q) = %q, %v; want %q", dir, got, err, want)
+		}
+	}
+	real := filepath.Join(home, "real")
+	if err := os.Mkdir(real, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	link := filepath.Join(home, "link")
+	if err := os.Symlink(real, link); err != nil {
+		t.Skip("cannot make a link here:", err)
+	}
+	if got, err := Root("~/link"); err != nil || got != real {
+		t.Errorf("Root(~/link) = %q, %v; want %q", got, err, real)
+	}
+	if !Under(link, real) || !Under(filepath.Join(real, "sub"), real) || Under(home, real) {
+		t.Error("Under compares a recorded directory as written and with its links followed")
+	}
+}

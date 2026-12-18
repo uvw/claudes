@@ -50,10 +50,11 @@ func exitCode(err error) int {
 	var missed noMatchError
 	var refused refusalError
 	var refusedSession *selection.RefusedError
+	var path *target.PathError
 	switch {
 	case errors.Is(err, errBusy):
 		return exitBusy
-	case errors.As(err, &refused), errors.As(err, &refusedSession):
+	case errors.As(err, &refused), errors.As(err, &refusedSession), errors.As(err, &path):
 		return exitRefused
 	case errors.As(err, &match), errors.As(err, &missed):
 		return exitNoMatch

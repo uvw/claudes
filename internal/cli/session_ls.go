@@ -22,8 +22,9 @@ func (app *App) sessionLsCommand() *cobra.Command {
 		Aliases: []string{"list"},
 		Short:   "List past and running sessions, newest activity first",
 		Long: `List every session that has a transcript, newest activity first. Targets match
-as in claudes ls: part of a name, the start of an id, or a pattern with *, ?,
-or [.
+as in claudes ls: part of a name, the start of an id, a pattern with *, ?, or
+[, or a path that starts with ., ~, or /, for the sessions run in that
+directory or below it.
 
 SIZE is everything the session keeps on disk: its transcript, its subagent
 transcripts and tool results, older copies session mv left, and Claude Code's

@@ -1,6 +1,8 @@
 package cli
 
 import (
+	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -32,4 +34,23 @@ func TestSessionWhereTellsSessionsWithOneNameApart(t *testing.T) {
 	for _, id := range []string{a, b} {
 		assertContains(t, h.out.String(), claude.ShortID(id))
 	}
+}
+
+func TestSessionWhereTakesPathTargets(t *testing.T) {
+	h := newHarness(t)
+	api := pastTree(t, h)
+	t.Chdir(api)
+
+	h.ok(t, "session", "where", "--one", "./sub")
+	if want := filepath.Join(api, "sub") + "\n"; h.out.String() != want {
+		t.Fatalf("--one ./sub: %q", h.out)
+	}
+	h.exits(t, 2, "session", "where", "--one", ".")
+	assertContains(t, h.err.String(), "2 sessions match")
+	h.out.Reset()
+	h.ok(t, "session", "where", ".")
+	if out := h.out.String(); !strings.Contains(out, "api-sub") || strings.Contains(out, "docs") {
+		t.Fatalf("where .:\n%s", out)
+	}
+	h.exits(t, 2, "session", "where", "./nowhere")
 }

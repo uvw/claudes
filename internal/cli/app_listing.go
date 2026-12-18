@@ -34,6 +34,8 @@ type sessionRow struct {
 	Account string `json:"account,omitempty"`
 }
 
+func rowCwd(r sessionRow) string { return r.Cwd }
+
 // sortRows orders rows pinned first, then busy, then newest.
 func sortRows(rows []sessionRow) {
 	slices.SortStableFunc(rows, func(a, b sessionRow) int {

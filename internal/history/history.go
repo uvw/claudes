@@ -68,7 +68,7 @@ func Pick(token string, list []Session) (Session, error) {
 	if err == nil {
 		return picked[0], nil
 	}
-	if matches, merr := target.Match([]string{token}, list); merr == nil && (len(matches) == 1 || sameName(matches)) {
+	if matches, merr := target.Match([]string{token}, list, nil); merr == nil && (len(matches) == 1 || sameName(matches)) {
 		return matches[0], nil
 	}
 	return Session{}, err

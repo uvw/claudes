@@ -19,6 +19,7 @@ func TestExitCodeFollowsTheWrappedError(t *testing.T) {
 		{fmt.Errorf("gc: %w", refusal(errors.New("a live session"))), exitRefused},
 		{&selection.RefusedError{Err: errors.New("a live session")}, exitRefused},
 		{&target.MatchError{}, exitNoMatch},
+		{fmt.Errorf("--skip: %w", &target.PathError{Path: "."}), exitRefused},
 		{unmatched(errors.New("2 sessions match")), exitNoMatch},
 		{errors.New("disk full"), exitFailed},
 	} {
