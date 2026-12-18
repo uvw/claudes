@@ -8,8 +8,8 @@ description: >-
   the api session", "why did X stop", "pause everything before I reboot"), to
   find, move, or restore past sessions ("find the session where I did X last
   week", "move this session to the new repo", "undo that clean-up"), to see
-  which MCP servers a session has, or mentions the claudes command or Ctrl+T pins. Not for starting new
-  agents.
+  which MCP servers a session has, or mentions the claudes command or Ctrl+T
+  pins. Not for starting new agents.
 compatibility: Needs the claudes binary and Claude Code's claude command on PATH.
 ---
 
@@ -111,7 +111,7 @@ binary by its full path rather than assuming it is gone.
 | ------------------------------------ | --------------------------------------------------------- |
 | list claudes, show my sessions       | `claudes ls` (`-a` adds finished ones)                    |
 | which sessions have plan in the name | `claudes ls -a plan`                                      |
-| what runs in this repo, in DIR       | `claudes ls .`, or `claudes ls DIR`; `session ls .` too   |
+| what runs in this repo, in DIR       | `claudes ls .` or `claudes ls -i DIR`; `session ls .` too |
 | pin or unpin X                       | find X, then `claudes pin ID` or `claudes unpin ID`       |
 | where is X, cd me to X               | `claudes where X`, then see "Changing directories"        |
 | restart my agents after an update    | `claudes restart --outdated --ping`, planned first        |
@@ -149,11 +149,11 @@ binary by its full path rather than assuming it is gone.
 
 Type command names exactly as shown. claudes passes any command it does not know
 to `claude agents`, so a typo can open the full-screen agent view. Some commands
-answer to a second name: `respawn` for `restart`, `tell` for `ping`, `up` for
-`resume`, `down` for `pause`, `kill` for `stop`, `log` for `logs`, `info` for
-`session show`, and `teams` for `team`. `team` alone runs `team ls`.
-`restart --all` is `restart --pinned`, as in `claude respawn --all`. Short
-flags: `-A` or `--as` for `--account`, `-j` for `--parallel`, and `-x` for
+answer to a second name: `list` for `ls`, `respawn` for `restart`, `tell` for
+`ping`, `up` for `resume`, `down` for `pause`, `kill` for `stop`, `log` for
+`logs`, `info` for `session show`, and `teams` for `team`. `team` alone runs
+`team ls`. `restart --all` is `restart --pinned`, as in `claude respawn --all`.
+Short flags: `-A` or `--as` for `--account`, `-j` for `--parallel`, and `-x` for
 `--wide`.
 
 `config.yaml` can turn on defaults, such as `restart.ping` or `ls.all`. Check
@@ -269,11 +269,11 @@ the rules below say.
    `claudes team ls`, before you run them.
 7. **Never pass `--confirm`.** It waits for a y/N on standard input, which you
    cannot answer. Your plan and the user's reply take its place.
-8. **Long runs:** each session can take a minute or more. `restart`, `pause`,
-   `resume`, and `ping` handle four at a time (`--parallel N`), and your own
-   session goes last, alone. Give the command a generous tool timeout, or run it
-   in the background. With `--wait`, which waits up to `--timeout` (30 minutes,
-   or `wait.timeout` from `claudes config get`), always run it in the
+8. **Long runs:** each session can take a minute or more. `restart`, `hop`,
+   `pause`, `resume`, and `ping` handle four at a time (`--parallel N`), and
+   your own session goes last, alone. Give the command a generous tool timeout,
+   or run it in the background. With `--wait`, which waits up to `--timeout` (30
+   minutes, or `wait.timeout` from `claudes config get`), always run it in the
    background. If a run is cut off, check `claudes ls -a` and
    `claudes resume --dry-run` before anything else.
 
@@ -345,12 +345,12 @@ accounts and where claudes found them.
 
 ## After a failure
 
-Add `-o json` to `restart`, `pause`, `resume`, `ping`, `stop`, `gc`, `pin`, or
-`unpin` to get one report instead of text: what was planned, each session's
-`result`, the sessions left out and why (`leftOut`, with a running terminal's
-resume command), the resume commands to hand the user (`manual`), `failures`
-with their `error`, the `warnings` printed on the way, and the `error` that
-stopped the command.
+Add `-o json` to `restart`, `hop`, `pause`, `resume`, `ping`, `stop`, `gc`,
+`pin`, `unpin`, `session gc`, or `session restore` to get one report instead of
+text: what was planned, each session's `result`, the sessions left out and why
+(`leftOut`, with a running terminal's resume command), the resume commands to
+hand the user (`manual`), `failures` with their `error`, the `warnings` printed
+on the way, and the `error` that stopped the command.
 
 Read the error rather than retrying. It names the session and, when one was
 stopped, the command that brings it back. A session stopped for a ping or a
