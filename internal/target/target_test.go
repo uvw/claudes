@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+
+	"github.com/uvw/claudes/internal/shell"
 )
 
 type ref struct{ name, id string }
@@ -181,7 +183,7 @@ func TestAPathIsRefusedWhereNoDirectorySelects(t *testing.T) {
 	if _, err := Resolve([]string{"db", "."}, sessions); !errors.As(err, &pathErr) || pathErr.Path != "." {
 		t.Fatalf("Resolve: %v", err)
 	}
-	if _, err := Match([]string{"./sub"}, sessions, nil); !errors.As(err, &pathErr) || !strings.Contains(err.Error(), "claudes ls ./sub") {
+	if _, err := Match([]string{"./sub"}, sessions, nil); !errors.As(err, &pathErr) || !strings.Contains(err.Error(), "claudes ls "+shell.Arg("./sub")) {
 		t.Fatalf("Match: %v", err)
 	}
 }
