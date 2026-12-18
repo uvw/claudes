@@ -780,6 +780,14 @@ when it was one. The new job gets the old job's name and options, such as
 the old job, so `claude --bg --resume` in the old account cannot wake a second
 copy.
 
+A background session moved away from the account that started it would stop at
+its next prompt to ask whether it may run there, with no one to answer. So the
+new job also gets a `--settings` that turns that question off, merged into the
+session's own `--settings` when it has one. Moved back to the account that
+started it, the session loses that setting again. When its `--settings` names a
+file, or a job under ACCOUNT wakes with options of its own, the plan notes that
+the session may ask. Answer it in `claudes attach`.
+
 hop's last argument must name an account, or hop changes nothing, so a forgotten
 account never reads as a session. `--to` moves only named sessions. A session
 already in ACCOUNT is left as it is. `--ping`, `--interactive`,

@@ -305,7 +305,9 @@ accounts and where claudes found them.
   The last argument must be an account, or hop changes nothing. A session
   already there is left alone. Your own session goes last and stays parked: tell
   the user to run `claudes resume` afterwards. A move cut short stays parked
-  too, and `claudes resume` finishes it.
+  too, and `claudes resume` finishes it. A moved session gets a setting that
+  stops Claude Code asking whether it may run under the new account; when the
+  plan says one may ask anyway, tell the user to answer it in `claudes attach`.
 - If `doctor` warns that a cswap profile claudes skips still runs sessions, tell
   the user, and offer the `accounts.dirs` line it prints. Adding it changes
   their `config.yaml`: ask first.

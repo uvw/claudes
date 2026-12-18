@@ -563,11 +563,24 @@ cannot find, since a forgotten account would otherwise read as one more session
 to restart. claudes checks before it stops anything that the new account holds
 the transcript, since `claude` there could not resume the session otherwise.
 
+A session moved to an account other than the one that started it gets a setting
+that turns off Claude Code's question about running under that account, and
+loses it when it moves back. A background session has no one to answer, so it
+would wait at its next prompt. Claude Code takes the setting from the job's
+`--settings`, not from the environment `claude --bg` runs in, and keeps it among
+the job's options, so later restarts under the new account keep working.
+
 Weighed: copying the job's directory into the new account, which writes Claude
 Code's internal files where every other change goes through `claude`; removing
 the old job before the resume, which loses its options when the resume fails;
 and moving only stopped sessions, through `session resume --account`, which
-leaves the user to stop each one and carry over its options and pin by hand.
+leaves the user to stop each one and carry over its options and pin by hand. For
+the account question: leaving it on and pointing to `claudes attach`, which
+stalls every moved session; Claude Code's "Copy to account and continue", which
+gives the session a new id each way; rewriting the transcript's owner, which
+edits Claude Code's files and moves the question to the account the session came
+from; and an opt-in `--allow-account-switch` flag, which may still come if
+turning the question off by default proves wrong.
 
 ## 40. Path targets list by directory, and only listing commands take them
 
