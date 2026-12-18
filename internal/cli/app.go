@@ -77,6 +77,10 @@ type App struct {
 	Chdir func(dir string) error
 	// Which finds a program on PATH, as exec.LookPath does.
 	Which func(file string) (string, error)
+	// Git runs git in a directory and returns what it printed.
+	Git func(ctx context.Context, dir string, args ...string) (string, error)
+	// Home is the user's home directory, as os.UserHomeDir finds it.
+	Home func() (string, error)
 	// HTTP downloads releases for claudes upgrade, from ReleasesURL.
 	HTTP        *http.Client
 	ReleasesURL string
@@ -162,6 +166,8 @@ func newApp() *App {
 		Edit:           config.Edit,
 		Interrupt:      signalContext,
 		Which:          exec.LookPath,
+		Git:            runGit,
+		Home:           os.UserHomeDir,
 		Chdir:          os.Chdir,
 		HTTP:           &http.Client{Timeout: 5 * time.Minute},
 		ReleasesURL:    upgrade.Releases,

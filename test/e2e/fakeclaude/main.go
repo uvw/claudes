@@ -97,6 +97,12 @@ func (st *state) handle(args []string) int {
 		if i := slices.Index(args, "--resume"); i > 0 && len(args)-i >= 2 && len(args)-i <= 3 {
 			return st.resume(args[i+1], args[1:i])
 		}
+	case "--print":
+		// --print --resume ID --fork-session --no-session-persistence PROMPT
+		if len(args) == 6 && args[1] == "--resume" && args[3] == "--fork-session" && args[4] == "--no-session-persistence" {
+			fmt.Printf("## Goal\n\nFinish what %s started.\n", args[2])
+			return 0
+		}
 	}
 	fmt.Fprintf(os.Stderr, "fakeclaude: unknown call %q\n", args)
 	return 2
@@ -269,6 +275,9 @@ const (
 
 Options:
   --bg, --background                    Start the session in the background
+  --fork-session                        When resuming, create a new session ID
+  --no-session-persistence              Don't save sessions to disk
+  -p, --print                           Print response and exit
   -r, --resume [value]                  Resume a conversation by session ID
   -v, --version                         Output the version number
 

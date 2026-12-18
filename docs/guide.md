@@ -408,6 +408,86 @@ directory right away.
 claudes also reads the `relocated` entry Claude Code writes in a transcript it
 moved itself, so such a session resumes from its new directory.
 
+### Moving sessions between machines
+
+`session export` writes a past session to a zip archive, and `session import`
+unpacks it on another machine, which can run another OS. Nothing in Claude Code
+does this: `--teleport` only pulls web sessions down, and `/export` writes text,
+not a session you can resume.
+
+```sh
+claudes session export api-work --handoff
+claudes session import api-work.claudes.zip --resume
+```
+
+The archive holds the transcript, subagent transcripts, tool results, and file
+history, so `/rewind` still works. `manifest.json` records the session's
+directory, git repository, remote, branch, and `git status`, plus the home
+directory, the OS, and the Claude Code version
+([Session archives](reference.md#session-archives)). The archive holds
+everything the session saw, secrets included, so export warns about that and
+prints where it wrote the file. `--output` (`-o`) names the archive, which must
+end in `.zip`; it defaults to `NAME.claudes.zip` in the current directory. An
+existing file is refused unless you pass `--force`.
+
+`export` refuses a running session, since what it says after the export would
+not travel. The session running claudes is the exception: the archive holds it
+up to the moment of the export.
+
+`--handoff` adds `handoff.md`, which the session writes itself under fixed
+headings: Goal, Where it stands, Next steps, Open questions, and Files in play.
+claudes runs
+`claude -p --resume ID --fork-session --no-session-persistence PROMPT`, so the
+session's own transcript stays as it was and no extra session is saved. It costs
+one model call, so it is opt-in. A failed call writes no archive.
+
+`import` unpacks the session into `--to DIR`, or into the clone of its git
+remote that claudes finds in the current directory or in a directory a past
+session ran in. With neither, or with several clones outside the current
+directory, it refuses and asks for `--to`. It writes into the account claudes
+runs as, or the one `--account` (`-A`) names, through the same staged copy
+`session mv` makes, so a failure leaves nothing behind.
+
+Paths in the session's records are mapped to this machine by these rules:
+
+1. The repository's top directory, or the session's directory outside a
+   repository, to `DIR`.
+2. The old home directory to this one, so a different user name works.
+3. Each `--map OLD=NEW`, for a different drive, a WSL path such as
+   `--map 'C:\=/mnt/c'`, and the like. `OLD` is written as the old machine wrote
+   it.
+
+The rule with the longest matching old path wins, and a tie goes to the rule
+listed first. Separators and drive letters are converted, matching ignores case
+for a session from Windows or macOS, and macOS's `/private/var` matches `/var`.
+claudes maps each record's `cwd`, the `file_path`, `path`, and `notebook_path`
+of each tool call's input, and the files a file-history snapshot tracks. Message
+text, tool output, and saved tool results keep the old paths, and a path no rule
+matches stays as it was. Each import prints the rules and how many paths each
+mapped. `--dry-run` (`-n`) prints the same and writes nothing.
+
+`import` refuses:
+
+1. A session id this machine already has, in any account.
+2. An archive of a format this claudes does not know. A newer format asks you to
+   upgrade claudes.
+3. An archive with an entry that is a link, an absolute path, a path that climbs
+   out with `..`, or a name `export` never writes.
+4. When recent sessions live in project directories claudes would not name that
+   way, as `session mv` does. `--force` goes ahead.
+
+Logins, background jobs, and pins never travel. Without `--resume`, `import`
+prints the resume command and sends nothing. `--resume` (`-r`) resumes the
+session in this terminal, and `--resume --bg` (`-b`) resumes it in the
+background. The first prompt it sends holds facts claudes writes, then
+`handoff.md` when the archive has one. The facts are the old and new
+directories, the OS change, the rules and what they mapped, the git remote and
+branch on both machines, and what did not travel: uncommitted changes when
+`git status` differs, a background job, and a pin. When `claude` cannot take
+that prompt as an argument, as npm's `claude.cmd` shim on Windows cannot take a
+line break, claudes writes it to `arrivals/ID.md` in its state directory and
+asks the session to read that file instead.
+
 ### Restoring past sessions
 
 `session restore` puts back what claudes moved to the trash: the sessions

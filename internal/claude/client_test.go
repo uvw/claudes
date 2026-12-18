@@ -352,6 +352,26 @@ func TestResumeChecksTheFolderFirst(t *testing.T) {
 	}
 }
 
+func TestForkAsksAnUnsavedForkFromTheSessionsDirectory(t *testing.T) {
+	r := &fakeRunner{stdout: "## Goal\n\nShip it.\n"}
+	dir := t.TempDir()
+	work := ConfigDir{Path: "/profiles/2-work_example.com"}
+	out, err := (&Client{Runner: r}).Fork(t.Context(), work, "sid", dir, "write a note")
+	if err != nil || out != "## Goal\n\nShip it." {
+		t.Fatalf("out %q, err %v", out, err)
+	}
+	want := []string{"--print", "--resume", "sid", "--fork-session", "--no-session-persistence", "write a note"}
+	if !slices.Equal(r.calls[0], want) || r.dirs[0] != dir || r.configs[0] != work {
+		t.Fatalf("args %q in %q with %v", r.calls[0], r.dirs[0], r.configs[0])
+	}
+	if _, err := (&Client{Runner: r}).Fork(t.Context(), work, "sid", dir, "-x"); err == nil {
+		t.Fatal("a prompt that looks like an option went through")
+	}
+	if _, err := (&Client{Runner: r}).Fork(t.Context(), work, "sid", "/no/such/directory", "x"); err == nil || len(r.calls) != 1 {
+		t.Fatalf("err %v, calls %q", err, r.calls)
+	}
+}
+
 func TestVersion(t *testing.T) {
 	r := &fakeRunner{stdout: "2.1.325 (Claude Code)\n"}
 	v, err := (&Client{Runner: r}).Version(t.Context())
@@ -377,7 +397,7 @@ func TestHelpAsksTheRightCommand(t *testing.T) {
 func TestNewClientRunsClaudeFromPATHWithTimeouts(t *testing.T) {
 	c := NewClient()
 	r, ok := c.Runner.(execRunner)
-	if !ok || r.Binary != "claude" || r.WaitDelay <= 0 || c.ListTimeout <= 0 || c.ActionTimeout <= 0 {
+	if !ok || r.Binary != "claude" || r.WaitDelay <= 0 || c.ListTimeout <= 0 || c.ActionTimeout <= 0 || c.ForkTimeout <= 0 {
 		t.Fatalf("client %+v", c)
 	}
 }

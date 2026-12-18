@@ -667,6 +667,58 @@ func TestSessionMvCarriesAStoppedJobsOptionsToTheNewDirectory(t *testing.T) {
 	assertIn(t, got[0], next)
 }
 
+func TestSessionExportAndImportCarryASessionToAnotherMachine(t *testing.T) {
+	old := newWorld(t)
+	dir := old.folder("api")
+	id := "6c2f0b1e-8d4a-4f3e-9b7a-2e5d1c0f4a93"
+	notes := filepath.Join(old.home, "notes.md")
+	old.writeFile(filepath.Join(old.claudeDir, "projects", folderName(dir), id+".jsonl"), strings.Join([]string{
+		`{"type":"user","sessionId":"` + id + `","cwd":` + quote(dir) + `}`,
+		`{"type":"custom-title","customTitle":"api","sessionId":"` + id + `"}`,
+		`{"type":"assistant","cwd":` + quote(dir) + `,"message":{"content":[{"type":"tool_use","name":"Read","input":{"file_path":` + quote(notes) + `}}]}}`,
+	}, "\n")+"\n")
+	archive := filepath.Join(old.root, "api.claudes.zip")
+
+	r := old.ok("session", "export", "--handoff", "api", "-o", archive)
+	assertContains(t, r.stderr, "secrets included")
+	got := old.actions()
+	if len(got) != 1 || !slices.Equal(got[0].Args[:5], []string{"--print", "--resume", id, "--fork-session", "--no-session-persistence"}) {
+		t.Fatalf("calls %q", argsOf(got))
+	}
+	assertIn(t, got[0], dir)
+
+	here := newWorld(t)
+	to := here.folder("api here")
+	here.ok("session", "import", "--resume", archive, "--to", to)
+	got = here.actions()
+	if len(got) != 1 || len(got[0].Args) != 3 || got[0].Args[0] != "--resume" || got[0].Args[1] != id {
+		t.Fatalf("calls %q", argsOf(got))
+	}
+	assertIn(t, got[0], to)
+	assertContains(t, got[0].Args[2], "Finish what "+id+" started.")
+	real, err := filepath.EvalSymlinks(to)
+	if err != nil {
+		t.Fatal(err)
+	}
+	text := mustRead(t, filepath.Join(here.claudeDir, "projects", folderName(real), id+".jsonl"))
+	assertContains(t, text, `"cwd":`+quote(real))
+	assertContains(t, text, `"file_path":`+quote(filepath.Join(here.home, "notes.md")))
+}
+
+func mustRead(t *testing.T, path string) string {
+	t.Helper()
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(data)
+}
+
+func quote(s string) string {
+	data, _ := json.Marshal(s)
+	return string(data)
+}
+
 // folderName is how Claude Code names a working directory's project directory.
 func folderName(dir string) string {
 	return strings.Map(func(r rune) rune {

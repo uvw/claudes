@@ -86,6 +86,7 @@ func TestCheckHelpIgnoresMentionsInSentences(t *testing.T) {
 	want := []string{
 		"claude attach", "claude logs", "claude respawn", "claude rm", "claude stop",
 		"claude --bg", "claude --resume", "claude --version",
+		"claude --print", "claude --fork-session", "claude --no-session-persistence",
 		"claude agents --json", "claude agents --all",
 	}
 	if got := CheckHelp(root, ""); !slices.Equal(got, want) {
