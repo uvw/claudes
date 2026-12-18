@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.11.1](https://github.com/uvw/claudes/compare/v0.11.0...v0.11.1) (2026-12-18)
+
+### Bug fixes
+
+- **cli:** keep a moved session from stopping to ask about its new account
+  ([#55](https://github.com/uvw/claudes/issues/55))
+  ([40230e5](https://github.com/uvw/claudes/commit/40230e56c473088e72f1e2be1c7a9343724cbf6c))
+- **transcripts:** know the data-flow and derived-from records Claude Code now
+  writes ([#51](https://github.com/uvw/claudes/issues/51))
+  ([115b22b](https://github.com/uvw/claudes/commit/115b22bbb0b5f212e6dd72ceaae5ec7b936a851a))
+
 ## [0.11.0](https://github.com/uvw/claudes/compare/v0.10.1...v0.11.0) (2026-12-18)
 
 ### Features
