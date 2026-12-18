@@ -40,6 +40,7 @@ it.
 | [38](#38-bulk-commands-handle-four-sessions-at-a-time-and-the-host-goes-alone)       | Bulk commands handle four sessions at a time, and the host goes alone       |
 | [39](#39-a-move-removes-the-old-job-only-once-the-session-runs)                      | A move removes the old job only once the session runs                       |
 | [40](#40-path-targets-list-by-directory-and-only-listing-commands-take-them)         | Path targets list by directory, and only listing commands take them         |
+| [41](#41-sessions-move-between-machines-as-an-archive-with-paths-mapped-on-import)   | Sessions move between machines as an archive, with paths mapped on import   |
 
 ## 3. Anything else goes to `claude agents`
 
@@ -415,18 +416,24 @@ which is orchestration under another name.
 
 ## 30. Short flags mean one thing, and safeguards stay long
 
-Each one-letter flag means the same on every command, and a flag that overrides
-a safeguard, such as `--force`, has none.
-`TestEachShortFlagMeansOneThingEverywhere` enforces both.
+Each one-letter flag keeps one meaning across the commands it applies to, and a
+flag that overrides a safeguard, such as `--force` or `--interactive`, has none.
+`-o` (`--output`) names where a command's output goes: the format (`text`,
+`json`, or `yaml`) on commands that print in several formats, and the archive
+file on `session export`, which prints no format.
+`TestEachShortFlagMeansOneThingEverywhere` enforces both rules by the long name
+each letter stands for.
 
 Why: claudes is typed in a hurry, after an update or before a reboot, so common
 flags should be short. A letter that changes meaning between commands turns
-muscle memory into a mistake. An override is the one flag whose typing should
-take a moment.
+muscle memory into a mistake. Where the output goes is one meaning, whether that
+is a format or a file, so `-o` fits both. An override is the one flag whose
+typing should take a moment.
 
 Weighed: a short form for every flag, which runs out of letters on flags almost
-nobody types; and `-f` for `--force`, as many tools do, which clashes with
-`logs -f`.
+nobody types; `-f` for `--force`, as many tools do, which clashes with
+`logs -f`; and another letter for export's archive, which spends a letter on one
+command.
 
 ## 32. session search scans every transcript, with no index
 
@@ -640,3 +647,41 @@ into a bulk action; `claude agents --cwd`, which needs Claude Code 2.1.353 and
 leaves interactive sessions out; and giving `ls` the other `session ls` filters,
 `--since`, `--running`, and `--stopped`, which add little to a list of running
 sessions.
+
+## 41. Sessions move between machines as an archive, with paths mapped on import
+
+`session export` writes a session to a zip archive with a manifest, and
+`session import` unpacks it on another machine with its paths mapped
+([Moving sessions between machines](guide.md#moving-sessions-between-machines),
+[Session archives](reference.md#session-archives)).
+
+Why: nothing in Claude Code moves a session between machines. `--teleport` only
+pulls web sessions down, and `/export` writes text, not a session to resume. A
+transcript names absolute paths, so on another machine, user, or OS, its
+directory and its tool calls point nowhere. claudes rewrites only what Claude
+Code reads as a path: each record's `cwd`, the path keys of tool calls' input,
+and the files file history tracks, so the session resumes in the new directory
+and `/rewind` finds its backups. Message text and tool output keep the old
+paths, since they record what was said and seen, and the first prompt of
+`import --resume` says which paths changed. The repository's top directory goes
+to the clone the user names or claudes finds by its remote, the old home to the
+new one, then each `--map`, and the longest old path wins, so a repository under
+the home maps by the repository. Import writes a new transcript through the same
+staged copy as `session mv`, and never edits an existing one
+([decision 20](#20-past-sessions-come-from-their-transcripts)).
+
+An archive comes from elsewhere, so `import` refuses links, absolute names,
+names that climb out with `..`, and names `export` never writes, and refuses a
+format it does not know rather than guess at one. A session id already here is
+refused, since two transcripts of one id would read as copies of one session.
+The archive holds whatever the session saw, so export warns about secrets rather
+than filtering them, which no filter does reliably. `--handoff` asks the session
+itself in a fork that `--no-session-persistence` never saves, so the original
+stays as it was and no stray session is left. It costs a model call, so it is
+opt-in.
+
+Weighed: rewriting every string that looks like a path, which would change what
+the user and Claude said; leaving paths as they were, which resumes in the old
+directory or not at all; a tar archive, which Windows opens less readily; and
+asking the session for a handoff note by default, which spends a model call on
+every export.

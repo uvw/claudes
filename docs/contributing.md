@@ -29,6 +29,7 @@
    | `managed-mcp.json`                                                                                                     | `internal/mcp`         |
    | cswap's `sequence.json` and the profile directories under its `sessions`, read only                                    | `internal/cswap`       |
    | `moves.json`, in claudes' state directory                                                                              | `internal/transcripts` |
+   | Session archives, which `session export` writes and `session import` reads                                             | `internal/transcripts` |
    | `trashed.json`, in claudes' state directory, and the system trash                                                      | `internal/trash`       |
    | `run.lock`, in claudes' state directory                                                                                | `internal/files`       |
    | The park file                                                                                                          | `internal/park`        |
@@ -233,8 +234,10 @@ fails without it, and CI keeps total coverage at 80% or more.
       reaches sh, bash, zsh, and pwsh unchanged. Each target runs the shells
       installed, and skips when there are none.
    2. `internal/transcripts`: no transcript bytes panic the readers, a session
-      is empty or its tally complete only when every line earns it, and search's
-      needles skip no line its query matches.
+      is empty or its tally complete only when every line earns it, search's
+      needles skip no line its query matches, and the path mapper maps a path
+      only under a rule's new path, keeps every line JSON, and leaves a record
+      with no mapped path byte for byte.
    3. `internal/target`: no typed target panics, each picks only the sessions
       its rules name, and an ambiguous one is an error.
 

@@ -25,6 +25,7 @@ import (
 	"github.com/uvw/claudes/internal/jobs"
 	"github.com/uvw/claudes/internal/mcp"
 	"github.com/uvw/claudes/internal/park"
+	"github.com/uvw/claudes/internal/paths"
 	"github.com/uvw/claudes/internal/teams"
 	"github.com/uvw/claudes/internal/transcripts"
 	"github.com/uvw/claudes/internal/trash"
@@ -78,6 +79,9 @@ type fakeAgents struct {
 	rmKeeps map[string]string
 	// removed are the jobs rm took off the list.
 	removed map[string]bool
+	// forkPrompts are the prompts Fork was given, and forkReply its answer.
+	forkPrompts []string
+	forkReply   string
 	// others stand in for claude run with another account's
 	// CLAUDE_CONFIG_DIR. A call with a ConfigDir that is neither the zero
 	// value nor one of them reaches an account that knows no session.
@@ -337,6 +341,21 @@ func (f *fakeAgents) Resume(ctx context.Context, dir claude.ConfigDir, sessionID
 
 func (f *fakeAgents) CheckPrompt(prompt string) error { return claude.CheckOption(prompt) }
 
+// Fork records the call and answers with forkReply, or fails as failures
+// says for "fork".
+func (f *fakeAgents) Fork(ctx context.Context, dir claude.ConfigDir, sessionID, cwd, prompt string) (string, error) {
+	if g := f.in(dir); g != f {
+		return g.Fork(ctx, claude.ConfigDir{}, sessionID, cwd, prompt)
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if err := f.do("fork", sessionID+" in "+filepath.Base(cwd)); err != nil {
+		return "", err
+	}
+	f.forkPrompts = append(f.forkPrompts, prompt)
+	return f.forkReply, nil
+}
+
 func (f *fakeAgents) Help(_ context.Context, command string) (string, error) {
 	if text, ok := f.help[command]; ok {
 		return text, nil
@@ -393,6 +412,36 @@ type harness struct {
 	interrupt context.CancelFunc
 	// lingers is how many more checks each PID stays alive after its stop.
 	lingers map[int]int
+	// repos are the git repositories git finds, by top directory.
+	repos map[string]fakeRepo
+}
+
+// fakeRepo is a git repository the harness's git knows.
+type fakeRepo struct {
+	remote, branch string
+	status         []string
+}
+
+// git stands in for git, for the commands gitAt and checkoutOf run, in the
+// repositories h.repos holds.
+func (h *harness) git(_ context.Context, dir string, args ...string) (string, error) {
+	for top, r := range h.repos {
+		if !paths.Within(dir, top) {
+			continue
+		}
+		switch strings.Join(args, " ") {
+		case "rev-parse --show-toplevel":
+			return top, nil
+		case "config --get remote.origin.url":
+			return r.remote, nil
+		case "branch --show-current":
+			return r.branch, nil
+		case "status --porcelain":
+			return strings.Join(r.status, "\n"), nil
+		}
+		return "", fmt.Errorf("git %q is not faked", args)
+	}
+	return "", errors.New("fatal: not a git repository")
 }
 
 // start is when every test's clock starts. Each harness keeps its own clock,
@@ -496,6 +545,8 @@ func newHarness(t *testing.T, snapshots ...[]claude.Session) *harness {
 		Trashed:     trash.Manifest{Path: filepath.Join(h.root, "state", "trashed.json")},
 		Transcripts: transcripts.Store{Dir: filepath.Join(h.root, "projects"), Home: h.root, Moves: filepath.Join(h.root, "state", "moves.json")},
 		Executable:  func() (string, error) { return filepath.Join(h.root, "bin", "claudes"), nil },
+		Git:         h.git,
+		Home:        func() (string, error) { return filepath.Join(h.root, "home"), nil },
 	}
 	return h
 }

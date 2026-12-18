@@ -229,6 +229,8 @@ Every session with a transcript, past or running (`claudes s` and
 | `session where TARGET...`        | Print their directories                                  |
 | `session resume TARGET [PROMPT]` | Resume one in its own directory, from anywhere           |
 | `session mv TARGET DIR`          | Copy one to another directory, so it resumes there       |
+| `session export TARGET`          | Write one to an archive, to take to another machine      |
+| `session import FILE`            | Unpack an archive, with its paths mapped to this machine |
 | `session du`                     | Disk space by directory; `--top N` for the biggest       |
 | `session triage`                 | Sort them into remove, review, and keep                  |
 | `session gc [TARGET...]`         | Move empty, copied, and leftover sessions to the trash   |

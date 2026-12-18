@@ -1,8 +1,9 @@
 // Package transcripts reads the session transcripts Claude Code keeps under
-// ~/.claude/projects, one directory per working directory, and copies one to
-// another directory. Their format is not a stable Claude Code interface: records
-// claudes does not recognize are skipped, though one keeps a session from
-// counting as empty or trivial.
+// ~/.claude/projects, one directory per working directory, copies one to
+// another directory, and exports one to an archive that another machine
+// imports with its paths mapped. Their format is not a stable Claude Code
+// interface: records claudes does not recognize are skipped, though one keeps
+// a session from counting as empty or trivial.
 package transcripts
 
 import (
@@ -596,26 +597,37 @@ func (st Store) Copy(s Session, dir string, options []string) (string, error) {
 // sidecar first. So a failure leaves no part of a copy behind, and a re-run
 // does not find one in its way.
 func stage(transcript, sidecar, target, sidecarTarget string) error {
+	return stageWith(target, sidecarTarget, sidecar != "", func(staged, stagedSidecar string) error {
+		if err := copyFile(transcript, staged); err != nil {
+			return err
+		}
+		if sidecar == "" {
+			return nil
+		}
+		return copyTree(sidecar, stagedSidecar)
+	})
+}
+
+// stageWith is stage for a transcript, and a sidecar when withSidecar, that
+// fill writes to the staged paths it is given.
+func stageWith(target, sidecarTarget string, withSidecar bool, fill func(staged, stagedSidecar string) error) error {
 	tmp, err := os.MkdirTemp(filepath.Dir(target), ".claudes-mv-")
 	if err != nil {
 		return err
 	}
 	defer os.RemoveAll(tmp)
 	staged := filepath.Join(tmp, filepath.Base(target))
-	if err := copyFile(transcript, staged); err != nil {
+	stagedSidecar := filepath.Join(tmp, filepath.Base(sidecarTarget))
+	if err := fill(staged, stagedSidecar); err != nil {
 		return err
 	}
-	if sidecar != "" {
-		stagedSidecar := filepath.Join(tmp, filepath.Base(sidecarTarget))
-		if err := copyTree(sidecar, stagedSidecar); err != nil {
-			return err
-		}
+	if withSidecar {
 		if err := files.RenameNoReplace(stagedSidecar, sidecarTarget); err != nil {
 			return err
 		}
 	}
 	if err := files.RenameNoReplace(staged, target); err != nil {
-		if sidecar != "" {
+		if withSidecar {
 			os.RemoveAll(sidecarTarget)
 		}
 		return err

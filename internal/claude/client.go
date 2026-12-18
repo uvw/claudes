@@ -35,6 +35,10 @@ type Agents interface {
 	// wakes with its own saved options, and any option passed then starts a
 	// copy.
 	Resume(ctx context.Context, dir ConfigDir, sessionID, cwd, prompt string, job NewJob) (string, error)
+	// Fork asks a session one prompt from its directory, in a fork that is
+	// never saved, and returns the reply. The session's own transcript stays
+	// as it was.
+	Fork(ctx context.Context, dir ConfigDir, sessionID, cwd, prompt string) (string, error)
 	// Version is the installed Claude Code version, such as "2.1.325".
 	Version(ctx context.Context) (string, error)
 	// Help is the output of `claude --help`, or of `claude COMMAND --help`.
@@ -147,8 +151,9 @@ type Client struct {
 	Runner Runner
 	// ListTimeout bounds `claude agents --json`, `--version`, and `rm`.
 	// ActionTimeout bounds stop, respawn, and resume, which can wait on a
-	// session shutting down. Zero means no limit.
-	ListTimeout, ActionTimeout time.Duration
+	// session shutting down. ForkTimeout bounds Fork, a model call that reads
+	// the whole session. Zero means no limit.
+	ListTimeout, ActionTimeout, ForkTimeout time.Duration
 	// Log, when set, gets each call at debug level, with its time and result.
 	Log *slog.Logger
 }
@@ -159,6 +164,7 @@ func NewClient() *Client {
 		Runner:        execRunner{Binary: "claude", WaitDelay: 5 * time.Second},
 		ListTimeout:   time.Minute,
 		ActionTimeout: 3 * time.Minute,
+		ForkTimeout:   10 * time.Minute,
 	}
 }
 
@@ -297,6 +303,19 @@ func (c *Client) Resume(ctx context.Context, dir ConfigDir, sessionID, cwd, prom
 			label, strings.TrimSpace(stdout+" "+stderr))
 	}
 	return stdout, nil
+}
+
+// Fork implements Agents.
+func (c *Client) Fork(ctx context.Context, dir ConfigDir, sessionID, cwd, prompt string) (string, error) {
+	if err := CheckOption(prompt); err != nil {
+		return "", err
+	}
+	if !paths.IsDir(cwd) {
+		return "", fmt.Errorf("directory %s is gone", cwd)
+	}
+	stdout, _, err := c.run(ctx, c.ForkTimeout, "claude --print --resume "+ShortID(sessionID), cwd, dir,
+		"--print", "--resume", sessionID, "--fork-session", "--no-session-persistence", prompt)
+	return strings.TrimSpace(stdout), err
 }
 
 // withoutName is options without --name or -n and its value.

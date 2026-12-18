@@ -139,6 +139,8 @@ binary by its full path rather than assuming it is gone.
 | tidy up sessions, a smarter clean-up | `claudes session triage -o json`; see "Triage"            |
 | resume a past session X              | `claudes session resume --bg X`; see "Past sessions"      |
 | move this session to directory Y     | `claudes session mv ID Y`; see "Past sessions"            |
+| take X to another machine            | `claudes session export ID`; see "Past sessions"          |
+| bring in a session from elsewhere    | `claudes session import FILE --dry-run` first             |
 | change the default ping or timeout   | `claudes config get`, then `claudes config set KEY VALUE` |
 | which MCPs does X have, what's on    | `claudes mcp ls X`, or `--in DIR`; `-o json` for scripts  |
 | what would profile P turn off        | `claudes mcp ls X --profile P`; it changes nothing        |
@@ -229,8 +231,8 @@ These commands are read-only. Run them freely:
 - `mcp ls` and `mcp profiles`
 - `doctor`, `doctor env`, `config get`, `config path`, `upgrade --check`,
   `skill` without `--install` or `--dir`, `--version`, and `--help`
-- `restart`, `hop`, `pause`, `resume`, `gc`, `session gc`, and `session restore`
-  with `--dry-run`
+- `restart`, `hop`, `pause`, `resume`, `gc`, `session gc`, `session restore`,
+  and `session import` with `--dry-run`
 
 Every other command changes the user's sessions or their computer, such as
 `upgrade`, `skill --install`, `config set`, and `gc --teams`. Run one only as
@@ -416,6 +418,21 @@ For a stopped background session, `session mv` also removes its job with
 `mv` says it kept the job, `session resume --bg` refuses until the job is gone:
 tell the user, and run the `claudes gc` command it prints only when they say so.
 
+`claudes session export ID` writes the session to `NAME.claudes.zip`, or the
+`.zip` file `-o` names, for `claudes session import` on another machine. The
+archive holds everything the session saw, secrets included: tell the user so,
+and where it went. Never upload or send it anywhere yourself. Add `--handoff`,
+which costs one model call, only when the user wants the session to write a
+handoff note. Your own session exports up to the moment you run it.
+
+Run `claudes session import FILE --dry-run` first and show the user where the
+session lands and how its paths map. claudes finds a clone of its git remote, or
+takes `--to DIR`; old paths it cannot map need `--map OLD=NEW`. If it says the
+session is already here, tell the user rather than removing a copy. Import for
+real only when they say so. `--resume` hands the terminal to Claude Code, so
+give the user that command, or pass `--resume --bg` when they want it in the
+background.
+
 When `gc` or `session mv` reports that `claude rm` left a job listed, give the
 user what claude printed. A `--discard-unpushed` value there throws away the
 worktree's unpushed commits and uncommitted changes: pass it to `claude rm` only
@@ -470,9 +487,10 @@ an agent team. Whether one is worth keeping takes reading what it was asked.
 
 ## Never
 
-- Run `claudes` with no command, `claudes attach`, `claudes config edit`, or
-  `claudes session mv --resume`. They open a full-screen view, an editor, or
-  Claude Code itself, and your shell hangs.
+- Run `claudes` with no command, `claudes attach`, `claudes config edit`,
+  `claudes session mv --resume`, or `claudes session import --resume` without
+  `--bg`. They open a full-screen view, an editor, or Claude Code itself, and
+  your shell hangs.
 - Edit files under `~/.claude/jobs` or `~/.claude/projects`, or the park file,
   or kill `claude` processes yourself. claudes keeps agent view's files intact
   and checks which process belongs to which session. `CLAUDE_CONFIG_DIR` and

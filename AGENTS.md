@@ -45,6 +45,9 @@ adds what an agent needs on top of them.
 | `config.yaml` and the editor                    | `internal/config`                                         |
 | Reading and copying transcripts                 | `internal/transcripts`                                    |
 | How `session search` matches and ranks          | `internal/transcripts/search.go`                          |
+| Session archives, and mapping paths on import   | `internal/transcripts/archive.go`, `pathmap.go`           |
+| Export's handoff note and import's first prompt | `internal/cli/session_export.go`, `session_import.go`     |
+| The git facts claudes reads, and finding clones | `internal/cli/app_git.go`                                 |
 | Moving files to the system trash                | `internal/trash`, one file per platform                   |
 | Putting them back, and `trashed.json`           | `internal/trash/manifest.go`                              |
 | Agent teams, task lists, and `team ls` rows     | `internal/teams`                                          |
@@ -205,6 +208,12 @@ heredoc, and never run it through Prettier.
     the new account, and `claudes resume` finishes a move cut short. An entry
     that loses its `Move` keeps the old job, and `claude --bg --resume` in the
     old account wakes a second copy.
+
+15. **git runs only through `App.Git`, and the test harness fakes four of its
+    commands.** `harness.git` answers `rev-parse --show-toplevel`,
+    `config --get remote.origin.url`, `branch --show-current`, and
+    `status --porcelain`; a new git call fails in tests until it answers that
+    one too.
 
 ## Maintaining this file
 

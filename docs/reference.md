@@ -1,7 +1,7 @@
 # Reference
 
 Output formats, exit codes, what to do when something goes wrong, configuration,
-compatibility checks, logging, and the files claudes keeps.
+compatibility checks, logging, session archives, and the files claudes keeps.
 
 ## Output
 
@@ -452,6 +452,44 @@ the steps a command takes, such as the run lock and each wait.
 `error` log less. What a command reports to you still goes to stdout and stderr
 as usual. `--version` prints the version.
 
+## Session archives
+
+`session export` writes a zip archive, and `session import` reads one. Entry
+names are relative, with `/` between their parts:
+
+| Entry              | What it holds                                                         |
+| ------------------ | --------------------------------------------------------------------- |
+| `manifest.json`    | What claudes knew about the session and its machine, below            |
+| `transcript.jsonl` | The transcript, up to its last whole line                             |
+| `sidecar/...`      | The directory beside the transcript: subagents and tool results       |
+| `file-history/...` | Claude Code's backups of the files the session edited, for `/rewind`  |
+| `handoff.md`       | The handoff note `--handoff` asked the session for, when there is one |
+
+`manifest.json` holds:
+
+| Field            | Meaning                                                          |
+| ---------------- | ---------------------------------------------------------------- |
+| `format`         | The archive format, 1. `import` refuses any other                |
+| `sessionId`      | The session id, which `import` keeps                             |
+| `name`           | Its name, or left out                                            |
+| `cwd`            | The directory it ran in                                          |
+| `repoDir`        | The top directory of the git repository `cwd` is in, or left out |
+| `remote`         | The repository's `origin` URL, which `import` finds a clone by   |
+| `branch`         | The branch checked out at export                                 |
+| `gitStatus`      | What `git status --porcelain` printed, one line each             |
+| `home`           | The home directory, which `import` maps to its own               |
+| `os`             | The OS, as Go names it: `darwin`, `linux`, or `windows`          |
+| `claudeVersion`  | The Claude Code that wrote the transcript                        |
+| `claudesVersion` | The claudes that wrote the archive                               |
+| `exportedAt`     | When it was written                                              |
+| `backgroundJob`  | Whether agent view had a job for it, which does not travel       |
+| `pinned`         | Whether that job was pinned, which does not travel               |
+
+The archive is written with mode 0600, into a temporary file beside it that is
+renamed into place. `import` refuses an archive with any other entry, a link, an
+absolute name, a name with `..`, `\`, or `:` in it, or the same name twice. It
+records the imported copy in `moves.json`, as `session mv` does.
+
 ## Files
 
 | File                  | Linux and macOS                                        | Windows                        |
@@ -504,7 +542,8 @@ as usual. `--version` prints the version.
 - claudes itself writes under `~/.claude`, and each other account's directory,
   only for these: pinning and unpinning, as agent view does; `session mv`, which
   adds a copy, and its `--rm`, which moves the original to the system trash;
-  `session gc`, which moves past sessions there; `gc --teams`, which moves
-  leftover team and task directories there; `session restore`, which moves them
-  back; and `skill --install`. Unpinning also deletes the job's `order` file, as
-  agent view does. Everything else it changes goes through the `claude` command.
+  `session import`, which adds a session and its file history; `session gc`,
+  which moves past sessions there; `gc --teams`, which moves leftover team and
+  task directories there; `session restore`, which moves them back; and
+  `skill --install`. Unpinning also deletes the job's `order` file, as agent
+  view does. Everything else it changes goes through the `claude` command.

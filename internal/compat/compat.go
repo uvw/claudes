@@ -87,7 +87,7 @@ func CheckPins(ids []string) []string {
 // calls. CheckHelp looks for them in `claude --help`.
 var (
 	commands    = []string{"agents", "attach", "logs", "respawn", "rm", "stop"}
-	flags       = []string{"--bg", "--resume", "--version"}
+	flags       = []string{"--bg", "--resume", "--version", "--print", "--fork-session", "--no-session-persistence"}
 	agentsFlags = []string{"--json", "--all"}
 )
 
