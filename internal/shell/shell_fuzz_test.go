@@ -253,7 +253,10 @@ func startPowerShell(f *testing.F, pwsh string) *powerShell {
 	}
 	cmd := exec.Command(pwsh, "-NoLogo", "-NoProfile", "-NonInteractive", "-File", server)
 	cmd.Dir = dir
-	cmd.Env = append(os.Environ(), "CLAUDES_TEST_CLAUDE="+claude)
+	// printargs reports CLAUDE_CONFIG_DIR, so one set where the tests run
+	// would read as a call no script made.
+	cmd.Env = append(slices.DeleteFunc(os.Environ(), func(kv string) bool { return strings.HasPrefix(kv, "CLAUDE_CONFIG_DIR=") }),
+		"CLAUDES_TEST_CLAUDE="+claude)
 	cmd.Stderr = os.Stderr
 	in, err := cmd.StdinPipe()
 	if err != nil {
