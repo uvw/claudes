@@ -54,6 +54,23 @@ func TestAMoveStopsHereResumesThereRepinsAndRemovesTheOldJobLast(t *testing.T) {
 	}
 }
 
+func TestAMoveReportsAnOldJobClaudeRmKept(t *testing.T) {
+	h := newHarness(t)
+	own := h.app.Accounts[0]
+	acct, _ := h.account("work")
+	alpha := h.bg("alpha", "idle")
+	h.agents.snapshots = [][]claude.Session{{alpha}}
+	h.movable(t, alpha, own, acct)
+	h.agents.rmKeeps = map[string]string{alpha.JobID: "pass --discard-unpushed abc@w1"}
+
+	h.fails(t, "restart", "alpha", "--to", "work")
+
+	assertContains(t, h.out.String()+h.err.String(), "claude rm left it listed: pass --discard-unpushed abc@w1")
+	if entries := parked(t, h); len(entries) != 1 || entries[0].Move == nil {
+		t.Fatalf("the move is not kept for claudes resume: %+v", entries)
+	}
+}
+
 func TestAMoveIntoClaudesOwnAccountRemovesTheJobUnderTheOther(t *testing.T) {
 	h := newHarness(t)
 	acct, work := h.account("work")

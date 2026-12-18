@@ -262,7 +262,15 @@ func (app *App) finishMove(ctx context.Context, e park.Entry, landed claude.Sess
 		}
 	}
 	if e.JobID != "" {
-		if err := app.Agents.Remove(context.WithoutCancel(ctx), from, e.JobID); err != nil {
+		ctx := context.WithoutCancel(ctx)
+		out, err := app.Agents.Remove(ctx, from, e.JobID)
+		if err == nil {
+			after, listErr := app.Agents.Sessions(ctx, from, true)
+			if reason := checkRemoved(e.JobID, from, out, after, listErr); reason != "" {
+				err = errors.New(reason)
+			}
+		}
+		if err != nil {
 			errs = append(errs, fmt.Errorf("moved, but its old job %s stays: %w", e.JobID, err))
 		}
 	}
