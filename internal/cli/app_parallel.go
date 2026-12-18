@@ -24,7 +24,7 @@ func (app *App) addParallel(cmd *cobra.Command, n *countFlag) {
 	if p := int(app.Config.Restart.Parallel); p > 0 {
 		n.n = p
 	}
-	cmd.Flags().Var(n, "parallel", "how many sessions to handle at a time")
+	cmd.Flags().VarP(n, "parallel", "j", "how many sessions to handle at a time")
 }
 
 // inParallel runs do for each item, up to n at a time, in order. Once ctx

@@ -51,9 +51,9 @@ ids, such as 'plan*'; in zsh, quote it or alias claudes to noglob claudes.`,
 			return app.printTable(app.Out, rows, wide)
 		},
 	}
-	cmd.Flags().BoolVarP(&all, "all", "a", false, "include finished background sessions")
+	cmd.Flags().BoolVarP(&all, "all", "a", app.Config.Ls.All.On, "include finished background sessions")
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the list as JSON, as -o json does")
-	cmd.Flags().BoolVar(&wide, "wide", false, "add the background shells, tokens, pull requests, and what each session is doing")
+	cmd.Flags().BoolVarP(&wide, "wide", "x", app.Config.Ls.Wide.On, "add the background shells, tokens, pull requests, and what each session is doing")
 	app.addOutput(cmd, &out, app.Config.Output.Format)
 	cmd.MarkFlagsMutuallyExclusive("json", "output")
 	return cmd

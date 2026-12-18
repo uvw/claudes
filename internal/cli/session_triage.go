@@ -18,7 +18,7 @@ import (
 
 func (app *App) sessionTriageCommand() *cobra.Command {
 	var in string
-	since := app.daysFlag(0)
+	since := app.sinceFlag("")
 	var out render.Format
 	cmd := &cobra.Command{
 		Use:   "triage",

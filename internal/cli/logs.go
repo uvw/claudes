@@ -28,15 +28,17 @@ func (app *App) logsCommand() *cobra.Command {
 	var tail int
 	var out render.Format
 	cmd := &cobra.Command{
-		Use:   "logs TARGET[/TEAMMATE]",
-		Short: "Show a session's recent output, or follow it with -f",
+		Use:     "logs TARGET[/TEAMMATE]",
+		Aliases: []string{"log"},
+		Short:   "Show a session's recent output, or follow it with -f",
 		Long: `Without flags, print a background session's recent terminal output, as claude
 logs does.
 
 -f follows the session's transcript instead, and prints each prompt, reply, tool
 call, and turn's end as it happens, until Ctrl-C. The session keeps running.
---tail N starts with the last N events (10 by default with -f), or prints them
-and exits without -f. Both work for interactive and finished sessions too.
+--tail N starts with the last N events (with -f, logs.tail or else 10), or
+prints them and exits without -f. Both work for interactive and finished
+sessions too.
 -o json prints the transcript records themselves, one per line.
 
 LEAD/NAME shows a teammate of the agent team LEAD leads, from its own
@@ -79,12 +81,15 @@ transcript, with the last 10 events unless --tail says otherwise.`,
 			}
 			if tail < 0 {
 				tail = followTail
+				if follow && app.Config.Logs.Tail > 0 {
+					tail = int(app.Config.Logs.Tail)
+				}
 			}
 			return app.printLog(cmd.Context(), path, tail, follow, out == render.JSON)
 		},
 	}
 	cmd.Flags().BoolVarP(&follow, "follow", "f", false, "follow the session's transcript until Ctrl-C")
-	cmd.Flags().IntVarP(&tail, "tail", "t", -1, "start with the last N events (10 with -f)")
+	cmd.Flags().IntVarP(&tail, "tail", "t", -1, "start with the last N events (with -f, logs.tail or else 10)")
 	// -1 means "not given"; help shows no default for it.
 	cmd.Flags().Lookup("tail").DefValue = "0"
 	app.addOutput(cmd, &out, "")

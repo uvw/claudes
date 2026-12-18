@@ -27,6 +27,7 @@ adds what an agent needs on top of them.
 | cswap's accounts and profiles                   | `internal/cswap`                                          |
 | The `CLAUDE_CONFIG_DIR` each `claude` call gets | `internal/claude/configdir.go`                            |
 | Stopping, parking, and relaunching              | `internal/cli/app_relaunch.go`                            |
+| Moving sessions to another account              | `internal/cli/app_move.go`                                |
 | Handling sessions a few at a time               | `internal/cli/app_parallel.go`                            |
 | Handing the terminal to `claude`                | `internal/cli/app_handoff.go`                             |
 | The compatibility gate and installed version    | `internal/cli/app_compat.go`, `internal/compat`           |
@@ -198,6 +199,12 @@ heredoc, and never run it through Prettier.
     through `inLane`, or it lands out of plan order. A test that checks calls
     across sessions uses `assertCallsBySession`, or `--parallel 1` when the
     order itself is what it checks.
+
+14. **A moving session stays parked, with its `park.Move`, until its old job is
+    removed.** `finishMove` removes the old job only once the session runs under
+    the new account, and `claudes resume` finishes a move cut short. An entry
+    that loses its `Move` keeps the old job, and `claude --bg --resume` in the
+    old account wakes a second copy.
 
 ## Maintaining this file
 

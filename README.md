@@ -207,6 +207,7 @@ Running sessions, as agent view lists them, plus finished background ones with
 | `where TARGET...`         | Print the directories of the sessions that match               |
 | `pin`, `unpin`            | Pin or unpin background sessions, as Ctrl+T does in agent view |
 | `restart [TARGET...]`     | Restart named sessions, or all but pinned ones                 |
+| `hop TARGET... ACCOUNT`   | Move sessions to another account                               |
 | `pause [TARGET...]`       | Stop sessions and park them for `resume`                       |
 | `resume [TARGET...]`      | Bring back parked sessions, or a stopped one                   |
 | `ping TARGET... [-m MSG]` | Stop background sessions and resume them with MSG              |

@@ -59,6 +59,8 @@ type fakeAgents struct {
 	beforeRespawn func(sessionID string)
 	// beforeList runs before every listing.
 	beforeList func()
+	// beforeRemove runs before every rm.
+	beforeRemove func(jobID string)
 	// lagStop leaves a stopped session running until the next snapshot, as
 	// when `claude stop` returns before the job is down.
 	lagStop bool
@@ -74,6 +76,8 @@ type fakeAgents struct {
 	// rmKeeps is what rm prints, by job id, for a job it keeps while
 	// exiting 0.
 	rmKeeps map[string]string
+	// removed are the jobs rm took off the list.
+	removed map[string]bool
 	// others stand in for claude run with another account's
 	// CLAUDE_CONFIG_DIR. A call with a ConfigDir that is neither the zero
 	// value nor one of them reaches an account that knows no session.
@@ -150,6 +154,7 @@ func (f *fakeAgents) Sessions(ctx context.Context, dir claude.ConfigDir, all boo
 			s[i] = r
 		}
 	}
+	s = slices.DeleteFunc(s, func(x claude.Session) bool { return f.removed[x.JobID] })
 	return s, nil
 }
 
@@ -281,6 +286,9 @@ func (f *fakeAgents) Remove(ctx context.Context, dir claude.ConfigDir, jobID str
 	if g := f.in(dir); g != f {
 		return g.Remove(ctx, claude.ConfigDir{}, jobID)
 	}
+	if f.beforeRemove != nil {
+		f.beforeRemove(jobID)
+	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	err := f.job("rm", jobID)
@@ -288,6 +296,10 @@ func (f *fakeAgents) Remove(ctx context.Context, dir claude.ConfigDir, jobID str
 		return out, err
 	}
 	f.finished = slices.DeleteFunc(slices.Clone(f.finished), func(s claude.Session) bool { return s.JobID == jobID })
+	if f.removed == nil {
+		f.removed = map[string]bool{}
+	}
+	f.removed[jobID] = true
 	if f.jobsDir != "" && jobIDPattern.MatchString(jobID) {
 		err = os.RemoveAll(filepath.Join(f.jobsDir, jobID))
 	}

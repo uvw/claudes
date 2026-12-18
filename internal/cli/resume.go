@@ -31,8 +31,9 @@ func (r resumable) ManualCommand() string {
 func (app *App) resumeCommand() *cobra.Command {
 	var f lifecycleFlags
 	cmd := &cobra.Command{
-		Use:   "resume [TARGET...]",
-		Short: "Bring paused sessions back, or recover stopped ones by name",
+		Use:     "resume [TARGET...]",
+		Aliases: []string{"up"},
+		Short:   "Bring paused sessions back, or recover stopped ones by name",
 		Long: `Bring back the sessions claudes pause stopped. With targets, resumes those:
 parked sessions, or any stopped or failed session by name, such as one killed by
 accident.
@@ -51,7 +52,7 @@ command is printed by every resume until then. --forget drops it instead.`,
 		},
 	}
 	f.addCommon(cmd, app.completeResumeSkip)
-	f.addPing(cmd, app.pingPrompt(defaultPing))
+	f.addPing(cmd, app.pingPrompt(defaultPing), app.Config.Restart.Ping.On)
 	app.addForce(cmd, forceUsage)
 	cmd.Flags().BoolVar(&f.interactiveBG, "interactive-bg", false, "resume interactive sessions in the background, not print commands")
 	cmd.Flags().BoolVar(&f.forget, "forget", false, "drop the named sessions from the park list without resuming them")
@@ -199,7 +200,9 @@ func (app *App) resume(ctx context.Context, targets []string, f *lifecycleFlags)
 		app.printPlan("Resuming", rows)
 	}
 	for _, r := range already {
-		if r.parked {
+		if _, ok := landed(r, listed); ok {
+			app.say("Already running under account %s, so its move finishes now: %s", r.Account, r.Label())
+		} else if r.parked {
 			app.say("Already running, dropped from the park list: %s", r.Label())
 		} else {
 			app.say("Already running: %s", r.Label())
@@ -218,10 +221,14 @@ func (app *App) resume(ctx context.Context, targets []string, f *lifecycleFlags)
 	// interactive one stays until it is seen running, since its command is
 	// only printed here.
 	done := map[string]bool{}
+	var failures []render.Failure
 	for _, r := range already {
+		if err := app.finishMoveIfLanded(ctx, r, listed); err != nil {
+			failures = append(failures, render.Failure{Label: r.Label(), Reason: err.Error(), Of: r})
+			continue
+		}
 		done[r.SessionID] = true
 	}
-	var failures []render.Failure
 	var manual []resumable
 	rest := inParallel(ctx, f.parallel.n, todo, func(ctx context.Context, r resumable) {
 		if printsCommand(r) {
@@ -229,7 +236,7 @@ func (app *App) resume(ctx context.Context, targets []string, f *lifecycleFlags)
 			return
 		}
 		prompt := promptFor(r)
-		err := app.resumeSession(ctx, r.dir, r.SessionID, r.Cwd, prompt)
+		err := app.resumeParked(ctx, r, prompt)
 		inLane(ctx, func() {
 			switch {
 			case errors.Is(err, errNotYetRunning):
@@ -265,4 +272,47 @@ func (app *App) resume(ctx context.Context, targets []string, f *lifecycleFlags)
 		app.say("\n%d session(s) still parked in %s.", len(kept), app.Park.Path)
 	}
 	return app.reportFailures(failures)
+}
+
+// resumeParked resumes r in the background, and finishes its move when it
+// was moving to another account.
+func (app *App) resumeParked(ctx context.Context, r resumable, prompt string) error {
+	if r.Move == nil {
+		return app.resumeSession(ctx, r.dir, r.SessionID, r.Cwd, prompt)
+	}
+	_, found, err := app.findJob(ctx, app.accountAt(r.dir), r.SessionID)
+	if err != nil {
+		return err
+	}
+	var job claude.NewJob
+	if !found {
+		job = claude.NewJob{Name: r.Move.Name, Options: r.Move.Options}
+	}
+	landed, err := app.resumeAs(ctx, r.dir, r.SessionID, r.Cwd, prompt, job)
+	if err != nil {
+		return err
+	}
+	return app.finishMove(ctx, r.Entry, landed)
+}
+
+func (app *App) finishMoveIfLanded(ctx context.Context, r resumable, listed []claude.Session) error {
+	if s, ok := landed(r, listed); ok {
+		return app.finishMove(ctx, r.Entry, s)
+	}
+	return nil
+}
+
+// landed is r running under the account it was moving to. One running
+// anywhere else has left the move, and its old job stays.
+func landed(r resumable, listed []claude.Session) (claude.Session, bool) {
+	if r.Move == nil {
+		return claude.Session{}, false
+	}
+	i := slices.IndexFunc(listed, func(x claude.Session) bool {
+		return x.SessionID == r.SessionID && x.Running() && x.ConfigDir == r.dir
+	})
+	if i < 0 {
+		return claude.Session{}, false
+	}
+	return listed[i], true
 }

@@ -355,6 +355,7 @@ wait:
   timeout: 45m # how long --wait waits; 30m by default
 restart:
   parallel: 2 # how many sessions bulk commands handle at a time; 4 by default
+  ping: true # restart, hop, and resume ping as --ping does
 output:
   format: json # the default -o of the commands that list or check (see Output)
   dirs: fish # how text tables shorten a long directory: middle, fish, or full
@@ -365,11 +366,35 @@ accounts:
   cswap: false # leave cswap's profiles out; on by default
   dirs: # more Claude Code directories, each an account
     work: ~/.claude-work
+ls:
+  all: true # ls -a
+  wide: true # ls --wide
+logs:
+  tail: 20 # logs -f starts with the last 20 events
+session:
+  resume:
+    bg: true # session resume --bg
+  ls:
+    wide: true # session ls --wide
+    since: week # session ls -l week
+  gc:
+    kinds: [empty, copies, leftovers, trivial] # what a bare session gc removes
 ```
 
 `restart.parallel` takes a whole number, 1 or more, and sets the default of
 `--parallel` for `restart`, `pause`, `resume`, and `ping`
 ([Sessions at once](guide.md#sessions-at-once)).
+
+`restart.ping`, `ls.all`, `ls.wide`, `session.resume.bg`, and `session.ls.wide`
+take `true` or `false`, and a flag such as `--ping=false` overrides one for a
+run. `logs.tail` takes a whole number, 1 or more: how many events `logs -f`
+starts with, 10 unless set. `-t N` overrides it, and `logs` without `-f` is
+unchanged. `session.ls.since` takes what `--since` takes, and `--since all`
+overrides it. `session.gc.kinds` lists the kinds a `session gc` without flags or
+targets removes, from `empty`, `copies`, `leftovers`, `trivial`, `headless`, and
+`junk`, as a list or one string split by commas. It refuses `gone`, which also
+matches a disk that is only unplugged. A kind flag replaces the list for one
+run. Unset, a bare `session gc` removes empty sessions, copies, and leftovers.
 
 `claudes config get` lists every key with its value, and shows `mcp.profiles` as
 one line of JSON. `claudes config set KEY VALUE` changes one and keeps the
@@ -438,9 +463,12 @@ as usual. `--version` prints the version.
 | `run.lock`            | `$XDG_STATE_HOME/claudes`, or `~/.local/state/claudes` | `%LOCALAPPDATA%\claudes\state` |
 | `claude-version.json` | `$XDG_CACHE_HOME/claudes`, or `~/.cache/claudes`       | `%LOCALAPPDATA%\claudes\cache` |
 
-- `parked.json` lists paused sessions, and is deleted when it's empty. On
-  Windows, claudes also reads one in `~/.local/state/claudes`, and moves it
-  under `%LOCALAPPDATA%` the first time it changes the list.
+- `parked.json` lists paused sessions, and is deleted when it's empty. An entry
+  for a session on its way to another account holds a `move` object: the
+  directory of the account it left, and its old job's name, options, and pin,
+  which `resume` needs to finish the move. On Windows, claudes also reads one in
+  `~/.local/state/claudes`, and moves it under `%LOCALAPPDATA%` the first time
+  it changes the list.
 - `moves.json` maps each copy `session mv` made to the directory it belongs to.
   When `session mv` removed the session's stopped background job, the entry is
   an object, `{"dir": DIR, "options": [...]}`, with the options Claude Code had

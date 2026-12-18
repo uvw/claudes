@@ -13,8 +13,9 @@ import (
 
 func (app *App) stopCommand() *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "stop TARGET...",
-		Short: "Stop sessions; an interactive one is ended with a signal",
+		Use:     "stop TARGET...",
+		Aliases: []string{"kill"},
+		Short:   "Stop sessions; an interactive one is ended with a signal",
 		Long: `Stop sessions. A background session is stopped with claude stop and its
 conversation is kept: claudes resume brings it back. An interactive session is
 ended, with every process it started: they get SIGTERM, then SIGKILL after ten

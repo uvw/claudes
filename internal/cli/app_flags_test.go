@@ -23,7 +23,7 @@ func TestEachShortFlagMeansOneThingEverywhere(t *testing.T) {
 	letters := map[string]map[string][]string{}
 	var walk func(*cobra.Command)
 	walk = func(cmd *cobra.Command) {
-		cmd.Flags().VisitAll(func(f *pflag.Flag) {
+		visit := func(f *pflag.Flag) {
 			if f.Shorthand == "" {
 				return
 			}
@@ -31,7 +31,9 @@ func TestEachShortFlagMeansOneThingEverywhere(t *testing.T) {
 				letters[f.Shorthand] = map[string][]string{}
 			}
 			letters[f.Shorthand][f.Name] = append(letters[f.Shorthand][f.Name], cmd.CommandPath())
-		})
+		}
+		cmd.Flags().VisitAll(visit)
+		cmd.PersistentFlags().VisitAll(visit)
 		for _, c := range cmd.Commands() {
 			walk(c)
 		}
@@ -59,7 +61,10 @@ func TestEachShortFlagMeansOneThingEverywhere(t *testing.T) {
 			}
 		}
 	}
-	for letter, want := range map[string]string{"u": "outdated", "i": "in", "l": "since", "b": "bg", "r": "resume", "e": "regexp"} {
+	for letter, want := range map[string]string{
+		"u": "outdated", "i": "in", "l": "since", "b": "bg", "r": "resume", "e": "regexp",
+		"A": "account", "j": "parallel", "x": "wide",
+	} {
 		if _, ok := letters[letter][want]; !ok {
 			t.Errorf("-%s is not short for --%s: %v", letter, want, letters[letter])
 		}

@@ -13,7 +13,7 @@ import (
 
 func (app *App) sessionDuCommand() *cobra.Command {
 	var in string
-	since := app.daysFlag(0)
+	since := app.sinceFlag("")
 	var top countFlag
 	var out render.Format
 	cmd := &cobra.Command{

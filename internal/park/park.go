@@ -36,6 +36,19 @@ type Entry struct {
 	// resumes under the account claudes runs as.
 	Account    string `json:"account,omitempty"`
 	AccountDir string `json:"account_dir,omitempty"`
+	// Move is set while the session moves to Account from another one.
+	Move *Move `json:"move,omitempty"`
+}
+
+// Move is what resume needs to finish moving a session to another account.
+type Move struct {
+	// FromDir is the Claude Code directory of the account the session left,
+	// which still holds its old job, JobID.
+	FromDir string `json:"from_dir"`
+	// Name and Options are the old job's, which the new job starts with.
+	Name    string   `json:"name,omitempty"`
+	Options []string `json:"options,omitempty"`
+	Pinned  bool     `json:"pinned,omitempty"`
 }
 
 // FromSession records a session about to be paused. wasBusy is whether resume

@@ -212,3 +212,15 @@ func TestAnEntryKeepsItsAccountAndLeavesItOutWhenThereIsNone(t *testing.T) {
 		t.Fatalf("loaded %+v, err %v", got, err)
 	}
 }
+
+func TestAMovingEntryKeepsWhatFinishesTheMove(t *testing.T) {
+	f := File{Path: filepath.Join(t.TempDir(), "parked.json")}
+	move := Move{FromDir: "/home/you/.claude", Name: "api", Options: []string{"--model", "opus"}, Pinned: true}
+	if err := f.Save([]Entry{{SessionID: "a-1", JobID: "0a1b2c3d", Account: "work", AccountDir: "/work", Move: &move}}); err != nil {
+		t.Fatal(err)
+	}
+	got, err := f.Load()
+	if err != nil || len(got) != 1 || got[0].Move == nil || !cmp.Equal(*got[0].Move, move) {
+		t.Fatalf("loaded %+v, err %v", got, err)
+	}
+}

@@ -22,8 +22,9 @@ func (app *App) pingCommand() *cobra.Command {
 	var message string
 	var parallel countFlag
 	cmd := &cobra.Command{
-		Use:   "ping TARGET...",
-		Short: "Send background sessions a message, or a prompt to carry on",
+		Use:     "ping TARGET...",
+		Aliases: []string{"tell"},
+		Short:   "Send background sessions a message, or a prompt to carry on",
 		Long: `Send background sessions a message with -m, or without one a prompt to carry
 on (ping.text in the config). A running session is stopped and resumed with it,
 because the claude command line has no way to send a message to a running

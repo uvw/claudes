@@ -52,7 +52,7 @@ func (app *App) resumePast(ctx context.Context, p history.Session, prompt string
 		if !found {
 			fresh = claude.NewJob{Name: p.Name, Options: p.JobOptions()}
 		}
-		if err := app.resumeAs(ctx, acct.ConfigDir, p.SessionID, p.Cwd, prompt, fresh); errors.Is(err, errNotYetRunning) {
+		if _, err := app.resumeAs(ctx, acct.ConfigDir, p.SessionID, p.Cwd, prompt, fresh); errors.Is(err, errNotYetRunning) {
 			app.warn("claudes: %s: %v.", p.Label(), err)
 		} else if err != nil {
 			return err

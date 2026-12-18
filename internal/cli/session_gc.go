@@ -52,6 +52,8 @@ Without flags or targets, removes:
   copies     older copies session mv left, keeping the newest
   leftovers  subagent and file-history directories whose transcript is gone
 
+session.gc.kinds in config.yaml changes that list.
+
 --empty, --trivial, --headless, --gone, --copies, --leftovers, and --older-than
 pick exactly the kinds they name instead. --trivial takes sessions that changed
 no file and made no tool call, and either only ran slash commands or got one
@@ -104,11 +106,11 @@ func (app *App) sessionGc(ctx context.Context, targets []string, f gcFlags) erro
 	}
 	// Without flags, it also counts what --junk would add, to say so.
 	plain := len(targets) == 0 && !f.anyKind()
-	if plain || f.junk {
-		f.empty, f.copies, f.leftovers = true, true, true
+	if plain {
+		f.plainKinds(app.Config.Session.Gc.Kinds)
 	}
 	if f.junk {
-		f.trivial, f.headless = true, true
+		f.empty, f.copies, f.leftovers, f.trivial, f.headless = true, true, true, true, true
 	}
 	list, err := app.pastSessions(ctx)
 	if err != nil {
@@ -140,8 +142,8 @@ func (app *App) sessionGc(ctx context.Context, targets []string, f gcFlags) erro
 		}
 	}
 	hint := ""
-	if plain {
-		if hint, err = app.junkHint(list, keep); err != nil {
+	if plain && !f.junk {
+		if hint, err = app.junkHint(list, keep, history.Kinds{Trivial: !f.trivial, Headless: !f.headless}); err != nil {
 			return err
 		}
 	}
@@ -178,10 +180,38 @@ func (app *App) sessionGc(ctx context.Context, targets []string, f gcFlags) erro
 	return app.gcRemove(ctx, items, f.purge)
 }
 
-// junkHint is the line plain session gc adds about what --junk would take
-// besides, or "" when that is nothing.
-func (app *App) junkHint(list []history.Session, keep map[string]string) (string, error) {
-	extra, err := history.Collect(app.Transcripts, list, keep, history.Kinds{Trivial: true, Headless: true}, app.Now())
+// plainKinds sets the kinds a session gc without flags or targets removes:
+// those session.gc.kinds names, or empty, copies, and leftovers.
+func (f *gcFlags) plainKinds(configured []string) {
+	if len(configured) == 0 {
+		f.empty, f.copies, f.leftovers = true, true, true
+		return
+	}
+	for _, k := range configured {
+		switch k {
+		case "empty":
+			f.empty = true
+		case "copies":
+			f.copies = true
+		case "leftovers":
+			f.leftovers = true
+		case "trivial":
+			f.trivial = true
+		case "headless":
+			f.headless = true
+		case "junk":
+			f.junk = true
+		}
+	}
+}
+
+// junkHint is the line plain session gc adds about what --junk would also
+// take beyond kinds, or "" when that is nothing.
+func (app *App) junkHint(list []history.Session, keep map[string]string, kinds history.Kinds) (string, error) {
+	if !kinds.Trivial && !kinds.Headless {
+		return "", nil
+	}
+	extra, err := history.Collect(app.Transcripts, list, keep, kinds, app.Now())
 	if err != nil || len(extra) == 0 {
 		return "", err
 	}

@@ -3,6 +3,7 @@ package config
 import (
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -125,8 +126,12 @@ func TestTheTemplateLoadsAsAnEmptyConfig(t *testing.T) {
 		t.Fatalf("config %+v, err %v", c, err)
 	}
 	for _, k := range Keys {
-		if !strings.Contains(string(Template()), strings.SplitN(k.Name, ".", 2)[1]) {
-			t.Errorf("template lacks %s", k.Name)
+		parts := strings.Split(k.Name, ".")
+		for i, p := range parts {
+			line := "# " + strings.Repeat("  ", i) + p + ":"
+			if !strings.Contains(string(Template()), line) {
+				t.Errorf("template lacks %q for %s", line, k.Name)
+			}
 		}
 	}
 }
@@ -357,5 +362,59 @@ func TestRestartParallel(t *testing.T) {
 	}
 	if _, err := Load(write(t, "restart:\n  workers: 2\n")); err == nil || !strings.Contains(err.Error(), "field workers not found") {
 		t.Fatalf("an unknown key loads: %v", err)
+	}
+}
+
+func TestNewSettingsLoadAndRefuseWhatTheyCannotUse(t *testing.T) {
+	c := mustLoad(t, write(t, `restart:
+  ping: true
+ls:
+  all: "true"
+  wide: false
+logs:
+  tail: 20
+session:
+  resume:
+    bg: true
+  ls:
+    wide: true
+    since: week
+  gc:
+    kinds: [empty, trivial, trivial]
+`))
+	if !c.Restart.Ping.On || !c.Ls.All.On || !c.Ls.Wide.Off() || c.Logs.Tail != 20 || !c.Session.Resume.Bg.On ||
+		!c.Session.Ls.Wide.On || c.Session.Ls.Since != "week" || !slices.Equal(c.Session.Gc.Kinds, Kinds{"empty", "trivial"}) {
+		t.Fatalf("config %+v", c)
+	}
+	for _, v := range []string{"7d", "12h", "Today", "all"} {
+		if _, err := Load(write(t, "session:\n  ls:\n    since: "+v+"\n")); err != nil {
+			t.Errorf("since %s: %v", v, err)
+		}
+	}
+	for body, want := range map[string]string{
+		"session:\n  gc:\n    kinds: [empty, gone]\n": "only --gone takes it",
+		"session:\n  gc:\n    kinds: empty,old\n":     `"old" is not one of`,
+		"session:\n  ls:\n    since: soon\n":          "is not a span",
+		"session:\n  ls:\n    since: -1d\n":           "is not a span",
+		"logs:\n  tail: 0\n":                          "1 or more",
+		"ls:\n  all: maybe\n":                         "is not true or false",
+	} {
+		if _, err := Load(write(t, body)); err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("%q: err %v, want %q", body, err, want)
+		}
+	}
+}
+
+func TestSetWritesGcKindsAsOneString(t *testing.T) {
+	path := write(t, "")
+	if err := Set(path, "session.gc.kinds", "empty, headless"); err != nil {
+		t.Fatal(err)
+	}
+	c := mustLoad(t, path)
+	if got, _ := Get(c, "session.gc.kinds"); got != "empty,headless" {
+		t.Fatalf("got %q", got)
+	}
+	if err := Set(path, "session.gc.kinds", "gone"); err == nil {
+		t.Fatal("set took gone")
 	}
 }

@@ -38,6 +38,7 @@ it.
 | [36](#36-claudes-records-what-it-trashes-and-restores-without-replacing)             | claudes records what it trashes, and restores without replacing             |
 | [37](#37-each-claude-code-directory-is-an-account-and-every-command-covers-them-all) | Each Claude Code directory is an account, and every command covers them all |
 | [38](#38-bulk-commands-handle-four-sessions-at-a-time-and-the-host-goes-alone)       | Bulk commands handle four sessions at a time, and the host goes alone       |
+| [39](#39-a-move-removes-the-old-job-only-once-the-session-runs)                      | A move removes the old job only once the session runs                       |
 
 ## 3. Anything else goes to `claude agents`
 
@@ -586,3 +587,27 @@ report keep the plan's order however the sessions finish.
 Weighed: every session at once, which brings the load above; one at a time,
 which `--parallel 1` keeps; and printing each line as its session finishes,
 which scrambles the plan's order and the report's.
+
+## 39. A move removes the old job only once the session runs
+
+`hop` and `restart --to` stop a running session under its own account, resume it
+under another, and then remove its old job
+([Moving sessions](guide.md#moving-sessions)).
+
+Why: each account keeps its own jobs, daemon, and login, so a background session
+cannot change account in place. It has to stop under one and start a job under
+the other, with the old job's name, options, and pin. The session is parked
+under the new account before it stops, so a crash or a failed resume leaves it
+for `claudes resume`, which finishes the move. The old job goes only once the
+session runs under the new account. Kept, `claude --bg --resume` in the old
+account would wake a second copy; removed first, a failed resume would leave the
+session with no job anywhere. hop takes the account last and refuses one it
+cannot find, since a forgotten account would otherwise read as one more session
+to restart. claudes checks before it stops anything that the new account holds
+the transcript, since `claude` there could not resume the session otherwise.
+
+Weighed: copying the job's directory into the new account, which writes Claude
+Code's internal files where every other change goes through `claude`; removing
+the old job before the resume, which loses its options when the resume fails;
+and moving only stopped sessions, through `session resume --account`, which
+leaves the user to stop each one and carry over its options and pin by hand.
