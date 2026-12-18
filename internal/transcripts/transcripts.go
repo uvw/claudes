@@ -388,8 +388,9 @@ func (p *present) UnmarshalJSON([]byte) error { *p = true; return nil }
 // than as its conversation, which a session that never got a prompt can hold.
 var bookkeeping = setOf("agent-name", "agent-setting", "ai-title", "artifact-autoreact-ledger",
 	"artifact-comment-monitor", "atis-latch", "attachment", "continued-in", "cost-state", "custom-title",
-	"file-history-delta", "file-history-snapshot", "frame-link", "last-prompt", "mode", "permission-mode",
-	"pr-link", "queue-operation", "relocated", "session-owner", "system", "tools-used", "worktree-state")
+	"data-flow-incomplete", "data-flow-records", "derived-from", "file-history-delta", "file-history-snapshot",
+	"frame-link", "last-prompt", "mode", "permission-mode", "pr-link", "queue-operation", "relocated",
+	"session-owner", "system", "tools-used", "worktree-state")
 
 // known are the record types claudes recognizes: bookkeeping, the
 // conversation, and the API requests made for it.
