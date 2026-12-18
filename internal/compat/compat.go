@@ -17,7 +17,7 @@ import (
 // Tested is the range of Claude Code versions claudes was checked against.
 // A newer patch release inside the same minor version is expected to work;
 // the shape checks below catch it when it does not.
-var Tested = Range{Min: "2.1.325", Max: "2.1.325"}
+var Tested = Range{Min: "2.1.325", Max: "2.1.353"}
 
 // Range is a span of Claude Code versions.
 type Range struct{ Min, Max string }
