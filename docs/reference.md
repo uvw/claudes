@@ -79,22 +79,22 @@ only when claudes manages more than one [account](guide.md#accounts).
 
 `ls` and `where` print a list of:
 
-| Field                     | Meaning                                                  |
-| ------------------------- | -------------------------------------------------------- |
-| `id`                      | The short job id; empty for an interactive session       |
-| `sessionId`               | The full session id                                      |
-| `name`, `cwd`             | Its name and directory                                   |
-| `kind`, `state`, `status` | As `claude agents` reports them                          |
-| `pid`, `startedAt`        | Its process, and when it started, in Unix milliseconds   |
-| `pinned`                  | Whether it is pinned in agent view                       |
-| `version`                 | The Claude Code it runs                                  |
-| `outdated`                | Whether that is older than the installed Claude Code     |
-| `teammates`               | The names of its agent team's members, when it leads one |
-| `subagents`, `shells`     | How many subagents and background shells it runs now     |
-| `tokens`                  | Agent view's running total of the tokens it has used     |
-| `prs`                     | How many pull requests it opened                         |
-| `doing`                   | Agent view's one-line status of what it is doing         |
-| `account`                 | Its account's name, with more than one account           |
+| Field                     | Meaning                                                             |
+| ------------------------- | ------------------------------------------------------------------- |
+| `id`                      | The short job id; empty for an interactive session                  |
+| `sessionId`               | The full session id                                                 |
+| `name`, `cwd`             | Its name and directory                                              |
+| `kind`, `state`, `status` | As `claude agents` reports them                                     |
+| `pid`, `startedAt`        | Its process, and when it started, in Unix milliseconds              |
+| `pinned`                  | Whether it is pinned in agent view                                  |
+| `version`                 | The Claude Code it runs                                             |
+| `outdated`                | Whether that is older than the installed Claude Code                |
+| `teammates`               | The names of its agent team's members, when it leads one            |
+| `subagents`, `shells`     | How many subagents, and background shells and monitors, it runs now |
+| `tokens`                  | Agent view's running total of the tokens it has used                |
+| `prs`                     | How many pull requests it opened                                    |
+| `doing`                   | Agent view's one-line status of what it is doing                    |
+| `account`                 | Its account's name, with more than one account                      |
 
 `subagents`, `shells`, `tokens`, `prs`, and `doing` come from the job's
 `state.json`, and are `null` when claudes cannot tell, as for an interactive

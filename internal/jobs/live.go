@@ -117,7 +117,7 @@ const (
 // Claude Code starts a teammate's task id with t, and a subagent's with a.
 func fanKind(kind, id string) inFlightKind {
 	switch {
-	case kind == "shell":
+	case kind == "shell" || kind == "monitor":
 		return fanShell
 	case kind == "agent" && strings.HasPrefix(id, "t"):
 		return fanTeammate

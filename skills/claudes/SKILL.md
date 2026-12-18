@@ -199,12 +199,12 @@ with the same keys, always all present. A field with no value is `""`, `0`,
 - `startedAt` (milliseconds since 1970), `pinned`, `version` (the Claude Code
   version it runs, when known), `outdated`, and `teammates` (the names of the
   teammates a lead runs now, or `[]`).
-- `subagents` and `shells`: how many subagents and background shells it runs
-  now. `tokens`: agent view's running total of the tokens it has used, not its
-  context size. `prs`: the pull requests it opened. `doing`: agent view's
-  one-line status. Each is `null` when unknown, as for an interactive session.
-  The text table shows subagents and teammates in `AGENTS`, such as `lead+2, 3`,
-  and the rest with `--wide`.
+- `subagents` and `shells`: how many subagents, and background shells and
+  monitors, it runs now. `tokens`: agent view's running total of the tokens it
+  has used, not its context size. `prs`: the pull requests it opened. `doing`:
+  agent view's one-line status. Each is `null` when unknown, as for an
+  interactive session. The text table shows subagents and teammates in `AGENTS`,
+  such as `lead+2, 3`, and the rest with `--wide`.
 
 With more than one account, each object also has `account`, its account's name,
 and the text table an `ACCOUNT` column.

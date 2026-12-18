@@ -39,10 +39,12 @@ func TestActivityReadsWhatRunsFromStateJSON(t *testing.T) {
 				{"id": "a1123456789abcdef", "kind": "agent", "label": "explore", "startedAt": 3, "doneAt": 0},
 				{"id": "t9876543z", "kind": "agent", "label": "a teammate", "startedAt": 4, "doneAt": 0},
 				{"id": "a2123456789abcdef", "kind": "agent", "label": "finished", "startedAt": 5, "doneAt": 6},
-				{"id": "k1234567m", "kind": "mcp", "label": "a server", "startedAt": 7}
+				{"id": "k1234567m", "kind": "mcp", "label": "a server", "startedAt": 7},
+				{"id": "b2234567a", "kind": "monitor", "label": "watch the build", "startedAt": 8},
+				{"id": "b3234567a", "kind": "monitor", "label": "done watching", "startedAt": 9, "doneAt": 10}
 			],
 			"children": [{"id": "1", "kind": "pr", "href": "https://example.com/1"}, {"id": "2", "kind": "pr"}, {"id": "3", "kind": "issue"}]
-		}`, "subagents=2 teammates=1 shells=1 tokens=1400000 prs=2 doing=running the tests"},
+		}`, "subagents=2 teammates=1 shells=2 tokens=1400000 prs=2 doing=running the tests"},
 		"nothing in flight leaves fan out": {
 			`{"inFlight": {"tasks": 0, "queued": 0, "kinds": []}, "tokens": 30, "children": [], "detail": "done"}`,
 			"subagents=0 teammates=0 shells=0 tokens=30 prs=0 doing=done"},
