@@ -290,6 +290,18 @@ func TestStopRespawnAndRemoveTakeTheJobID(t *testing.T) {
 	}
 }
 
+func TestRemoveReturnsWhatClaudePrinted(t *testing.T) {
+	r := &fakeRunner{stdout: "pass --discard-unpushed 1a2b3c4@wt-1\n", stderr: "kept the worktree\n"}
+	out, err := (&Client{Runner: r}).Remove(t.Context(), ConfigDir{}, "242e8b07")
+	if err != nil || out != "kept the worktree\npass --discard-unpushed 1a2b3c4@wt-1" {
+		t.Fatalf("out %q, err %v", out, err)
+	}
+	r = &fakeRunner{stdout: "removed\n"}
+	if out, _ := (&Client{Runner: r}).Remove(t.Context(), ConfigDir{}, "242e8b07"); out != "removed" {
+		t.Fatalf("out %q", out)
+	}
+}
+
 func TestAFailingCommandReportsWhatItPrinted(t *testing.T) {
 	r := &fakeRunner{stderr: "No job matching 'x'\n", err: &exec.ExitError{}}
 	got := (&Client{Runner: r}).Stop(t.Context(), ConfigDir{}, "x")

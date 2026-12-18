@@ -44,7 +44,10 @@ and `resume --ping` send "Claude Code was restarted while you were working. Pick
 up where you left off." to the sessions that were mid-turn; `ping.text` in
 [Configuration](reference.md#configuration) or `--ping-text` changes both. `gc`
 removes through `claude rm`, which keeps each conversation, so `session resume`
-still finds it, and deletes the session's worktree only when that is safe.
+still finds it, and deletes the session's worktree only when that is safe. After
+its removals, `gc` lists the sessions again, and reports a job still listed as a
+failure, with what `claude rm` printed, such as the `--discard-unpushed` value
+it asks for.
 
 ### Listing sessions
 
@@ -349,7 +352,8 @@ session in the old directory. The next `session resume --bg` starts a new job in
    its `respawnFlags`.
 
 Until such a job is gone, `session resume --bg` refuses the session and prints
-the `claudes gc` command that removes the job.
+the `claudes gc` command that removes the job. When `claude rm` fails or leaves
+the job listed, `mv` shows claude's output and the same `claudes gc` command.
 
 A copy's transcript still names the old directory until it is first resumed from
 the new one, so claudes records each move in `moves.json`, with the options of

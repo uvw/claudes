@@ -115,7 +115,7 @@ func (app *App) moveSession(ctx context.Context, token, to string, resume, rm, p
 	app.say("copied %s (%s)\n  from %s\n  to   %s", shell.Printable(p.Label()), p.ShortID, filepath.Dir(p.Path), dest)
 	switch {
 	case job.remove:
-		if err := app.Agents.Remove(context.WithoutCancel(ctx), job.config, job.id); err != nil {
+		if err := app.removeJob(context.WithoutCancel(ctx), job); err != nil {
 			return fmt.Errorf("copied, but cannot remove its background job: %w. Remove it with claudes gc %s, so claudes session resume --bg starts a new job in %s", err, job.id, dir)
 		}
 		app.say("removed its stopped background job %s: claudes session resume --bg %s starts a new one in %s%s",
@@ -195,6 +195,20 @@ func (app *App) jobToMove(ctx context.Context, p history.Session, dir string) (m
 		job.remove = true
 	}
 	return job, nil
+}
+
+// removeJob removes job with claude rm, then lists its account again to check
+// that it is gone.
+func (app *App) removeJob(ctx context.Context, job movingJob) error {
+	out, err := app.Agents.Remove(ctx, job.config, job.id)
+	if err != nil {
+		return err
+	}
+	after, err := app.Agents.Sessions(ctx, job.config, true)
+	if reason := checkRemoved(job.id, job.config, out, after, err); reason != "" {
+		return errors.New(reason)
+	}
+	return nil
 }
 
 // withOptions shows the options the new job gets, if any.

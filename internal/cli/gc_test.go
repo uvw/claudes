@@ -8,6 +8,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/google/go-cmp/cmp"
+
 	"github.com/uvw/claudes/internal/claude"
 	"github.com/uvw/claudes/internal/park"
 	"github.com/uvw/claudes/internal/teams"
@@ -252,10 +254,69 @@ func TestGCReportsASessionItCouldNotRemove(t *testing.T) {
 	h.agents.finished = []claude.Session{bad, good}
 	h.agents.failures = map[string]string{"rm " + bad.JobID: "worktree has changes"}
 
-	h.fails(t, "gc", "bad", "good")
+	h.exits(t, exitSomeFailed, "gc", "bad", "good")
 	assertCalls(t, h, "rm "+bad.JobID, "rm "+good.JobID)
 	assertContains(t, h.out.String(), "removed    good")
 	assertContains(t, h.err.String(), "bad: worktree has changes")
+}
+
+// claude rm keeps a job whose worktree is not safe to delete. If it exits 0
+// anyway, gc reports the job as a failure, with what claude printed.
+func TestGCReportsAJobClaudeRmKeptAsAFailure(t *testing.T) {
+	h := newHarness(t)
+	kept, quiet, good := stopped(h.bg("kept", "")), stopped(h.bg("quiet", "")), stopped(h.bg("good", ""))
+	h.agents.finished = []claude.Session{kept, quiet, good}
+	refusal := "worktree wt-1 has unpushed commits: pass --discard-unpushed 1a2b3c4@wt-1 to remove it"
+	h.agents.rmKeeps = map[string]string{kept.JobID: refusal, quiet.JobID: ""}
+
+	h.exits(t, exitSomeFailed, "gc", "kept", "quiet", "good", "-o", "json")
+	assertCalls(t, h, "rm "+kept.JobID, "rm "+quiet.JobID, "rm "+good.JobID)
+	r := readReport(t, h)
+	if diff := cmp.Diff([]string{"kept failed", "quiet failed", "good removed"}, results(r.Results)); diff != "" {
+		t.Fatalf("results (-want +got):\n%s", diff)
+	}
+	if len(r.Failures) != 2 || r.Failures[0].Error != "claude rm left it listed: "+refusal || r.Failures[1].Error != "claude rm left it listed" {
+		t.Fatalf("failures %+v", r.Failures)
+	}
+}
+
+// gc lists each account once more after its removals, not once per session.
+func TestGCReportsRemovedJobsAfterOneListingPerAccount(t *testing.T) {
+	h := newHarness(t)
+	_, work := h.account("work")
+	one, two, three := stopped(h.bg("one", "")), stopped(h.bg("two", "")), stopped(h.bg("three", ""))
+	h.agents.finished = []claude.Session{one, two}
+	work.finished = []claude.Session{three}
+
+	h.ok(t, "gc", "one", "two", "three")
+	for _, name := range []string{"one", "two", "three"} {
+		assertContains(t, h.out.String(), "removed    "+name)
+	}
+	if h.agents.lists != 2 || work.lists != 2 {
+		t.Fatalf("listed the default account %d times and work %d times, want 2 each", h.agents.lists, work.lists)
+	}
+}
+
+// When the listing after claude rm fails, gc cannot tell whether the job went,
+// so it reports a failure rather than a removal.
+func TestGCReportsARemovalItCannotCheck(t *testing.T) {
+	h := newHarness(t)
+	old := stopped(h.bg("old", ""))
+	h.agents.finished = []claude.Session{old}
+	h.agents.beforeList = func() {
+		h.agents.mu.Lock()
+		defer h.agents.mu.Unlock()
+		if h.agents.lists == 1 {
+			h.agents.failures = map[string]string{"list": "daemon not running"}
+		}
+	}
+
+	h.exits(t, exitSomeFailed, "gc", "old")
+	assertCalls(t, h, "rm "+old.JobID)
+	assertContains(t, h.err.String(), "old: claude rm finished, but listing the sessions again to check failed: daemon not running")
+	if strings.Contains(h.out.String(), "removed") {
+		t.Fatalf("gc claimed a removal it could not check:\n%s", h.out)
+	}
 }
 
 func TestGCNeverFallsThroughToAnotherSession(t *testing.T) {
