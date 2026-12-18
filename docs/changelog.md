@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/uvw/claudes/compare/v0.10.0...v0.10.1) (2026-12-18)
+
+
+### Bug fixes
+
+* **transcripts:** know the api-request-route record Claude Code now writes ([#39](https://github.com/uvw/claudes/issues/39)) ([6a943a8](https://github.com/uvw/claudes/commit/6a943a8247d31c4d74c0555b96918e04b314c96c))
+
 ## [0.10.0](https://github.com/uvw/claudes/compare/v0.9.1...v0.10.0) (2026-12-16)
 
 ### Features
