@@ -41,8 +41,7 @@ type Manifest struct {
 	Format    int    `json:"format"`
 	SessionID string `json:"sessionId"`
 	Name      string `json:"name,omitempty"`
-	// Cwd is the directory the session ran in.
-	Cwd string `json:"cwd"`
+	Cwd       string `json:"cwd"`
 	// RepoDir is the top directory of the git repository Cwd is in, or ""
 	// outside one.
 	RepoDir string `json:"repoDir,omitempty"`
