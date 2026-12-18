@@ -12,7 +12,7 @@ it.
 | [3](#3-anything-else-goes-to-claude-agents)                                          | Anything else goes to `claude agents`                                       |
 | [5](#5-pins-are-agent-views-pins-and-they-protect-sessions)                          | Pins are agent view's pins, and they protect sessions                       |
 | [6](#6-safeguards-are-opt-in)                                                        | Safeguards are opt-in                                                       |
-| [7](#7-interactive-sessions-are-opt-in-in-two-modes)                                 | Interactive sessions are opt-in, in two modes                               |
+| [7](#7-interactive-sessions-are-opt-in)                                              | Interactive sessions are opt-in                                             |
 | [8](#8-a-ping-is-a-stop-and-a-resume-with-a-prompt)                                  | A ping is a stop and a resume with a prompt                                 |
 | [9](#9-the-session-running-claudes-goes-last)                                        | The session running claudes goes last                                       |
 | [10](#10-pause-saves-the-park-file-before-it-stops-anything)                         | Pause saves the park file before it stops anything                          |
@@ -24,20 +24,18 @@ it.
 | [18](#18-settings-live-in-one-yaml-file-and-a-typo-stops-claudes)                    | Settings live in one YAML file, and a typo stops claudes                    |
 | [19](#19-unfamiliar-claude-code-output-stops-writes)                                 | Unfamiliar Claude Code output stops writes                                  |
 | [20](#20-past-sessions-come-from-their-transcripts)                                  | Past sessions come from their transcripts                                   |
-| [22](#22-few-dependencies-and-our-own-plumbing)                                      | Few dependencies, and our own plumbing                                      |
 | [23](#23-one-claudes-changes-sessions-at-a-time-and-exit-codes-say-why-one-stopped)  | One claudes changes sessions at a time, and exit codes say why one stopped  |
 | [25](#25-claudes-reads-agent-teams-from-their-files-and-guards-their-leads)          | claudes reads agent teams from their files, and guards their leads          |
 | [27](#27-session-gc-moves-to-the-trash-and-never-touches-a-session-in-use)           | session gc moves to the trash, and never touches a session in use           |
 | [28](#28-session-triage-sorts-and-the-agent-judges)                                  | session triage sorts, and the agent judges                                  |
 | [29](#29-claudes-is-a-tool-for-claude-code-and-nothing-else)                         | claudes is a tool for Claude Code, and nothing else                         |
-| [30](#30-short-flags-mean-one-thing-and-safeguards-stay-long)                        | Short flags mean one thing, and safeguards stay long                        |
+| [30](#30-keep-commands-and-flags-consistent)                                         | Keep commands and flags consistent                                          |
 | [32](#32-session-search-scans-every-transcript-with-no-index)                        | session search scans every transcript, with no index                        |
-| [33](#33-windows-replaces-a-file-with-posix-rename-semantics-first)                  | Windows replaces a file with POSIX rename semantics first                   |
 | [34](#34-mcp-control-starts-read-only-and-never-prints-a-servers-secrets)            | MCP control starts read-only, and never prints a server's secrets           |
 | [35](#35-session-search-masks-secrets-in-what-it-prints)                             | session search masks secrets in what it prints                              |
 | [36](#36-claudes-records-what-it-trashes-and-restores-without-replacing)             | claudes records what it trashes, and restores without replacing             |
 | [37](#37-each-claude-code-directory-is-an-account-and-every-command-covers-them-all) | Each Claude Code directory is an account, and every command covers them all |
-| [38](#38-bulk-commands-handle-four-sessions-at-a-time-and-the-host-goes-alone)       | Bulk commands handle four sessions at a time, and the host goes alone       |
+| [38](#38-bulk-commands-handle-four-sessions-at-a-time)                               | Bulk commands handle four sessions at a time                                |
 | [39](#39-a-move-removes-the-old-job-only-once-the-session-runs)                      | A move removes the old job only once the session runs                       |
 | [40](#40-path-targets-list-by-directory-and-only-listing-commands-take-them)         | Path targets list by directory, and only listing commands take them         |
 | [41](#41-sessions-move-between-machines-as-an-archive-with-paths-mapped-on-import)   | Sessions move between machines as an archive, with paths mapped on import   |
@@ -77,9 +75,11 @@ safeguard that waits or asks by default slows down the case it exists for.
 
 Weighed: waiting and confirming by default.
 
-## 7. Interactive sessions are opt-in, in two modes
+## 7. Interactive sessions are opt-in
 
-Bulk commands leave interactive sessions alone unless a flag says otherwise
+Bulk commands leave interactive sessions alone unless a flag says otherwise:
+`--interactive` stops them and prints their resume commands, and
+`--interactive-bg` resumes them in the background
 ([Interactive sessions](guide.md#interactive-sessions)).
 
 Why: an interactive session belongs to a terminal claudes can't reach, and
@@ -106,7 +106,8 @@ kills their shell tasks unpinged.
 ## 9. The session running claudes goes last
 
 The session claudes runs in goes after every other session and all the output,
-and is never pinged ([Safety](guide.md#safety)).
+and is never pinged ([Safety](guide.md#safety)). When sessions run in parallel,
+it waits until every other session has finished, and goes alone.
 
 Why: stopping it ends the command, so nothing after it would happen, including
 the resume commands and failures the user needs. So an interactive host is
@@ -238,24 +239,18 @@ which hides typos.
 
 A command that changes sessions or pins stops on values it does not recognize,
 and an untested version only warns
-([Compatibility](reference.md#compatibility)). A weekly workflow runs
-`claudes doctor --cli-only --strict` and `TestLiveClaude` against the newest
-Claude Code.
+([Compatibility](reference.md#compatibility)).
 
 Why: claudes decides whom to ping and how to stop a session from these values.
 An unknown status read as idle would restart a session mid-turn without a ping.
 A version number cannot tell whether a release changed them, so the checks look
 at the data, and the version only prompts a look. The tests' fakes encode the
-authors' model of the formats, so only real output shows a change. A background
-job starts without a login and waits for one, so the weekly check needs no API
-key, but it never takes a turn, so it has no `cliVersion`.
+authors' model of the formats, so only real output shows a change.
 
 Weighed: refusing every untested version, which blocks claudes after each Claude
 Code update, almost always for nothing; warning without stopping, which lets a
 changed status cut work short; and checking only in `claudes doctor`, which
-nobody runs before a bulk restart. For the weekly check: a `claudes doctor`
-option that starts a job, a flag users never need; and the full
-`claudes doctor --strict`, which fails on the missing `cliVersion`.
+nobody runs before a bulk restart.
 
 ## 20. Past sessions come from their transcripts
 
@@ -286,21 +281,6 @@ sessions; moving the transcript, which loses the session if the new directory is
 wrong; rewriting the directory inside the transcript, which `claude --resume`
 does not need; and keeping the job, which left `session resume --bg` refusing
 the session until `claudes gc` removed the job and its options.
-
-## 22. Few dependencies, and our own plumbing
-
-claudes keeps its modules few, and keeps atomic writes, the lock directory,
-platform directories, shell quoting, and process checks in `internal/`.
-
-Why: each must match what Claude Code does byte for byte, such as the
-`pins.json.lock` directory proper-lockfile makes, or is a few dozen lines. The
-packages that cover them behave differently, such as a lock file in place of a
-lock directory, or are archived. Every module is under a license
-`hack/notices.go` allows.
-
-Weighed: `google/renameio` and `natefinch/atomic` for writes, `gofrs/flock` for
-locks, `adrg/xdg` for directories, `kballard/go-shellquote` for quoting, and
-`hashicorp/go-version`, whose MPL license is outside the allowed ones.
 
 ## 23. One claudes changes sessions at a time, and exit codes say why one stopped
 
@@ -414,26 +394,18 @@ Weighed: an adapter layer that would let claudes drive other agents' sessions;
 and scheduling or chaining sessions, such as starting one when another finishes,
 which is orchestration under another name.
 
-## 30. Short flags mean one thing, and safeguards stay long
+## 30. Keep commands and flags consistent
 
-Each one-letter flag keeps one meaning across the commands it applies to, and a
-flag that overrides a safeguard, such as `--force` or `--interactive`, has none.
-`-o` (`--output`) names where a command's output goes: the format (`text`,
-`json`, or `yaml`) on commands that print in several formats, and the archive
-file on `session export`, which prints no format.
-`TestEachShortFlagMeansOneThingEverywhere` enforces both rules by the long name
-each letter stands for.
+A command, argument, or flag that does the same job on several commands keeps
+the same name there, and common flags get short forms
+([Common flags](guide.md#common-flags)).
 
-Why: claudes is typed in a hurry, after an update or before a reboot, so common
-flags should be short. A letter that changes meaning between commands turns
-muscle memory into a mistake. Where the output goes is one meaning, whether that
-is a format or a file, so `-o` fits both. An override is the one flag whose
-typing should take a moment.
+Why: claudes is typed in a hurry, after an update or before a reboot, so what
+works on one command should work on the next. A flag that overrides a safeguard,
+such as `--force`, usually stays long, so typing one takes a moment.
 
-Weighed: a short form for every flag, which runs out of letters on flags almost
-nobody types; `-f` for `--force`, as many tools do, which clashes with
-`logs -f`; and another letter for export's archive, which spends a letter on one
-command.
+Weighed: a strict rule of one meaning per letter, enforced by a test, which made
+every new short flag answer to every other command's letters.
 
 ## 32. session search scans every transcript, with no index
 
@@ -453,26 +425,6 @@ dependency, a rebuild after every change, and a way to notice what changed; an
 index of claudes' own, with the same upkeep; and parsing every user and
 assistant record, which takes three times as long. An index stays possible if
 transcripts outgrow the scan.
-
-## 33. Windows replaces a file with POSIX rename semantics first
-
-On Windows, an atomic write renames with POSIX semantics first, and falls back
-to a plain rename on any error (`internal/files`).
-
-Why: agent view reads `pins.json` while claudes writes it, and a plain rename
-waits until agent view closes the file. A POSIX rename replaces a file other
-processes hold open, if each opened it with delete sharing, as Node and Bun,
-which run Claude Code, do. It needs Windows 10 1607 or later and a file system
-that has it, such as NTFS, and the errors from those that lack it vary, so any
-error falls back. Readers still see the old file or the new one.
-`os.Root.Rename` makes both attempts, so claudes owns no `FILE_RENAME_INFO`
-code.
-
-Weighed: POSIX semantics alone, which fail where the file system lacks them;
-calling `SetFileInformationByHandle` with `FILE_RENAME_INFO` by hand, the same
-two attempts in unsafe code claudes would own; and
-`FILE_RENAME_FLAG_IGNORE_READONLY_ATTRIBUTE`, which would overwrite a file the
-owner made read-only and needs Windows 10 1809.
 
 ## 34. MCP control starts read-only, and never prints a server's secrets
 
@@ -573,24 +525,21 @@ would leave a bulk restart missing sessions unless the user remembered it; and
 setting `CLAUDE_CONFIG_DIR` to `~/.claude` for that account, which Claude Code
 treats as another login.
 
-## 38. Bulk commands handle four sessions at a time, and the host goes alone
+## 38. Bulk commands handle four sessions at a time
 
-`restart`, `pause`, `resume`, and `ping` handle up to four sessions at a time,
-and `--parallel` or `restart.parallel` changes it
-([Sessions at once](guide.md#sessions-at-once)). The session running claudes
-goes last, alone, once every other session has finished. The first Ctrl-C lets
-the sessions in flight finish and starts no more.
+`restart`, `hop`, `pause`, `resume`, and `ping` handle up to four sessions at a
+time, and `--parallel` or `restart.parallel` changes it
+([Sessions at once](guide.md#sessions-at-once)). The first Ctrl-C lets the
+sessions in flight finish and starts no more.
 
 Why: each session takes about 1.7 s, mostly waiting for its stop to land. One at
 a time, a `restart --outdated` across 20 sessions takes about 35 s. Each respawn
 starts `claude` and its MCP servers, so 20 at once spikes CPU and memory and
 sends a burst of logins to the keychain. Four keeps most of the speedup at a
-bounded load. The host goes alone because stopping it ends claudes, so every
-other session's report line, resume command, and park write must come first. A
-session cannot be safely stopped halfway, so a Ctrl-C lets those in flight
-finish and lists the rest untouched. Waits share each account's `claude agents`
-listing, so four sessions in flight list it once per poll. Progress and the
-report keep the plan's order however the sessions finish.
+bounded load. A session cannot be safely stopped halfway, so a Ctrl-C lets those
+in flight finish and lists the rest untouched. Waits share each account's
+`claude agents` listing, so four sessions in flight list it once per poll.
+Progress and the report keep the plan's order however the sessions finish.
 
 Weighed: every session at once, which brings the load above; one at a time,
 which `--parallel 1` keeps; and printing each line as its session finishes,
