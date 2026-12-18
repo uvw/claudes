@@ -44,7 +44,10 @@ and `resume --ping` send "Claude Code was restarted while you were working. Pick
 up where you left off." to the sessions that were mid-turn; `ping.text` in
 [Configuration](reference.md#configuration) or `--ping-text` changes both. `gc`
 removes through `claude rm`, which keeps each conversation, so `session resume`
-still finds it, and deletes the session's worktree only when that is safe.
+still finds it, and deletes the session's worktree only when that is safe. After
+its removals, `gc` lists the sessions again, and reports a job still listed as a
+failure, with what `claude rm` printed, such as the `--discard-unpushed` value
+it asks for.
 
 ### Listing sessions
 

@@ -71,6 +71,9 @@ type fakeAgents struct {
 	resumed map[string]claude.Session
 	// jobsDir is the jobs directory, where rm deletes a job's files.
 	jobsDir string
+	// rmKeeps is what rm prints, by job id, for a job it keeps while
+	// exiting 0.
+	rmKeeps map[string]string
 	// others stand in for claude run with another account's
 	// CLAUDE_CONFIG_DIR. A call with a ConfigDir that is neither the zero
 	// value nor one of them reaches an account that knows no session.
@@ -274,20 +277,21 @@ func (f *fakeAgents) Stop(ctx context.Context, dir claude.ConfigDir, jobID strin
 
 // Remove drops a finished job from the list and deletes its directory, as
 // claude rm does.
-func (f *fakeAgents) Remove(ctx context.Context, dir claude.ConfigDir, jobID string) error {
+func (f *fakeAgents) Remove(ctx context.Context, dir claude.ConfigDir, jobID string) (string, error) {
 	if g := f.in(dir); g != f {
 		return g.Remove(ctx, claude.ConfigDir{}, jobID)
 	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	err := f.job("rm", jobID)
-	if err == nil {
-		f.finished = slices.DeleteFunc(slices.Clone(f.finished), func(s claude.Session) bool { return s.JobID == jobID })
-		if f.jobsDir != "" && jobIDPattern.MatchString(jobID) {
-			err = os.RemoveAll(filepath.Join(f.jobsDir, jobID))
-		}
+	if out, kept := f.rmKeeps[jobID]; kept || err != nil {
+		return out, err
 	}
-	return err
+	f.finished = slices.DeleteFunc(slices.Clone(f.finished), func(s claude.Session) bool { return s.JobID == jobID })
+	if f.jobsDir != "" && jobIDPattern.MatchString(jobID) {
+		err = os.RemoveAll(filepath.Join(f.jobsDir, jobID))
+	}
+	return "", err
 }
 
 func (f *fakeAgents) Resume(ctx context.Context, dir claude.ConfigDir, sessionID, cwd, prompt string, job claude.NewJob) (string, error) {

@@ -77,21 +77,7 @@ the system trash; --purge deletes them for good.`,
 			if proceed, err := app.gate(plan, "Remove these sessions from the list?"); !proceed {
 				return err
 			}
-			hand := context.WithoutCancel(ctx)
-			var failures []render.Failure
-			for i, s := range picked {
-				if ctx.Err() != nil {
-					notReached(app, picked[i:])
-					break
-				}
-				if err := app.Agents.Remove(hand, s.ConfigDir, s.JobID); err != nil {
-					failures = append(failures, render.Failure{Label: s.Label(), Reason: err.Error(), Of: s})
-					app.progressFailed(s)
-					continue
-				}
-				app.progress("removed", s, "")
-			}
-			return app.reportFailures(failures)
+			return app.removeJobs(ctx, picked)
 		},
 	}
 	cmd.Flags().Var(&olderThan, "older-than", "without targets, only sessions older than this, such as 7d, 12h, or today")
@@ -101,6 +87,58 @@ the system trash; --purge deletes them for good.`,
 	plan.add(cmd)
 	app.addForce(cmd, forceUsage)
 	return cmd
+}
+
+// removeJobs removes picked with claude rm and reports a job still listed
+// afterwards as a failure, whatever claude rm's exit code said.
+func (app *App) removeJobs(ctx context.Context, picked []claude.Session) error {
+	hand := context.WithoutCancel(ctx)
+	type removal struct {
+		s   claude.Session
+		out string
+		err error
+	}
+	var done []removal
+	var removed, unreached []claude.Session
+	for i, s := range picked {
+		if ctx.Err() != nil {
+			unreached = picked[i:]
+			break
+		}
+		out, err := app.Agents.Remove(hand, s.ConfigDir, s.JobID)
+		done = append(done, removal{s, out, err})
+		if err == nil {
+			removed = append(removed, s)
+		}
+	}
+	var left []claude.Session
+	var listErr error
+	if len(removed) > 0 {
+		left, listErr = app.listOwners(hand, removed...)
+	}
+	var failures []render.Failure
+	for _, r := range done {
+		reason := ""
+		switch {
+		case r.err != nil:
+			reason = r.err.Error()
+		case listErr != nil:
+			reason = "claude rm finished, but listing the sessions again to check failed: " + listErr.Error()
+		case slices.ContainsFunc(left, func(x claude.Session) bool { return x.JobID == r.s.JobID && x.ConfigDir == r.s.ConfigDir }):
+			reason = "claude rm left it listed"
+			if r.out != "" {
+				reason += ": " + r.out
+			}
+		}
+		if reason == "" {
+			app.progress("removed", r.s, "")
+			continue
+		}
+		failures = append(failures, render.Failure{Label: r.s.Label(), Reason: reason, Of: r.s})
+		app.progressFailed(r.s)
+	}
+	notReached(app, unreached)
+	return app.reportFailures(failures)
 }
 
 // oldFinished is the finished sessions last active before cutoff, except

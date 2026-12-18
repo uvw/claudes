@@ -26,7 +26,9 @@ type Agents interface {
 	Sessions(ctx context.Context, dir ConfigDir, all bool) ([]Session, error)
 	Respawn(ctx context.Context, dir ConfigDir, jobID string) error
 	Stop(ctx context.Context, dir ConfigDir, jobID string) error
-	Remove(ctx context.Context, dir ConfigDir, jobID string) error
+	// Remove returns what claude rm printed, such as why it kept a job whose
+	// worktree was not safe to delete.
+	Remove(ctx context.Context, dir ConfigDir, jobID string) (string, error)
 	// Resume continues a session in the background from its directory, with an
 	// optional prompt, and returns what the command printed. job is for a
 	// session with no background job yet, and empty otherwise: an existing job
@@ -236,9 +238,9 @@ func (c *Client) Stop(ctx context.Context, dir ConfigDir, jobID string) error {
 }
 
 // Remove implements Agents.
-func (c *Client) Remove(ctx context.Context, dir ConfigDir, jobID string) error {
-	_, _, err := c.run(ctx, c.ListTimeout, "claude rm "+jobID, "", dir, "rm", jobID)
-	return err
+func (c *Client) Remove(ctx context.Context, dir ConfigDir, jobID string) (string, error) {
+	stdout, stderr, err := c.run(ctx, c.ListTimeout, "claude rm "+jobID, "", dir, "rm", jobID)
+	return strings.TrimSpace(strings.TrimSpace(stderr) + "\n" + strings.TrimSpace(stdout)), err
 }
 
 // CheckPrompt implements Agents.
