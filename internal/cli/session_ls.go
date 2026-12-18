@@ -14,7 +14,7 @@ import (
 func (app *App) sessionLsCommand() *cobra.Command {
 	var in string
 	sortBy := choiceFlag{value: "active", of: []string{"active", "size"}}
-	since := app.daysFlag(0)
+	since := app.sinceFlag(string(app.Config.Session.Ls.Since))
 	var out render.Format
 	var wide, running, stopped bool
 	cmd := &cobra.Command{
@@ -73,8 +73,8 @@ backups of the files it edited. claudes session du adds them up by directory.`,
 	cmd.Flags().Var(&sortBy, "sort", "order by active, newest first, or by size, biggest first")
 	cmd.RegisterFlagCompletionFunc("sort", cobra.FixedCompletions(sortBy.of, cobra.ShellCompDirectiveNoFileComp))
 	cmd.Flags().VarP(&since, "since", "l", "only sessions active within this long, such as 7d, 12h, or today")
-	cmd.Flags().Lookup("since").DefValue = ""
-	cmd.Flags().BoolVar(&wide, "wide", false, "add the git branch each session ran in")
+	cmd.Flags().Lookup("since").DefValue = string(app.Config.Session.Ls.Since)
+	cmd.Flags().BoolVarP(&wide, "wide", "x", app.Config.Session.Ls.Wide.On, "add the git branch each session ran in")
 	cmd.Flags().BoolVar(&running, "running", false, "only sessions running now")
 	cmd.Flags().BoolVar(&stopped, "stopped", false, "only sessions not running now")
 	cmd.MarkFlagsMutuallyExclusive("running", "stopped")

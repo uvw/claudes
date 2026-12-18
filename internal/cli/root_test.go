@@ -23,6 +23,7 @@ import (
 // each with why.
 var inParentsFile = map[string]string{
 	"claudes unpin": "pinCommand builds pin and unpin, which differ only in what they write",
+	"claudes info":  "a shortcut to session show, built by its command",
 }
 
 // TestEachCommandLivesInItsFile walks the command tree and finds the file of
@@ -229,4 +230,53 @@ func TestPassThroughThatCannotRunClaude(t *testing.T) {
 
 	h.fails(t, "--some-agents-flag")
 	assertContains(t, h.err.String(), "claudes: cannot run claude agents: executable file not found")
+}
+
+func TestEachAliasRunsItsCommand(t *testing.T) {
+	h := newHarness(t)
+	api := h.bg("api", "idle")
+	h.agents.snapshots = [][]claude.Session{{api}}
+	h.transcriptAs(t, api.SessionID, "api", api.Cwd, time.Hour)
+	last := func() string { return h.agents.calls[len(h.agents.calls)-1] }
+
+	h.ok(t, "tell", "api", "-m", "hi")
+	if last() != "resume "+api.SessionID+" in api prompt=hi" {
+		t.Fatalf("tell: calls %q", h.agents.calls)
+	}
+	h.world([]claude.Session{api})
+	h.ok(t, "down", "api")
+	if last() != "stop "+api.JobID || !isParked(t, h, api) {
+		t.Fatalf("down: calls %q", h.agents.calls)
+	}
+	h.ok(t, "up")
+	if last() != "resume "+api.SessionID+" in api prompt=" || isParked(t, h, api) {
+		t.Fatalf("up: calls %q", h.agents.calls)
+	}
+	h.world([]claude.Session{api})
+	h.ok(t, "kill", "api")
+	if last() != "stop "+api.JobID {
+		t.Fatalf("kill: calls %q", h.agents.calls)
+	}
+	h.world([]claude.Session{api})
+	h.ok(t, "log", "api")
+	if len(h.execs) != 1 || !slices.Equal(h.execs[0], []string{"claude", "logs", api.JobID}) {
+		t.Fatalf("log: execs %q", h.execs)
+	}
+	h.out.Reset()
+	h.ok(t, "info", "api")
+	assertContains(t, h.out.String(), api.SessionID)
+}
+
+func TestAsAndCapitalAAreAccount(t *testing.T) {
+	h := newHarness(t)
+	_, work := h.account("work")
+	h.agents.snapshots = [][]claude.Session{{h.bg("alpha", "idle")}}
+	work.snapshots = [][]claude.Session{{h.bg("beta", "idle")}}
+	for _, args := range [][]string{{"ls", "--as", "work"}, {"ls", "--as=work"}, {"ls", "-A", "work"}} {
+		h.out.Reset()
+		h.ok(t, args...)
+		if out := h.out.String(); strings.Contains(out, "alpha") || !strings.Contains(out, "beta") {
+			t.Fatalf("%q listed:\n%s", args, out)
+		}
+	}
 }

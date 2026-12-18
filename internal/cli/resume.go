@@ -31,8 +31,9 @@ func (r resumable) ManualCommand() string {
 func (app *App) resumeCommand() *cobra.Command {
 	var f lifecycleFlags
 	cmd := &cobra.Command{
-		Use:   "resume [TARGET...]",
-		Short: "Bring paused sessions back, or recover stopped ones by name",
+		Use:     "resume [TARGET...]",
+		Aliases: []string{"up"},
+		Short:   "Bring paused sessions back, or recover stopped ones by name",
 		Long: `Bring back the sessions claudes pause stopped. With targets, resumes those:
 parked sessions, or any stopped or failed session by name, such as one killed by
 accident.
@@ -51,7 +52,7 @@ command is printed by every resume until then. --forget drops it instead.`,
 		},
 	}
 	f.addCommon(cmd, app.completeResumeSkip)
-	f.addPing(cmd, app.pingPrompt(defaultPing))
+	f.addPing(cmd, app.pingPrompt(defaultPing), app.Config.Restart.Ping.On)
 	app.addForce(cmd, forceUsage)
 	cmd.Flags().BoolVar(&f.interactiveBG, "interactive-bg", false, "resume interactive sessions in the background, not print commands")
 	cmd.Flags().BoolVar(&f.forget, "forget", false, "drop the named sessions from the park list without resuming them")

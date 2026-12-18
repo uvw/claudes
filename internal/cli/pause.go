@@ -16,8 +16,9 @@ import (
 func (app *App) pauseCommand() *cobra.Command {
 	var f lifecycleFlags
 	cmd := &cobra.Command{
-		Use:   "pause [TARGET...]",
-		Short: "Stop running sessions and remember them for claudes resume",
+		Use:     "pause [TARGET...]",
+		Aliases: []string{"down"},
+		Short:   "Stop running sessions and remember them for claudes resume",
 		Long: `Stop running sessions and remember them in the park file, so claudes resume can
 bring them back, after a reboot if need be. With targets, pauses exactly those.
 Without, pauses every running background session except pinned ones; --pinned

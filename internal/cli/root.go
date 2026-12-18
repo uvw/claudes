@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
+	"github.com/spf13/pflag"
 
 	"github.com/uvw/claudes/internal/claude"
 	"github.com/uvw/claudes/internal/render"
@@ -190,6 +191,7 @@ same as Ctrl+T in agent view.`,
 		alone(app.reports(app.withAccount(app.stopCommand()))),
 		app.withAccount(app.logsCommand()),
 		app.withAccount(app.attachCommand()),
+		shortcut("info", app.withAccount(app.sessionShowCommand()), "session show"),
 		app.withAccount(app.whereCommand()),
 		alone(app.reports(app.withAccount(app.gcCommand()))),
 		app.skillCommand(),
@@ -202,6 +204,12 @@ same as Ctrl+T in agent view.`,
 		app.initCommand(),
 		app.upgradeCommand(),
 	)
+	root.SetGlobalNormalizationFunc(func(_ *pflag.FlagSet, name string) pflag.NormalizedName {
+		if name == "as" {
+			name = "account"
+		}
+		return pflag.NormalizedName(name)
+	})
 	// pwsh names PowerShell here, as in claudes init pwsh. The completion
 	// scripts write to the output set when they are made, so set it first.
 	root.SetOut(app.Out)
@@ -216,4 +224,13 @@ same as Ctrl+T in agent view.`,
 		".InheritedFlags.FlagUsages", ".InheritedFlags.FlagUsagesWrapped 80",
 	).Replace(root.UsageTemplate()))
 	return root
+}
+
+// shortcut puts cmd, a command that lives deeper in the tree, at the top
+// under name.
+func shortcut(name string, cmd *cobra.Command, path string) *cobra.Command {
+	_, args, _ := strings.Cut(cmd.Use, " ")
+	cmd.Use = strings.TrimSpace(name + " " + args)
+	cmd.Short = "Same as claudes " + path
+	return cmd
 }

@@ -14,11 +14,12 @@ import (
 func (app *App) restartCommand() *cobra.Command {
 	var f lifecycleFlags
 	cmd := &cobra.Command{
-		Use:   "restart [TARGET...]",
-		Short: "Restart running sessions: the named ones, or all but pinned ones",
+		Use:     "restart [TARGET...]",
+		Aliases: []string{"respawn"},
+		Short:   "Restart running sessions: the named ones, or all but pinned ones",
 		Long: `Restart running sessions. With targets, restarts exactly those. Without,
-restarts every running background session except pinned ones; --pinned takes
-those too.
+restarts every running background session except pinned ones; --pinned, or
+--all as in claude respawn, takes those too.
 
 Background sessions are restarted with claude respawn. A session that is busy,
 waiting on a question, or running a shell task comes back idle, so --ping sends
@@ -39,12 +40,13 @@ removed once it runs there. claudes hop does the same.`,
 	}
 	f.addCommon(cmd, app.completeSkip(runningSession))
 	f.addWait(cmd, app.waitTimeout())
-	f.addPing(cmd, app.pingPrompt(defaultPing))
+	f.addPing(cmd, app.pingPrompt(defaultPing), app.Config.Restart.Ping.On)
 	f.addInteractive(cmd, "also stop interactive sessions and print their resume commands",
 		"also stop interactive sessions and resume them in the background")
 	app.addForce(cmd, forceUsage)
 	cmd.Flags().BoolVarP(&f.outdated, "outdated", "u", false, "only sessions behind the installed Claude Code")
 	f.addPinned(cmd, "without targets, restart pinned sessions too")
+	cmd.Flags().BoolVar(&f.pinned, "all", false, "same as --pinned")
 	app.addParallel(cmd, &f.parallel)
 	cmd.Flags().StringVar(&f.to, "to", "", "move the named sessions to this account")
 	cmd.RegisterFlagCompletionFunc("to", app.completeAccounts)

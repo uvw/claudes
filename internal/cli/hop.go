@@ -31,7 +31,7 @@ changes anything, so a forgotten account is never read as a session.`,
 	}
 	f.addCommon(cmd, app.completeSkip(runningSession))
 	f.addWait(cmd, app.waitTimeout())
-	f.addPing(cmd, app.pingPrompt(defaultPing))
+	f.addPing(cmd, app.pingPrompt(defaultPing), app.Config.Restart.Ping.On)
 	f.addInteractive(cmd, "move named interactive sessions too, and print their resume commands",
 		"move named interactive sessions too, and resume them in the background")
 	app.addForce(cmd, forceUsage)

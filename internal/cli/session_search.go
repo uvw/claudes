@@ -22,7 +22,7 @@ type searchFlags struct {
 }
 
 func (app *App) sessionSearchCommand() *cobra.Command {
-	f := searchFlags{who: choiceFlag{of: []string{"you", "claude"}}, top: countFlag{n: 20}, since: app.daysFlag(0)}
+	f := searchFlags{who: choiceFlag{of: []string{"you", "claude"}}, top: countFlag{n: 20}, since: app.sinceFlag("")}
 	var out render.Format
 	cmd := &cobra.Command{
 		Use:     "search QUERY...",

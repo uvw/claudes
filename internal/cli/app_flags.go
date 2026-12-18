@@ -44,9 +44,9 @@ func (f *lifecycleFlags) addWait(cmd *cobra.Command, timeout time.Duration) {
 	cmd.Flags().DurationVar(&f.timeout, "timeout", timeout, "with --wait, give up after this long")
 }
 
-func (f *lifecycleFlags) addPing(cmd *cobra.Command, prompt string) {
+func (f *lifecycleFlags) addPing(cmd *cobra.Command, prompt string, on bool) {
 	f.pingDefault = prompt
-	cmd.Flags().BoolVarP(&f.ping, "ping", "p", false, "send a prompt to sessions that were mid-turn, so they carry on")
+	cmd.Flags().BoolVarP(&f.ping, "ping", "p", on, "send a prompt to sessions that were mid-turn, so they carry on")
 	cmd.Flags().StringVar(&f.pingText, "ping-text", "", "the prompt to send (implies --ping)")
 }
 
@@ -90,8 +90,8 @@ func (f *planFlags) add(cmd *cobra.Command) {
 // withAccount adds --account to cmd and the commands under it, which narrows
 // them to the sessions of one account.
 func (app *App) withAccount(cmd *cobra.Command) *cobra.Command {
-	cmd.PersistentFlags().StringVar(&app.accountFlag, "account", "",
-		"only this account: a name from config.yaml, or a cswap account number, alias, or email")
+	cmd.PersistentFlags().StringVarP(&app.accountFlag, "account", "A", "",
+		"only this account, also --as: a name from config.yaml, or a cswap account number, alias, or email")
 	cmd.RegisterFlagCompletionFunc("account", app.completeAccounts)
 	return cmd
 }
@@ -117,11 +117,25 @@ type days struct {
 	d    time.Duration
 	word string
 	now  func() time.Time
+	// allowAll takes all, which sets no limit, so --since all overrides a
+	// configured default.
+	allowAll bool
 }
 
 // daysFlag is a days flag that defaults to d.
 func (app *App) daysFlag(d time.Duration) days {
 	return days{d: d, now: func() time.Time { return app.Now() }}
+}
+
+// sinceFlag is a --since flag that takes all too, and defaults to def, a
+// value config.yaml checked.
+func (app *App) sinceFlag(def string) days {
+	v := app.daysFlag(0)
+	v.allowAll = true
+	if def != "" {
+		_ = v.Set(def)
+	}
+	return v
 }
 
 func (v *days) String() string {
@@ -136,6 +150,10 @@ func (v *days) String() string {
 
 func (v *days) Set(s string) error {
 	v.word = ""
+	if v.allowAll && strings.EqualFold(s, "all") {
+		v.d = 0
+		return nil
+	}
 	if word := strings.ToLower(s); slices.Contains(calendarWords, word) {
 		now := v.now()
 		start, _ := calendarStart(word, now)
@@ -154,6 +172,9 @@ func (v *days) Set(s string) error {
 	}
 	d, err := time.ParseDuration(s)
 	if err != nil || d < 0 {
+		if v.allowAll {
+			return errors.New("use a duration such as 7d or 12h, or today, yesterday, week, month, or all")
+		}
 		return errors.New("use a duration such as 7d or 12h, or today, yesterday, week, or month")
 	}
 	v.d = d

@@ -35,6 +35,34 @@ type Config struct {
 	Output   Output   `yaml:"output"`
 	MCP      MCP      `yaml:"mcp"`
 	Accounts Accounts `yaml:"accounts"`
+	Ls       Ls       `yaml:"ls"`
+	Logs     Logs     `yaml:"logs"`
+	Session  Session  `yaml:"session"`
+}
+
+// Ls holds the defaults of ls -a and --wide.
+type Ls struct {
+	All  Switch `yaml:"all"`
+	Wide Switch `yaml:"wide"`
+}
+
+// Logs holds the default of logs -t.
+type Logs struct {
+	Tail Count `yaml:"tail"`
+}
+
+// Session holds the defaults of the session commands.
+type Session struct {
+	Resume struct {
+		Bg Switch `yaml:"bg"`
+	} `yaml:"resume"`
+	Ls struct {
+		Wide  Switch `yaml:"wide"`
+		Since Since  `yaml:"since"`
+	} `yaml:"ls"`
+	Gc struct {
+		Kinds Kinds `yaml:"kinds"`
+	} `yaml:"gc"`
 }
 
 // Accounts holds the Claude Code directories claudes manages beside its own.
@@ -84,9 +112,10 @@ type Wait struct {
 }
 
 // Restart holds how many sessions restart, pause, resume, and ping handle at
-// a time.
+// a time, and whether restart, hop, and resume ping by default.
 type Restart struct {
-	Parallel Count `yaml:"parallel"`
+	Parallel Count  `yaml:"parallel"`
+	Ping     Switch `yaml:"ping"`
 }
 
 // Count is a whole number, 1 or more; 0 means it is not set.
@@ -144,6 +173,73 @@ func (s *ServerNames) UnmarshalYAML(n *yaml.Node) error {
 	return nil
 }
 
+// Since is how far back session ls looks, as --since takes it: 7d, 12h,
+// today, yesterday, week, month, or all.
+type Since string
+
+var sinceWords = []string{"today", "yesterday", "week", "month", "all"}
+
+// UnmarshalYAML implements yaml.Unmarshaler. A null value is no setting.
+func (v *Since) UnmarshalYAML(n *yaml.Node) error {
+	if isNull(n) {
+		*v = ""
+		return nil
+	}
+	ok := slices.Contains(sinceWords, strings.ToLower(n.Value))
+	if days, cut := strings.CutSuffix(n.Value, "d"); cut {
+		count, err := strconv.Atoi(days)
+		ok = err == nil && count >= 0
+	} else if d, err := time.ParseDuration(n.Value); err == nil {
+		ok = d >= 0
+	}
+	if !ok {
+		return fmt.Errorf("line %d: %q is not a span such as 7d, 12h, today, or all", n.Line, n.Value)
+	}
+	*v = Since(n.Value)
+	return nil
+}
+
+// GcKinds are the kinds session.gc.kinds takes. gone is left out, since a
+// disk that is not attached looks the same.
+var GcKinds = []string{"empty", "copies", "leftovers", "trivial", "headless", "junk"}
+
+// Kinds are the kinds of past session a bare session gc removes.
+type Kinds []string
+
+// UnmarshalYAML implements yaml.Unmarshaler. It takes a list, or one string
+// of kinds split by commas, which is what config set writes.
+func (k *Kinds) UnmarshalYAML(n *yaml.Node) error {
+	if isNull(n) {
+		*k = nil
+		return nil
+	}
+	var words []string
+	switch n.Kind {
+	case yaml.ScalarNode:
+		words = strings.Split(n.Value, ",")
+	case yaml.SequenceNode:
+		for _, item := range n.Content {
+			words = append(words, item.Value)
+		}
+	default:
+		return fmt.Errorf("line %d: kinds are a list, such as [empty, trivial]", n.Line)
+	}
+	out := Kinds{}
+	for _, w := range words {
+		w = strings.TrimSpace(w)
+		switch {
+		case w == "gone":
+			return fmt.Errorf("line %d: gone also matches a directory on a disk that is not attached, so only --gone takes it", n.Line)
+		case !slices.Contains(GcKinds, w):
+			return fmt.Errorf("line %d: %q is not one of %s", n.Line, w, strings.Join(GcKinds, ", "))
+		case !slices.Contains(out, w):
+			out = append(out, w)
+		}
+	}
+	*k = out
+	return nil
+}
+
 // Duration is a time.Duration written as "30m" or "1h30m".
 type Duration time.Duration
 
@@ -183,21 +279,35 @@ var Keys = []Key{
 		return time.Duration(c.Wait.Timeout).String()
 	}, false},
 	{"restart.parallel", "how many sessions restart, pause, resume, and ping handle at a time: 4 unless set", func(c Config) string {
-		if c.Restart.Parallel == 0 {
-			return ""
-		}
-		return strconv.Itoa(int(c.Restart.Parallel))
+		return countValue(c.Restart.Parallel)
 	}, false},
+	{"restart.ping", "whether restart, hop, and resume ping as --ping does: true or false", func(c Config) string { return c.Restart.Ping.value() }, false},
 	{"output.format", "the default -o of the commands that list or report: text, json, or yaml", func(c Config) string { return c.Output.Format }, false},
 	{"output.dirs", "how text tables shorten a directory too long for its column: middle, fish, or full", func(c Config) string { return c.Output.Dirs }, false},
 	{"mcp.profiles", "MCP server profiles: each name and the servers that stay on in it", profilesValue, true},
-	{"accounts.cswap", "whether claudes reads cswap's profiles as accounts: true or false", func(c Config) string {
-		if !c.Accounts.Cswap.Set {
-			return ""
-		}
-		return strconv.FormatBool(c.Accounts.Cswap.On)
-	}, false},
+	{"accounts.cswap", "whether claudes reads cswap's profiles as accounts: true or false", func(c Config) string { return c.Accounts.Cswap.value() }, false},
 	{"accounts.dirs", "more Claude Code directories: each account's name and its directory", dirsValue, true},
+	{"ls.all", "whether ls lists finished sessions too, as -a does: true or false", func(c Config) string { return c.Ls.All.value() }, false},
+	{"ls.wide", "whether ls adds the --wide columns: true or false", func(c Config) string { return c.Ls.Wide.value() }, false},
+	{"logs.tail", "how many events logs -f starts with: 10 unless set", func(c Config) string { return countValue(c.Logs.Tail) }, false},
+	{"session.resume.bg", "whether session resume resumes in the background, as --bg does: true or false", func(c Config) string { return c.Session.Resume.Bg.value() }, false},
+	{"session.ls.wide", "whether session ls adds the BRANCH column: true or false", func(c Config) string { return c.Session.Ls.Wide.value() }, false},
+	{"session.ls.since", "how far back session ls looks, as -l does, such as 7d or today", func(c Config) string { return string(c.Session.Ls.Since) }, false},
+	{"session.gc.kinds", "what a bare session gc removes, from " + strings.Join(GcKinds, ", "), func(c Config) string { return strings.Join(c.Session.Gc.Kinds, ",") }, false},
+}
+
+func (s Switch) value() string {
+	if !s.Set {
+		return ""
+	}
+	return strconv.FormatBool(s.On)
+}
+
+func countValue(n Count) string {
+	if n == 0 {
+		return ""
+	}
+	return strconv.Itoa(int(n))
 }
 
 // dirsValue is accounts.dirs as one line of JSON, or "" when none is set.
@@ -430,14 +540,18 @@ func Template() []byte {
 	var b strings.Builder
 	b.WriteString("# claudes settings. Flags always win over these.\n")
 	b.WriteString("# Every key is optional; remove the # to set one.\n\n")
-	last := ""
+	var last []string
 	for _, k := range Keys {
-		section, field, _ := strings.Cut(k.Name, ".")
-		if section != last {
-			fmt.Fprintf(&b, "# %s:\n", section)
-			last = section
+		parts := strings.Split(k.Name, ".")
+		path, leaf := parts[:len(parts)-1], parts[len(parts)-1]
+		same := true
+		for i, p := range path {
+			if same = same && i < len(last) && last[i] == p; !same {
+				fmt.Fprintf(&b, "# %s%s:\n", strings.Repeat("  ", i), p)
+			}
 		}
-		fmt.Fprintf(&b, "#   %s: ...   # %s\n", field, k.About)
+		fmt.Fprintf(&b, "# %s%s: ...   # %s\n", strings.Repeat("  ", len(path)), leaf, k.About)
+		last = path
 	}
 	return []byte(b.String())
 }

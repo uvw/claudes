@@ -39,7 +39,7 @@ job's options, such as --model.`,
 			return app.resumePast(cmd.Context(), p, prompt, bg)
 		},
 	}
-	cmd.Flags().BoolVarP(&bg, "bg", "b", false, "resume in the background, as claude --bg does")
+	cmd.Flags().BoolVarP(&bg, "bg", "b", app.Config.Session.Resume.Bg.On, "resume in the background, as claude --bg does")
 	app.addForce(cmd, "with --bg, resume although claude agents lists something claudes does not recognize")
 	return cmd
 }

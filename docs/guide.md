@@ -35,6 +35,11 @@ stays correct if claudes adds a command of the same name. In PowerShell with
 never receives a bare `--`. `claudes COMMAND --help` describes each command and
 its flags.
 
+Some commands answer to a second name: `respawn` for `restart`, `tell` for
+`ping`, `up` for `resume`, `down` for `pause`, `kill` for `stop`, `log` for
+`logs`, `info` for `session show`, and `teams` for `team`. `team` alone runs
+`team ls`. `restart --all` is `restart --pinned`, as in `claude respawn --all`.
+
 A ping cuts off a turn in progress, and each session takes the `-m` message as
 its next prompt. Without `-m`, `ping` sends "Pick up where you left off.". Every
 argument to `ping` is a target. One that names no session stops `ping` before it
@@ -77,26 +82,27 @@ writing. A session with no process runs no subagents or shells, whatever its
 
 ### Common flags
 
-| Flag                | Commands                                                           | Effect                                                            |
-| ------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------- |
-| `-n`, `--dry-run`   | `restart`, `pause`, `resume`, `gc`, `session gc`                   | Show the plan and change nothing                                  |
-| `-c`, `--confirm`   | `restart`, `pause`, `resume`, `gc`, `session gc`                   | Ask y/N before changing anything                                  |
-| `-s`, `--skip NAME` | `restart`, `pause`, `resume`                                       | Leave out a session, matched like a target                        |
-| `-w`, `--wait`      | `restart`, `pause`                                                 | Wait for busy sessions to go idle first                           |
-| `--timeout AGE`     | `restart`, `pause`                                                 | With `--wait`, give up after this long; 30m by default            |
-| `-p`, `--ping`      | `restart`, `resume`                                                | Prompt sessions that were mid-turn so they carry on               |
-| `--ping-text TEXT`  | `restart`, `resume`                                                | The prompt to send; implies `--ping`                              |
-| `--interactive`     | `restart`, `pause`                                                 | Also stop interactive sessions, and print their resume commands   |
-| `--interactive-bg`  | `restart`, `resume`                                                | Resume interactive sessions in the background, not print commands |
-| `-u`, `--outdated`  | `restart`                                                          | Only sessions on an older Claude Code                             |
-| `--pinned`          | `restart`, `pause`, `gc`                                           | Without targets, take pinned sessions too                         |
-| `--forget`          | `resume`                                                           | Drop the named sessions from the park list                        |
-| `--parallel N`      | `restart`, `pause`, `resume`, `ping`                               | Handle up to N sessions at a time; 4 by default                   |
-| `--older-than AGE`  | `gc`                                                               | Without targets, only sessions finished over AGE ago; 7d          |
-| `--force`           | `restart`, `pause`, `resume`, `ping`, `stop`, `gc`, `pin`, `unpin` | Act although a compatibility check failed                         |
-| `--account ACCOUNT` | every command that lists or acts on sessions                       | Only that account's sessions; see [Accounts](#accounts)           |
-| `-o`, `--output`    | the commands in [Output](reference.md#output)                      | Print `text`, `json`, or `yaml`                                   |
-| `-v`, `--verbose`   | every command                                                      | Log each `claude` call and step to stderr                         |
+| Flag                      | Commands                                                           | Effect                                                              |
+| ------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| `-n`, `--dry-run`         | `restart`, `pause`, `resume`, `gc`, `session gc`                   | Show the plan and change nothing                                    |
+| `-c`, `--confirm`         | `restart`, `pause`, `resume`, `gc`, `session gc`                   | Ask y/N before changing anything                                    |
+| `-s`, `--skip NAME`       | `restart`, `pause`, `resume`                                       | Leave out a session, matched like a target                          |
+| `-w`, `--wait`            | `restart`, `pause`                                                 | Wait for busy sessions to go idle first                             |
+| `--timeout AGE`           | `restart`, `pause`                                                 | With `--wait`, give up after this long; 30m by default              |
+| `-p`, `--ping`            | `restart`, `resume`                                                | Prompt sessions that were mid-turn so they carry on                 |
+| `--ping-text TEXT`        | `restart`, `resume`                                                | The prompt to send; implies `--ping`                                |
+| `--interactive`           | `restart`, `pause`                                                 | Also stop interactive sessions, and print their resume commands     |
+| `--interactive-bg`        | `restart`, `resume`                                                | Resume interactive sessions in the background, not print commands   |
+| `-u`, `--outdated`        | `restart`                                                          | Only sessions on an older Claude Code                               |
+| `--pinned`                | `restart`, `pause`, `gc`                                           | Without targets, take pinned sessions too                           |
+| `--forget`                | `resume`                                                           | Drop the named sessions from the park list                          |
+| `-j`, `--parallel N`      | `restart`, `pause`, `resume`, `ping`                               | Handle up to N sessions at a time; 4 by default                     |
+| `-x`, `--wide`            | `ls`, `session ls`                                                 | Add columns: see [Listing sessions](#listing-sessions)              |
+| `--older-than AGE`        | `gc`                                                               | Without targets, only sessions finished over AGE ago; 7d            |
+| `--force`                 | `restart`, `pause`, `resume`, `ping`, `stop`, `gc`, `pin`, `unpin` | Act although a compatibility check failed                           |
+| `-A`, `--account ACCOUNT` | every command that lists or acts on sessions                       | Only that account's sessions; `--as` too; see [Accounts](#accounts) |
+| `-o`, `--output`          | the commands in [Output](reference.md#output)                      | Print `text`, `json`, or `yaml`                                     |
+| `-v`, `--verbose`         | every command                                                      | Log each `claude` call and step to stderr                           |
 
 `hop` takes the flags of `restart` except `--outdated` and `--pinned`.
 `restart --to ACCOUNT` moves the named sessions to ACCOUNT, as `hop` does; see
@@ -108,8 +114,16 @@ They also take a calendar word, in any letter case, which stands for the local
 midnight that starts it: `today`, `yesterday`, `week` (the Monday of this week),
 or `month` (the 1st of this month). So `session ls -l today` lists the sessions
 active since midnight, and `session gc --older-than month` takes the sessions
-last active before this month began. `--timeout` and `wait.timeout` take `30m`
-or `1h30m`, not days.
+last active before this month began. `--since all` sets no limit. `--timeout`
+and `wait.timeout` take `30m` or `1h30m`, not days.
+
+`config.yaml` sets the defaults of some flags, and the flag still wins for one
+run, as in `--ping=false` or `--since all`. The keys are `restart.ping`,
+`ls.all`, `ls.wide`, `session.ls.wide`, `session.ls.since`, `session.resume.bg`,
+`logs.tail` (for `logs -f`), and `session.gc.kinds`
+([Configuration](reference.md#configuration)). Safeguards get no default, and
+neither do `--interactive` and `--pinned`, which widen what a bulk command
+picks.
 
 ### Sessions at once
 
@@ -250,6 +264,9 @@ without one, for good, without asking. Without flags it removes:
 2. Older copies `session mv` left, keeping the newest.
 3. Leftovers: subagent and file-history directories whose transcript is gone.
 
+`session.gc.kinds` in [Configuration](reference.md#configuration) changes that
+list.
+
 A session is empty only when its transcript holds nothing but records claudes
 knows Claude Code writes about a session, such as its mode and title. A record
 type claudes does not know, a record with a message, or a line that does not
@@ -275,6 +292,11 @@ a disk that is only unplugged, `--older-than`, since age says nothing about
 value, and `--sidecars`, which trims rather than removes. Without flags,
 `session gc` ends its plan with what `--junk` would take besides, so
 `session gc --dry-run` is enough to see everything there is to clean up.
+
+`claude purge [path]` deletes a whole project's data for good: its transcripts,
+tasks, file history, and its entry in `~/.claude.json`. `session gc` works one
+session at a time and moves sessions to the trash, so `session restore` undoes
+it.
 
 A program that runs `claude -p` can leave no session behind at all by passing
 `--no-session-persistence`. `--dry-run` shows the plan and what it frees, and

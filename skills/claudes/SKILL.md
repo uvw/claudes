@@ -145,7 +145,18 @@ binary by its full path rather than assuming it is gone.
 | move X to my work account            | `claudes hop ID NAME --dry-run`; see "Accounts"           |
 
 Type command names exactly as shown. claudes passes any command it does not know
-to `claude agents`, so a typo can open the full-screen agent view.
+to `claude agents`, so a typo can open the full-screen agent view. Some commands
+answer to a second name: `respawn` for `restart`, `tell` for `ping`, `up` for
+`resume`, `down` for `pause`, `kill` for `stop`, `log` for `logs`, `info` for
+`session show`, and `teams` for `team`. `team` alone runs `team ls`.
+`restart --all` is `restart --pinned`, as in `claude respawn --all`. Short
+flags: `-A` or `--as` for `--account`, `-j` for `--parallel`, and `-x` for
+`--wide`.
+
+`config.yaml` can turn on defaults, such as `restart.ping` or `ls.all`. Check
+`claudes config get` before you read a command's output, and pass the flag
+explicitly, such as `--ping=false` or `--since all`, when you need the plain
+behavior.
 
 ## Finding a session
 

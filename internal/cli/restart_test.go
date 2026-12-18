@@ -292,3 +292,16 @@ func TestASIGTERMDuringRestartReportsTheRest(t *testing.T) {
 	assertContains(t, h.out.String(), "restarted  alpha")
 	assertContains(t, h.err.String(), "Not reached after Ctrl-C, left as they were: beta")
 }
+
+func TestRespawnAllIsRestartPinned(t *testing.T) {
+	for _, args := range [][]string{{"restart", "--pinned"}, {"respawn", "--all"}} {
+		h := newHarness(t)
+		pinned, other := h.bg("pinned", "idle"), h.bg("other", "idle")
+		h.agents.snapshots = [][]claude.Session{{pinned, other}}
+		h.pin(t, pinned)
+
+		h.ok(t, args...)
+
+		assertCallsBySession(t, h, []string{"respawn " + pinned.JobID}, []string{"respawn " + other.JobID})
+	}
+}
