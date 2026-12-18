@@ -61,7 +61,7 @@ Its `AGENTS` column shows the agents a session runs: `lead+2` when it leads an
 agent team with two teammates at work, `3` when three of its subagents run now,
 and `lead+2, 3` for both. `-` means neither. `--wide` adds four columns:
 
-- `SHELLS`: the background shells it runs now.
+- `SHELLS`: the background shells and monitors it runs now.
 - `TOKENS`: agent view's running total of the tokens the session has used, such
   as `1.4M`. It keeps growing over the session's life, so it is not the size of
   the context.
