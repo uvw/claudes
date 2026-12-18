@@ -393,7 +393,7 @@ var bookkeeping = setOf("agent-name", "agent-setting", "ai-title", "artifact-aut
 // known are the record types claudes recognizes: bookkeeping, the
 // conversation, and the API requests made for it.
 var known = setOf(append(slices.Collect(maps.Keys(bookkeeping)),
-	"user", "assistant", "api-request", "api-request-blob", "api-request-shape")...)
+	"user", "assistant", "api-request", "api-request-blob", "api-request-route", "api-request-shape")...)
 
 func setOf(names ...string) map[string]bool {
 	m := make(map[string]bool, len(names))

@@ -115,6 +115,19 @@ func TestSummarizeSaysWhereTheNameCameFrom(t *testing.T) {
 	}
 }
 
+// Claude Code records which provider and credential each API request took.
+// The record holds no conversation, so a session with it can still be
+// headless.
+func TestReadTallyKnowsTheAPIRequestRoute(t *testing.T) {
+	a := activityOf(t, []string{
+		`{"type":"user","entrypoint":"sdk-cli","message":{"role":"user","content":"ping"}}`,
+		`{"type":"api-request-route","provider":"firstParty","credential":"oauth","sessionId":"s"}`,
+	})
+	if !a.Complete() || !a.Headless {
+		t.Fatalf("complete %v, headless %v", a.Complete(), a.Headless)
+	}
+}
+
 func TestReadTallyTellsHeadlessSessionsByTheirEntryPoint(t *testing.T) {
 	for _, tc := range []struct {
 		what    string
