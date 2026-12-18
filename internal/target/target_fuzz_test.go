@@ -36,9 +36,13 @@ func fuzzRefs(s string) []fuzzRef {
 	return out
 }
 
+// fuzzIn is how a path selects a candidate here: by the start of its label.
+func fuzzIn(path string, r fuzzRef) bool { return strings.HasPrefix(r.label, path) }
+
 // FuzzTargets checks that no typed target panics Resolve, Match, or Filter,
-// that each picks only the candidates its rules name, and that a target
-// Resolve finds ambiguous is an error rather than a pick of one.
+// that each picks only the candidates its rules name, that a target Resolve
+// finds ambiguous is an error rather than a pick of one, and that a path is
+// refused wherever no directory is given to select by.
 func FuzzTargets(f *testing.F) {
 	var known []string
 	for _, s := range sessions {
@@ -48,6 +52,7 @@ func FuzzTargets(f *testing.F) {
 	for _, tokens := range []string{
 		"code-reviewer", "242e8b07", "242e", "DB", "trends", "review", "db\x00242e8b07\x00code", "bd4d", "revi",
 		"view", "nothing", "*review*", "DB*", "?review", "[abc", "f009", "", " ", "x\x00", "\\", "[]a]", "*",
+		".", "~/db", "/abs", "./[abc", "db\x00.", "C:\\x",
 	} {
 		f.Add(tokens, candidates)
 	}
@@ -61,8 +66,18 @@ func FuzzTargets(f *testing.F) {
 	f.Fuzz(func(t *testing.T, tokens, candidates string) {
 		toks, refs := strings.Split(tokens, "\x00"), fuzzRefs(candidates)
 		blank := slices.ContainsFunc(toks, func(s string) bool { return strings.TrimSpace(s) == "" })
+		hasPath := slices.ContainsFunc(toks, IsPath)
 
 		got, err := Resolve(toks, refs)
+		var pathErr *PathError
+		if !blank && hasPath {
+			if !errors.As(err, &pathErr) {
+				t.Fatalf("Resolve %q: error %v, want a PathError", toks, err)
+			}
+			if _, _, err := Filter(toks, refs, nil); !errors.As(err, &pathErr) {
+				t.Fatalf("Filter %q with no directories: error %v, want a PathError", toks, err)
+			}
+		}
 		var want []int
 		for _, tok := range toks {
 			if step := resolveStep(tok, refs); len(step) == 1 && !slices.Contains(want, step[0]) {
@@ -72,6 +87,7 @@ func FuzzTargets(f *testing.F) {
 		resolvable := !blank && !slices.ContainsFunc(toks, func(tok string) bool { return len(resolveStep(tok, refs)) != 1 })
 		var matchErr *MatchError
 		switch {
+		case !blank && hasPath:
 		case err != nil && !errors.As(err, &matchErr):
 			t.Fatalf("Resolve %q: error %T %v is not a MatchError", toks, err, err)
 		case err != nil && resolvable:
@@ -82,10 +98,10 @@ func FuzzTargets(f *testing.F) {
 			t.Fatalf("Resolve %q = %v, want %v", toks, got, pick(refs, want))
 		}
 
-		out, missed, err := Filter(toks, refs)
+		out, missed, err := Filter(toks, refs, fuzzIn)
 		badPattern := slices.ContainsFunc(toks, func(tok string) bool {
 			_, err := path.Match(strings.ToLower(tok), "")
-			return isPattern(tok) && err != nil
+			return !IsPath(tok) && isPattern(tok) && err != nil
 		})
 		if blank || badPattern {
 			if err == nil {
@@ -111,7 +127,7 @@ func FuzzTargets(f *testing.F) {
 		if !slices.EqualFunc(out, pick(refs, wantOut), equalRef) || !slices.Equal(missed, wantMissed) {
 			t.Fatalf("Filter %q = %v, missed %q; want %v, missed %q", toks, out, missed, pick(refs, wantOut), wantMissed)
 		}
-		if _, err := Match(toks, refs); (err != nil) != (len(wantMissed) > 0) {
+		if _, err := Match(toks, refs, fuzzIn); (err != nil) != (len(wantMissed) > 0) {
 			t.Fatalf("Match %q: error %v, with %q missed", toks, err, wantMissed)
 		}
 	})
@@ -146,6 +162,9 @@ func resolveStep(tok string, refs []fuzzRef) []int {
 
 // filterMatches is whether tok selects r by Match's doc comment.
 func filterMatches(tok string, r fuzzRef) bool {
+	if IsPath(tok) {
+		return fuzzIn(tok, r)
+	}
 	lower := strings.ToLower(tok)
 	if strings.ContainsAny(tok, "*?[") {
 		return slices.ContainsFunc(r.aliases, func(a string) bool {

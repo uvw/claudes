@@ -3,13 +3,11 @@ package cli
 import (
 	"context"
 	"fmt"
-	"path/filepath"
 	"slices"
 	"time"
 
 	"github.com/uvw/claudes/internal/claude"
 	"github.com/uvw/claudes/internal/history"
-	"github.com/uvw/claudes/internal/paths"
 	"github.com/uvw/claudes/internal/selection"
 	"github.com/uvw/claudes/internal/shell"
 	"github.com/uvw/claudes/internal/transcripts"
@@ -119,35 +117,22 @@ func (app *App) onePast(ctx context.Context, token string) (history.Session, err
 }
 
 func (app *App) filterPast(list []history.Session, targets []string, in string, since time.Duration) ([]history.Session, error) {
+	var err error
 	if len(targets) > 0 {
-		var err error
-		if list, err = listMatch(app, targets, list); err != nil {
+		if list, err = listMatch(app, targets, list, pastCwd); err != nil {
 			return nil, err
 		}
 	}
-	var root string
-	if in != "" {
-		var err error
-		if root, err = filepath.Abs(in); err != nil {
-			return nil, err
-		}
-		// Sessions record the real directory, so a link in --in is followed.
-		if real, err := filepath.EvalSymlinks(root); err == nil {
-			root = real
-		}
+	if list, err = keepIn(list, in, pastCwd); err != nil {
+		return nil, err
 	}
-	out := list[:0]
-	for _, p := range list {
-		if root != "" && !paths.Within(p.Cwd, root) && !paths.Within(paths.Resolved(p.Cwd), root) {
-			continue
-		}
-		if since > 0 && app.Now().Sub(p.LastActive) > since {
-			continue
-		}
-		out = append(out, p)
+	if since > 0 {
+		list = slices.DeleteFunc(list, func(p history.Session) bool { return app.Now().Sub(p.LastActive) > since })
 	}
-	return out, nil
+	return list, nil
 }
+
+func pastCwd(p history.Session) string { return p.Cwd }
 
 // gcKeep is the sessions session gc must leave alone, each with why: running,
 // listed by agent view in any account, parked, or the session running claudes.

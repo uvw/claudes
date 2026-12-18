@@ -3,6 +3,7 @@ package cli
 import (
 	"encoding/json"
 	"fmt"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -179,5 +180,70 @@ func TestSessionLsShowsSizesAndSortsBySize(t *testing.T) {
 	h.fails(t, "session", "ls", "--sort", "name")
 	if !strings.Contains(h.err.String(), `for "--sort" flag: must be active or size, not "name"`) {
 		t.Fatalf("stderr:\n%s", h.err)
+	}
+}
+
+// pastTree writes past sessions in api, api/sub, and docs. It returns the api
+// directory.
+func pastTree(t *testing.T, h *harness) string {
+	t.Helper()
+	api := h.folder("api")
+	h.transcript(t, "api", api, time.Hour)
+	h.transcript(t, "api-sub", h.folder(filepath.Join("api", "sub")), 2*time.Hour)
+	h.transcript(t, "docs", h.folder("docs"), 3*time.Hour)
+	return api
+}
+
+func sessionLsNames(t *testing.T, h *harness, args ...string) string {
+	t.Helper()
+	h.out.Reset()
+	h.ok(t, append(append([]string{"session", "ls"}, args...), "-o", "json")...)
+	var rows []map[string]any
+	if err := json.Unmarshal(h.out.Bytes(), &rows); err != nil {
+		t.Fatalf("%v: %v\n%s", args, err, h.out)
+	}
+	var names []string
+	for _, r := range rows {
+		names = append(names, fmt.Sprint(r["name"]))
+	}
+	return strings.Join(names, ",")
+}
+
+func TestSessionLsPathTargetsListTheSessionsInADirectoryAndBelow(t *testing.T) {
+	h := newHarness(t)
+	t.Chdir(pastTree(t, h))
+
+	for _, tc := range []struct {
+		args []string
+		want string
+	}{
+		{[]string{"."}, "api,api-sub"},
+		{[]string{"./sub"}, "api-sub"},
+		{[]string{"./sub", "docs"}, "api-sub,docs"},
+		{[]string{"api", "-i", "./sub"}, "api-sub"},
+	} {
+		if got := sessionLsNames(t, h, tc.args...); got != tc.want {
+			t.Errorf("session ls %q = %q, want %q", tc.args, got, tc.want)
+		}
+	}
+}
+
+func TestSessionLsPathTargetsCoverEveryAccount(t *testing.T) {
+	h := newHarness(t)
+	api := pastTree(t, h)
+	acct, _ := h.account("work")
+	beta := filepath.Join(api, "beta")
+	h.transcript(t, "beta", h.folder(filepath.Join("api", "beta")), 90*time.Minute)
+	from := filepath.Join(h.app.Transcripts.Dir, transcripts.Folder(beta))
+	if err := os.MkdirAll(filepath.Join(acct.Dir, "projects"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Rename(from, filepath.Join(acct.Dir, "projects", transcripts.Folder(beta))); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(api)
+
+	if got := sessionLsNames(t, h, "."); got != "api,beta,api-sub" {
+		t.Fatalf("got %q", got)
 	}
 }

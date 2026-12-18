@@ -4,8 +4,11 @@ package target
 import (
 	"fmt"
 	"path"
+	"path/filepath"
 	"slices"
 	"strings"
+
+	"github.com/uvw/claudes/internal/shell"
 )
 
 // Ref is anything a target can select.
@@ -22,11 +25,15 @@ type Ref interface {
 // duplicates. A token matches an exact name or id first, then the start of a
 // name or id, then a part of a name, ignoring case from the second step on. The
 // first step with any match decides. A token that matches nothing, or more than
-// one candidate in that step, is an error that lists the candidates.
+// one candidate in that step, is an error that lists the candidates. A path is
+// a PathError.
 func Resolve[T Ref](tokens []string, candidates []T) ([]T, error) {
 	var out []T
 	seen := map[int]bool{}
 	if err := noEmpty(tokens); err != nil {
+		return nil, err
+	}
+	if err := noPath(tokens); err != nil {
 		return nil, err
 	}
 	for _, token := range tokens {
@@ -46,9 +53,11 @@ func Resolve[T Ref](tokens []string, candidates []T) ([]T, error) {
 // without duplicates, for commands that only look. A token with *, ?, or [ is
 // a pattern over whole names and ids. Any other token matches part of a name,
 // or the start of an id when it has at least four characters. Both ignore
-// case. A token that matches nothing is an error that lists the candidates.
-func Match[T Ref](tokens []string, candidates []T) ([]T, error) {
-	out, missed, err := Filter(tokens, candidates)
+// case. A path selects the candidates in reports true for, and is a PathError
+// when in is nil. A token that matches nothing is an error that lists the
+// candidates.
+func Match[T Ref](tokens []string, candidates []T, in func(path string, c T) bool) ([]T, error) {
+	out, missed, err := Filter(tokens, candidates, in)
 	if err == nil && len(missed) > 0 {
 		return nil, noMatch(missed[0], candidates)
 	}
@@ -58,14 +67,21 @@ func Match[T Ref](tokens []string, candidates []T) ([]T, error) {
 // Filter matches tokens as Match does, but a token that matches nothing is
 // returned in missed rather than being an error, for listings. out is never
 // nil.
-func Filter[T Ref](tokens []string, candidates []T) (out []T, missed []string, err error) {
+func Filter[T Ref](tokens []string, candidates []T, in func(path string, c T) bool) (out []T, missed []string, err error) {
 	if err := noEmpty(tokens); err != nil {
 		return nil, nil, err
+	}
+	if in == nil {
+		if err := noPath(tokens); err != nil {
+			return nil, nil, err
+		}
 	}
 	hit := make([]bool, len(candidates))
 	for _, token := range tokens {
 		var matches []int
-		if isPattern(token) {
+		if IsPath(token) {
+			matches = find(candidates, func(c T) bool { return in(token, c) })
+		} else if isPattern(token) {
 			if matches, err = matchPattern(token, candidates); err != nil {
 				return nil, nil, err
 			}
@@ -86,6 +102,33 @@ func Filter[T Ref](tokens []string, candidates []T) (out []T, missed []string, e
 		}
 	}
 	return out, missed, nil
+}
+
+// IsPath reports whether a token is a path rather than a name, id, or
+// pattern: it starts with ., ~, a separator, or a volume such as C:. Only the
+// start counts, so a name such as api.v2 stays a name.
+func IsPath(token string) bool {
+	return strings.HasPrefix(token, ".") || strings.HasPrefix(token, "~") || strings.HasPrefix(token, "/") ||
+		strings.HasPrefix(token, string(filepath.Separator)) || filepath.VolumeName(token) != ""
+}
+
+// PathError is a path given to a command that takes only names, ids, and
+// patterns.
+type PathError struct{ Path string }
+
+func (e *PathError) Error() string {
+	arg := shell.Arg(shell.Printable(e.Path))
+	return fmt.Sprintf("%q is a path, and this command takes only names, ids, and patterns. "+
+		"To list the sessions in it, run claudes ls %s or claudes session ls %s", e.Path, arg, arg)
+}
+
+func noPath(tokens []string) error {
+	for _, t := range tokens {
+		if IsPath(t) {
+			return &PathError{Path: t}
+		}
+	}
+	return nil
 }
 
 // isPattern reports whether a token is a pattern rather than a name or id.

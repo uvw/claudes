@@ -115,6 +115,7 @@ pile for you.
 ```bash
 claudes                          # open agent view, as claude agents does
 claudes ls plan                  # sessions with "plan" in the name
+claudes ls .                     # sessions run in this directory or below it
 claudes ls -a                    # finished background sessions too
 claudes restart --outdated --ping --dry-run   # see what an update restart does
 claudes restart --outdated --ping             # then do it
@@ -204,7 +205,7 @@ Running sessions, as agent view lists them, plus finished background ones with
 | Command                   | What it does                                                   |
 | ------------------------- | -------------------------------------------------------------- |
 | `ls [TARGET...]`          | List them: pinned first, then busy, then newest                |
-| `where TARGET...`         | Print the directories of the sessions that match               |
+| `where [TARGET...]`       | Print the directories of the sessions that match               |
 | `pin`, `unpin`            | Pin or unpin background sessions, as Ctrl+T does in agent view |
 | `restart [TARGET...]`     | Restart named sessions, or all but pinned ones                 |
 | `hop TARGET... ACCOUNT`   | Move sessions to another account                               |

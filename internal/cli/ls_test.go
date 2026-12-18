@@ -3,6 +3,7 @@ package cli
 import (
 	"encoding/json"
 	"fmt"
+	"os"
 	"path/filepath"
 	"regexp"
 	"slices"
@@ -410,4 +411,106 @@ func TestLsShowsWhatSomeTargetsMatchAndNotesTheRest(t *testing.T) {
 		t.Fatalf("rows %v, err %v\n%s", rows, err, h.out)
 	}
 	assertContains(t, h.err.String(), `no session matches "nothing"`)
+}
+
+// treeWorld has api, a session in api/sub, and docs beside them. It returns
+// the api directory.
+func treeWorld(h *harness) string {
+	api := h.folder("api")
+	sub := h.bg("api-sub", "idle")
+	sub.Cwd = h.folder(filepath.Join("api", "sub"))
+	h.agents.snapshots = [][]claude.Session{{h.bg("api", "idle"), sub, h.bg("docs", "idle")}}
+	return api
+}
+
+func lsNames(t *testing.T, h *harness, args ...string) string {
+	t.Helper()
+	h.out.Reset()
+	h.ok(t, append(append([]string{"ls"}, args...), "-o", "json")...)
+	var rows []map[string]any
+	if err := json.Unmarshal(h.out.Bytes(), &rows); err != nil {
+		t.Fatalf("%v: %v\n%s", args, err, h.out)
+	}
+	var names []string
+	for _, r := range rows {
+		names = append(names, fmt.Sprint(r["name"]))
+	}
+	slices.Sort(names)
+	return strings.Join(names, ",")
+}
+
+func TestLsPathTargetsListTheSessionsInADirectoryAndBelow(t *testing.T) {
+	h := newHarness(t)
+	api := treeWorld(h)
+	t.Chdir(api)
+	t.Setenv("HOME", filepath.Dir(api))
+	t.Setenv("USERPROFILE", filepath.Dir(api))
+
+	for _, tc := range []struct {
+		args []string
+		want string
+	}{
+		{[]string{"."}, "api,api-sub"},
+		{[]string{"./sub"}, "api-sub"},
+		{[]string{".."}, "api,api-sub,docs"},
+		{[]string{"~/docs"}, "docs"},
+		{[]string{"~/api"}, "api,api-sub"},
+		{[]string{"./sub", "docs"}, "api-sub,docs"},
+		{[]string{api}, "api,api-sub"},
+		{[]string{"--in", "."}, "api,api-sub"},
+		{[]string{"-i", filepath.Dir(api), "api"}, "api,api-sub"},
+		{[]string{"-i", "./sub", "api"}, "api-sub"},
+	} {
+		if got := lsNames(t, h, tc.args...); got != tc.want {
+			t.Errorf("ls %q = %q, want %q", tc.args, got, tc.want)
+		}
+	}
+}
+
+func TestLsNotesAPathTargetThatMatchesNothing(t *testing.T) {
+	h := newHarness(t)
+	t.Chdir(treeWorld(h))
+
+	if got := lsNames(t, h, "./nowhere", "docs"); got != "docs" {
+		t.Fatalf("got %q", got)
+	}
+	assertContains(t, h.err.String(), `no session matches "./nowhere"`)
+}
+
+func TestLsMatchesANameWithADotByName(t *testing.T) {
+	h := newHarness(t)
+	h.agents.snapshots = [][]claude.Session{{h.bg("api.v2", "idle"), h.bg("api", "idle")}}
+
+	if got := lsNames(t, h, "api.v2"); got != "api.v2" {
+		t.Fatalf("got %q", got)
+	}
+}
+
+func TestLsFollowsALinkInAPathTarget(t *testing.T) {
+	h := newHarness(t)
+	api := treeWorld(h)
+	link := filepath.Join(h.root, "link")
+	if err := os.Symlink(api, link); err != nil {
+		t.Skip("cannot make a link:", err)
+	}
+	if got := lsNames(t, h, filepath.Join(link, "sub")); got != "api-sub" {
+		t.Errorf("a link in a path: %q", got)
+	}
+	if got := lsNames(t, h, "-i", link); got != "api,api-sub" {
+		t.Errorf("a link in --in: %q", got)
+	}
+}
+
+func TestLsPathTargetsCoverEveryAccount(t *testing.T) {
+	h := newHarness(t)
+	api := treeWorld(h)
+	_, work := h.account("work")
+	beta := h.bg("beta", "idle")
+	beta.Cwd = h.folder(filepath.Join("api", "beta"))
+	work.snapshots = [][]claude.Session{{beta, h.bg("gamma", "idle")}}
+	t.Chdir(api)
+
+	if got := lsNames(t, h, "."); got != "api,api-sub,beta" {
+		t.Fatalf("got %q", got)
+	}
 }

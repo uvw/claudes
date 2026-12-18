@@ -70,6 +70,10 @@ and `lead+2, 3` for both. `-` means neither. `--wide` adds four columns:
   last, after `NAME`, and is cut to fit the terminal, or to 50 characters when
   the output goes elsewhere, so it never wraps.
 
+`claudes ls .` lists the sessions run in the current directory or below it, and
+`--in DIR` (`-i`) narrows the list to DIR and below it; see
+[Naming sessions](#naming-sessions).
+
 A long `DIR` or `NAME` is shortened to fit too, as
 [Table widths](reference.md#table-widths) describes, and `output.dirs` picks how
 a directory is shortened.
@@ -98,6 +102,7 @@ writing. A session with no process runs no subagents or shells, whatever its
 | `--forget`                | `resume`                                                           | Drop the named sessions from the park list                          |
 | `-j`, `--parallel N`      | `restart`, `pause`, `resume`, `ping`                               | Handle up to N sessions at a time; 4 by default                     |
 | `-x`, `--wide`            | `ls`, `session ls`                                                 | Add columns: see [Listing sessions](#listing-sessions)              |
+| `-i`, `--in DIR`          | `ls`, `where`, `session ls`, `du`, `search`, `triage`              | Only sessions run in DIR or below it                                |
 | `--older-than AGE`        | `gc`                                                               | Without targets, only sessions finished over AGE ago; 7d            |
 | `--force`                 | `restart`, `pause`, `resume`, `ping`, `stop`, `gc`, `pin`, `unpin` | Act although a compatibility check failed                           |
 | `-A`, `--account ACCOUNT` | every command that lists or acts on sessions                       | Only that account's sessions; `--as` too; see [Accounts](#accounts) |
@@ -155,6 +160,19 @@ ignoring case, so `ls 'plan*'` lists only names that start with `plan`. `ls`,
 `session ls`, and `team ls` show what their targets match and exit 0, and note a
 target that matches nothing on stderr, while `where` fails on one with exit 2,
 so `cd "$(claudes where NAME)"` notices a typo.
+
+A target that starts with `.`, `~`, or `/` is a path, as is one that starts with
+a drive or `\` on Windows. In `ls`, `where`, `session ls`, `session du`, and
+`session where`, a path picks the sessions run in that directory or below it, as
+`--in` does: `claudes ls .` lists those run here, and `ls ~/src/api` those under
+`~/src/api`. A name such as `api.v2` still matches by name. Directories compare
+after resolving `~`, `.`, and links, so a link to a directory lists the sessions
+run in it. Each path and other target adds sessions, and `--in` narrows them
+all: `ls ./api docs` lists both, and `ls api -i ~/src` only the api sessions
+under `~/src`. A path that matches nothing is noted or fails as any other target
+does. Every other command refuses a path with exit 4, so `stop .` never reaches
+a whole directory tree. List the directory first, and name the sessions it
+shows.
 
 Sessions reuse names over time, so for `session show`, `resume`, `mv`, and `cd`
 a name picks the newest session that has it.
@@ -227,15 +245,15 @@ until it is seen running, so `claudes resume` prints its command until then;
 `claudes session` reads the transcripts Claude Code keeps under
 `~/.claude/projects`, so it finds every session, not only those agent view
 lists. `claudes s` and `claudes sessions` are short for it. `session ls` takes
-`--in PATH` (`-i`) for sessions run in a directory and below it, and
-`--since 7d` (`-l`, for "last") for recent ones. `--running` keeps only the
-sessions running now, the rows whose `RUNNING` column says `yes`, and
-`--stopped` keeps the rest. They go with every other flag, but not with each
-other. `--wide` adds a `BRANCH` column with the git branch each session ran in.
-`session where --one` fails unless exactly one session matches, for scripts.
-`session resume` refuses a session that is still running, since resuming it
-would start a copy; `--bg` (`-b`) resumes in the background. `session search`
-finds a session by what was said in it; see
+`--in PATH` (`-i`), or a path target such as `.`, for sessions run in a
+directory and below it, and `--since 7d` (`-l`, for "last") for recent ones.
+`--running` keeps only the sessions running now, the rows whose `RUNNING` column
+says `yes`, and `--stopped` keeps the rest. They go with every other flag, but
+not with each other. `--wide` adds a `BRANCH` column with the git branch each
+session ran in. `session where --one` fails unless exactly one session matches,
+for scripts. `session resume` refuses a session that is still running, since
+resuming it would start a copy; `--bg` (`-b`) resumes in the background.
+`session search` finds a session by what was said in it; see
 [Searching past sessions](#searching-past-sessions).
 
 `session ls` shows the space each session takes on disk: its transcript, its

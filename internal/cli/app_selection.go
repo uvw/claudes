@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/uvw/claudes/internal/claude"
+	"github.com/uvw/claudes/internal/paths"
 	"github.com/uvw/claudes/internal/selection"
 	"github.com/uvw/claudes/internal/shell"
 	"github.com/uvw/claudes/internal/target"
@@ -124,11 +125,48 @@ func (app *App) acquire(ctx context.Context, targets []string, f *lifecycleFlags
 // listMatch keeps the rows any of targets match. A target that matches
 // nothing is noted on stderr and leaves the rest as they are, so a listing
 // shows what it found, as kubectl get does for a selector; where and the
-// commands that act still fail on it.
-func listMatch[T target.Ref](app *App, targets []string, rows []T) ([]T, error) {
-	out, missed, err := target.Filter(targets, rows)
+// commands that act still fail on it. A path target keeps the rows whose cwd
+// is in that directory or below it, and is refused when cwd is nil.
+func listMatch[T target.Ref](app *App, targets []string, rows []T, cwd func(T) string) ([]T, error) {
+	in, err := inDirs(targets, cwd)
+	if err != nil {
+		return nil, err
+	}
+	out, missed, err := target.Filter(targets, rows, in)
 	for _, token := range missed {
 		app.warn("claudes: no session matches %q", shell.Printable(token))
 	}
 	return out, err
+}
+
+// inDirs selects a row for a path target when the row's cwd is in that
+// directory or below it. It is nil when cwd is.
+func inDirs[T any](targets []string, cwd func(T) string) (func(path string, row T) bool, error) {
+	if cwd == nil {
+		return nil, nil
+	}
+	roots := map[string]string{}
+	for _, t := range targets {
+		if target.IsPath(t) {
+			root, err := paths.Root(t)
+			if err != nil {
+				return nil, err
+			}
+			roots[t] = root
+		}
+	}
+	return func(path string, row T) bool { return paths.Under(cwd(row), roots[path]) }, nil
+}
+
+// keepIn keeps the rows whose cwd is in the directory in or below it, or every
+// row when in is "".
+func keepIn[T any](rows []T, in string, cwd func(T) string) ([]T, error) {
+	if in == "" {
+		return rows, nil
+	}
+	root, err := paths.Root(in)
+	if err != nil {
+		return nil, err
+	}
+	return slices.DeleteFunc(rows, func(row T) bool { return !paths.Under(cwd(row), root) }), nil
 }

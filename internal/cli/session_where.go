@@ -20,7 +20,8 @@ func (app *App) sessionWhereCommand() *cobra.Command {
 		Short: "Print the directories of past and running sessions",
 		Long: `Print the directories of the sessions the targets match, past or running. With
 one match, prints the bare directory. With several, prints a table of each
-session's id, directory, and name.
+session's id, directory, and name. A target that starts with ., ~, or / is a
+path, and matches the sessions run in that directory or below it.
 
 --one fails unless exactly one session matches, and claudes cd uses it. With
 --one, a target that is exactly a name picks the newest session with that name.`,
@@ -32,14 +33,20 @@ session's id, directory, and name.
 				return err
 			}
 			var picked []history.Session
-			if one && len(args) == 1 {
+			if one && len(args) == 1 && !target.IsPath(args[0]) {
 				p, err := history.Pick(args[0], list)
 				if err != nil {
 					return err
 				}
 				picked = []history.Session{p}
-			} else if picked, err = target.Match(args, list); err != nil {
-				return err
+			} else {
+				under, err := inDirs(args, pastCwd)
+				if err != nil {
+					return err
+				}
+				if picked, err = target.Match(args, list, under); err != nil {
+					return err
+				}
 			}
 			if one && len(picked) > 1 {
 				names := make([]string, len(picked))

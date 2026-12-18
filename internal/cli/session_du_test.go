@@ -100,3 +100,21 @@ func TestSessionDuTopListsTheBiggestSessionsWithTheirSidecarShare(t *testing.T) 
 	h.fails(t, "session", "du", "--top", "-1")
 	assertContains(t, h.err.String(), `invalid argument "-1" for "-t, --top" flag: must be a whole number, 0 or more`)
 }
+
+func TestSessionDuTakesPathTargets(t *testing.T) {
+	h := newHarness(t)
+	t.Chdir(pastTree(t, h))
+
+	h.ok(t, "session", "du", ".", "-o", "json")
+	var report history.Usage
+	if err := json.Unmarshal(h.out.Bytes(), &report); err != nil {
+		t.Fatal(err)
+	}
+	sessions := 0
+	for _, d := range report.Dirs {
+		sessions += d.Sessions
+	}
+	if len(report.Dirs) != 2 || sessions != 2 {
+		t.Fatalf("du . counted %+v", report)
+	}
+}

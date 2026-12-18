@@ -29,7 +29,7 @@ runs, which claudes gc --teams removes.`,
 				return err
 			}
 			if len(args) > 0 {
-				if rows, err = listMatch(app, args, rows); err != nil {
+				if rows, err = listMatch(app, args, rows, nil); err != nil {
 					return err
 				}
 			}

@@ -3,6 +3,7 @@ package cli
 import (
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/uvw/claudes/internal/claude"
 )
@@ -44,4 +45,24 @@ func TestPinnedTakesPinnedSessionsInBulk(t *testing.T) {
 	if entries, err := h.app.Park.Load(); err != nil || len(entries) != 2 {
 		t.Fatalf("entries %+v, err %v", entries, err)
 	}
+}
+
+func TestCommandsThatChangeSessionsRefuseAPath(t *testing.T) {
+	h := newHarness(t)
+	api := treeWorld(h)
+	h.transcript(t, "api", api, time.Hour)
+	t.Chdir(api)
+
+	for _, args := range [][]string{
+		{"restart", "."}, {"restart", "-s", ".", "api"}, {"pause", "./sub"}, {"resume", "--forget", "."},
+		{"ping", "~/api"}, {"stop", "."}, {"pin", "."}, {"unpin", "."}, {"gc", "."}, {"logs", "."},
+		{"session", "gc", "."}, {"session", "mv", ".", h.folder("new")}, {"session", "resume", "."},
+		{"hop", ".", "~/.claude"},
+	} {
+		h.err.Reset()
+		h.exits(t, exitRefused, args...)
+		assertContains(t, h.err.String(), "is a path, and this command takes only names, ids, and patterns")
+	}
+	assertCalls(t, h)
+	assertContains(t, h.err.String(), "claudes ls")
 }

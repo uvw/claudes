@@ -306,15 +306,15 @@ counts as unset.
 
 ## Exit codes
 
-| Code | Meaning                                                                        |
-| ---- | ------------------------------------------------------------------------------ |
-| 0    | Done                                                                           |
-| 1    | Failed, such as a bad flag, a `--wait` that timed out, or a failed `doctor`    |
-| 2    | A target named no session, or several where one was needed                     |
-| 3    | Some sessions failed; the rest were handled, and the output says which         |
-| 4    | Refused before any change: the wrong kind of session, or a failed safety check |
-| 5    | Another claudes was changing sessions, so this one changed nothing             |
-| 130  | Ctrl-C, or SIGTERM or SIGHUP on Unix; some sessions may already be stopped     |
+| Code | Meaning                                                                                                     |
+| ---- | ----------------------------------------------------------------------------------------------------------- |
+| 0    | Done                                                                                                        |
+| 1    | Failed, such as a bad flag, a `--wait` that timed out, or a failed `doctor`                                 |
+| 2    | A target named no session, or several where one was needed                                                  |
+| 3    | Some sessions failed; the rest were handled, and the output says which                                      |
+| 4    | Refused before any change: the wrong kind of session, a path where a name belongs, or a failed safety check |
+| 5    | Another claudes was changing sessions, so this one changed nothing                                          |
+| 130  | Ctrl-C, or SIGTERM or SIGHUP on Unix; some sessions may already be stopped                                  |
 
 [When something goes wrong](#when-something-goes-wrong) says what to do next.
 

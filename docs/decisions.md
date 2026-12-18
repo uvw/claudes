@@ -39,6 +39,7 @@ it.
 | [37](#37-each-claude-code-directory-is-an-account-and-every-command-covers-them-all) | Each Claude Code directory is an account, and every command covers them all |
 | [38](#38-bulk-commands-handle-four-sessions-at-a-time-and-the-host-goes-alone)       | Bulk commands handle four sessions at a time, and the host goes alone       |
 | [39](#39-a-move-removes-the-old-job-only-once-the-session-runs)                      | A move removes the old job only once the session runs                       |
+| [40](#40-path-targets-list-by-directory-and-only-listing-commands-take-them)         | Path targets list by directory, and only listing commands take them         |
 
 ## 3. Anything else goes to `claude agents`
 
@@ -611,3 +612,31 @@ Code's internal files where every other change goes through `claude`; removing
 the old job before the resume, which loses its options when the resume fails;
 and moving only stopped sessions, through `session resume --account`, which
 leaves the user to stop each one and carry over its options and pin by hand.
+
+## 40. Path targets list by directory, and only listing commands take them
+
+A target that starts with `.`, `~`, or `/` is a path. `ls`, `where`, and the
+`session` commands `ls`, `du`, and `where` list the sessions run in that
+directory or below it, as `--in` does, and every other command refuses a path
+([Naming sessions](guide.md#naming-sessions)).
+
+Why: `claudes ls .` answers which sessions run in this repository, which no
+listing of running sessions could. Matching below the directory keeps one rule
+for path targets and `--in`, and lists a monorepo's packages under its root.
+Telling a path by its first character keeps `api.v2` a name, and a session name
+rarely starts with `.`, `~`, or `/`. A command that changes sessions refuses a
+path, since `stop .` would reach every session in a tree on one stray character.
+Listing first and naming what it shows keeps that a deliberate step. claudes
+filters the sessions it already lists rather than asking `claude agents --cwd`,
+which lists only background sessions of one account. The filter covers
+interactive and past sessions, and every account, in one code path, with the
+same resolving of `~`, `.`, and links.
+
+Weighed: `.` meaning exactly the directory, which misses sessions in a
+subdirectory and differs from `--in`; telling a path by whether it exists on
+disk, which turns a name into a path when a directory of that name sits nearby;
+path targets or `--in` on the commands that change sessions, which a typo turns
+into a bulk action; `claude agents --cwd`, which needs Claude Code 2.1.353 and
+leaves interactive sessions out; and giving `ls` the other `session ls` filters,
+`--since`, `--running`, and `--stopped`, which add little to a list of running
+sessions.

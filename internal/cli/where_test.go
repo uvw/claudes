@@ -2,6 +2,7 @@ package cli
 
 import (
 	"encoding/json"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"testing"
@@ -57,4 +58,45 @@ func TestWhereJSON(t *testing.T) {
 	if got[0]["sessionId"] != a.SessionID || got[0]["cwd"] != a.Cwd {
 		t.Fatalf("got %v", got[0])
 	}
+}
+
+func TestWhereTakesPathTargetsAndIn(t *testing.T) {
+	h := newHarness(t)
+	api := treeWorld(h)
+	t.Chdir(api)
+	sub := filepath.Join(api, "sub")
+
+	h.ok(t, "where", "./sub")
+	if h.out.String() != sub+"\n" {
+		t.Fatalf("where ./sub: %q", h.out)
+	}
+	h.out.Reset()
+	h.ok(t, "where", ".")
+	if out := h.out.String(); !strings.Contains(out, "api-sub") || strings.Contains(out, "docs") {
+		t.Fatalf("where .:\n%s", out)
+	}
+	h.out.Reset()
+	h.ok(t, "where", "-i", "./sub")
+	if h.out.String() != sub+"\n" {
+		t.Fatalf("where -i ./sub: %q", h.out)
+	}
+	h.out.Reset()
+	h.ok(t, "where", "api", "--in", api)
+	if out := h.out.String(); !strings.Contains(out, "api-sub") || strings.Contains(out, "docs") {
+		t.Fatalf("where api --in:\n%s", out)
+	}
+}
+
+func TestWhereFailsOnAPathThatMatchesNothing(t *testing.T) {
+	h := newHarness(t)
+	t.Chdir(treeWorld(h))
+
+	h.exits(t, 2, "where", "./nowhere")
+	assertContains(t, h.err.String(), `no session matches "./nowhere"`)
+	h.err.Reset()
+	h.exits(t, 2, "where", "-i", h.folder("empty"))
+	assertContains(t, h.err.String(), "no session runs in")
+	h.err.Reset()
+	h.fails(t, "where")
+	assertContains(t, h.err.String(), "-i DIR")
 }

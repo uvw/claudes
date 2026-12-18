@@ -22,6 +22,7 @@ const maxDoing = 50
 
 func (app *App) lsCommand() *cobra.Command {
 	var all, asJSON, wide bool
+	var in string
 	var out render.Format
 	cmd := &cobra.Command{
 		Use:     "ls [TARGET...]",
@@ -29,7 +30,10 @@ func (app *App) lsCommand() *cobra.Command {
 		Short:   "List sessions: pinned first, then busy, then newest",
 		Long: `List sessions: pinned first, then busy, then newest. With targets, lists only
 the sessions they match. A target with *, ?, or [ is a pattern over names and
-ids, such as 'plan*'; in zsh, quote it or alias claudes to noglob claudes.`,
+ids, such as 'plan*'; in zsh, quote it or alias claudes to noglob claudes.
+
+A target that starts with ., ~, or / is a path, and lists the sessions run in
+that directory or below it, as -i does: claudes ls . lists those run here.`,
 		ValidArgsFunction: app.completeSessions(anySession, false),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if asJSON {
@@ -41,9 +45,12 @@ ids, such as 'plan*'; in zsh, quote it or alias claudes to noglob claudes.`,
 				return err
 			}
 			if len(args) > 0 {
-				if rows, err = listMatch(app, args, rows); err != nil {
+				if rows, err = listMatch(app, args, rows, rowCwd); err != nil {
 					return err
 				}
+			}
+			if rows, err = keepIn(rows, in, rowCwd); err != nil {
+				return err
 			}
 			if out != render.Text {
 				return out.Encode(app.Out, rows)
@@ -52,6 +59,7 @@ ids, such as 'plan*'; in zsh, quote it or alias claudes to noglob claudes.`,
 		},
 	}
 	cmd.Flags().BoolVarP(&all, "all", "a", app.Config.Ls.All.On, "include finished background sessions")
+	cmd.Flags().StringVarP(&in, "in", "i", "", "only sessions run in this directory or below it")
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the list as JSON, as -o json does")
 	cmd.Flags().BoolVarP(&wide, "wide", "x", app.Config.Ls.Wide.On, "add the background shells, tokens, pull requests, and what each session is doing")
 	app.addOutput(cmd, &out, app.Config.Output.Format)
