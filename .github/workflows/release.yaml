@@ -30,7 +30,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  GORELEASER_VERSION: v2.20.2
+  GORELEASER_VERSION: v2.20.6
 
 jobs:
   eligibility:
@@ -97,7 +97,7 @@ jobs:
       - id: syft
         uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
-          syft-version: v1.57.1
+          syft-version: v1.58.0
       - name: Put syft on PATH for goreleaser
         env:
           SYFT: ${{ steps.syft.outputs.cmd }}
