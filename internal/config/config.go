@@ -46,7 +46,7 @@ type Ls struct {
 	Wide Switch `yaml:"wide"`
 }
 
-// Logs holds the default of logs -t.
+// Logs holds how many events logs -f starts with.
 type Logs struct {
 	Tail Count `yaml:"tail"`
 }
@@ -179,7 +179,7 @@ type Since string
 
 var sinceWords = []string{"today", "yesterday", "week", "month", "all"}
 
-// UnmarshalYAML implements yaml.Unmarshaler. A null value is no setting.
+// UnmarshalYAML treats null as no setting.
 func (v *Since) UnmarshalYAML(n *yaml.Node) error {
 	if isNull(n) {
 		*v = ""
@@ -206,8 +206,8 @@ var GcKinds = []string{"empty", "copies", "leftovers", "trivial", "headless", "j
 // Kinds are the kinds of past session a bare session gc removes.
 type Kinds []string
 
-// UnmarshalYAML implements yaml.Unmarshaler. It takes a list, or one string
-// of kinds split by commas, which is what config set writes.
+// UnmarshalYAML takes a list, or one comma-separated string, which is what
+// config set writes.
 func (k *Kinds) UnmarshalYAML(n *yaml.Node) error {
 	if isNull(n) {
 		*k = nil

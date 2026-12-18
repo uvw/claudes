@@ -205,8 +205,8 @@ func (f *gcFlags) plainKinds(configured []string) {
 	}
 }
 
-// junkHint is the line plain session gc adds about what --junk would take
-// besides, of kinds, or "" when that is nothing.
+// junkHint is the line plain session gc adds about what --junk would also
+// take beyond kinds, or "" when that is nothing.
 func (app *App) junkHint(list []history.Session, keep map[string]string, kinds history.Kinds) (string, error) {
 	if !kinds.Trivial && !kinds.Headless {
 		return "", nil
