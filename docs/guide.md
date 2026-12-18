@@ -98,15 +98,18 @@ writing. A session with no process runs no subagents or shells, whatever its
 | `-o`, `--output`    | the commands in [Output](reference.md#output)                      | Print `text`, `json`, or `yaml`                                   |
 | `-v`, `--verbose`   | every command                                                      | Log each `claude` call and step to stderr                         |
 
-`session gc` takes `--older-than` too, but there it has no default and picks
-sessions idle that long. `session mv` and `session resume --bg` take a `--force`
-of their own, which `--help` describes. `--older-than` and `--since` take days,
-such as `7d`, as well as `12h` or `30m`. They also take a calendar word, in any
-letter case, which stands for the local midnight that starts it: `today`,
-`yesterday`, `week` (the Monday of this week), or `month` (the 1st of this
-month). So `session ls -l today` lists the sessions active since midnight, and
-`session gc --older-than month` takes the sessions last active before this month
-began. `--timeout` and `wait.timeout` take `30m` or `1h30m`, not days.
+`hop` takes the flags of `restart` except `--outdated` and `--pinned`.
+`restart --to ACCOUNT` moves the named sessions to ACCOUNT, as `hop` does; see
+[Moving sessions](#moving-sessions). `session gc` takes `--older-than` too, but
+there it has no default and picks sessions idle that long. `session mv` and
+`session resume --bg` take a `--force` of their own, which `--help` describes.
+`--older-than` and `--since` take days, such as `7d`, as well as `12h` or `30m`.
+They also take a calendar word, in any letter case, which stands for the local
+midnight that starts it: `today`, `yesterday`, `week` (the Monday of this week),
+or `month` (the 1st of this month). So `session ls -l today` lists the sessions
+active since midnight, and `session gc --older-than month` takes the sessions
+last active before this month began. `--timeout` and `wait.timeout` take `30m`
+or `1h30m`, not days.
 
 ### Sessions at once
 
@@ -645,3 +648,31 @@ read in `sequence.json`. It also warns when a profile claudes skips still runs
 background sessions, and says how to add it under `accounts.dirs`. Everyday
 commands read cswap's files and never run `cswap`, which starts Python and asks
 for each account's usage.
+
+### Moving sessions
+
+`claudes hop TARGET... ACCOUNT` moves running sessions to another account, as
+`claudes restart TARGET... --to ACCOUNT` does. Each session is parked and
+stopped under its own account, then resumed under ACCOUNT, as a background job
+when it was one. The new job gets the old job's name and options, such as
+`--model`, and its pin. Once the session runs under ACCOUNT, `claude rm` removes
+the old job, so `claude --bg --resume` in the old account cannot wake a second
+copy.
+
+hop's last argument must name an account, or hop changes nothing, so a forgotten
+account never reads as a session. `--to` moves only named sessions. A session
+already in ACCOUNT is left as it is. `--ping`, `--interactive`,
+`--interactive-bg`, `--parallel`, and `--dry-run` work as in `restart`. The
+session running claudes goes last and stays parked, since it cannot resume
+itself once stopped: `claudes resume` brings it back under ACCOUNT. When ACCOUNT
+names both `~/.claude` and a cswap profile, sessions go to `~/.claude`.
+
+claudes refuses before it stops anything when `claude` under ACCOUNT could not
+resume a session the way it ran: its transcript is missing from ACCOUNT's
+`projects`, as in an account `accounts.dirs` adds that does not share them, or
+ACCOUNT already has a job for it in another directory. It also refuses a job
+whose saved options it cannot read, unless `--force`.
+
+A move cut short leaves the session parked under ACCOUNT, with its old job in
+place. `claudes resume` finishes it. A stopped session moves with
+`claudes session resume NAME --account ACCOUNT`.

@@ -784,6 +784,52 @@ func TestEachCallRunsWithTheSessionsAccount(t *testing.T) {
 	}
 }
 
+// hop stops a session under its own account, starts a job for it under the
+// new one with the old job's name and options, and removes the old job.
+func TestHopMovesASessionToAnotherAccount(t *testing.T) {
+	w := newWorld(t)
+	work := filepath.Join(w.root, "work-claude")
+	if err := os.MkdirAll(filepath.Join(work, "jobs"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	w.writeFile(filepath.Join(w.configHome(), "claudes", "config.yaml"), "accounts:\n  dirs:\n    work: '"+work+"'\n")
+	alpha := w.bg("alpha", "idle")
+	w.pin(alpha)
+	w.writeFile(filepath.Join(w.jobsDir(), alpha.ID, "state.json"),
+		`{"sessionId":"`+alpha.SessionID+`","respawnFlags":["--model","m"]}`)
+	w.writeFile(filepath.Join(work, "projects", folderName(alpha.Cwd), alpha.SessionID+".jsonl"),
+		`{"type":"user","sessionId":"`+alpha.SessionID+`"}`+"\n")
+
+	w.ok("hop", "alpha", "work")
+
+	got := w.actions()
+	resume := []string{"--bg", "--name=alpha", "--model", "m", "--resume", alpha.SessionID}
+	assertArgs(t, got, []string{"stop", alpha.ID}, resume, []string{"rm", alpha.ID})
+	for _, c := range []struct {
+		args []string
+		dir  string
+	}{
+		{[]string{"stop", alpha.ID}, w.claudeDir},
+		{resume, work},
+		{[]string{"rm", alpha.ID}, w.claudeDir},
+	} {
+		if got := callOf(t, got, c.args...); got.ConfigDir != c.dir {
+			t.Errorf("%q ran with CLAUDE_CONFIG_DIR=%q, want %q", got.Args, got.ConfigDir, c.dir)
+		}
+	}
+	assertIn(t, callOf(t, got, resume...), alpha.Cwd)
+	if job := w.state()["alpha"]; job.ID != alpha.SessionID[:8] || job.PID == 0 || job.ConfigDir != work {
+		t.Fatalf("moved job %+v", job)
+	}
+	pins, err := os.ReadFile(filepath.Join(work, "jobs", "pins.json"))
+	if err != nil || !strings.Contains(string(pins), alpha.SessionID[:8]) {
+		t.Fatalf("pins under work %s, err %v", pins, err)
+	}
+	if _, err := os.Stat(filepath.Join(w.jobsDir(), alpha.ID)); !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("the old job's directory is still there: %v", err)
+	}
+}
+
 // claudes lists every account at once, so the fake must take calls that
 // overlap, as Claude Code does: each list sees a whole state file, and no stop
 // is lost to another call's write.

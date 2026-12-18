@@ -27,7 +27,11 @@ Interactive sessions are left alone unless asked.
 
 Up to --parallel sessions restart at a time. The session running claudes goes
 last, alone, after everything else is printed, because stopping it ends this
-command.`,
+command.
+
+--to moves the named sessions to another account: each is parked and stopped
+under its own account, then resumed under the new one, and its old job is
+removed once it runs there. claudes hop does the same.`,
 		ValidArgsFunction: app.completeSessions(runningSession, false),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			return app.restart(cmd.Context(), args, &f)
@@ -42,6 +46,8 @@ command.`,
 	cmd.Flags().BoolVarP(&f.outdated, "outdated", "u", false, "only sessions behind the installed Claude Code")
 	f.addPinned(cmd, "without targets, restart pinned sessions too")
 	app.addParallel(cmd, &f.parallel)
+	cmd.Flags().StringVar(&f.to, "to", "", "move the named sessions to this account")
+	cmd.RegisterFlagCompletionFunc("to", app.completeAccounts)
 	return cmd
 }
 
@@ -49,6 +55,16 @@ func (app *App) restart(ctx context.Context, targets []string, f *lifecycleFlags
 	text := f.text()
 	if err := app.Agents.CheckPrompt(text); err != nil {
 		return err
+	}
+	var dests []*account
+	if f.to != "" {
+		if len(targets) == 0 {
+			return errors.New("--to moves only the sessions you name")
+		}
+		var err error
+		if dests, err = app.destination(f.to); err != nil {
+			return err
+		}
 	}
 	sel, err := app.acquire(ctx, targets, f)
 	if err != nil {
@@ -62,6 +78,9 @@ func (app *App) restart(ctx context.Context, targets []string, f *lifecycleFlags
 		}
 		app.printLeftOut(sel, "restarted")
 		return nil
+	}
+	if dests != nil {
+		return app.move(ctx, sel, dests, f, text)
 	}
 	promptFor := func(s claude.Session) string {
 		if app.host().Is(s) || (s.Interactive() && !f.interactiveBG) || !app.midTurn(s) {

@@ -134,17 +134,19 @@ func (app *App) lastWords(host claude.Session, verb string) {
 const resumeIndent = "             "
 
 func (app *App) resumeSession(ctx context.Context, dir claude.ConfigDir, sessionID, cwd, prompt string) error {
-	return app.resumeAs(ctx, dir, sessionID, cwd, prompt, claude.NewJob{})
+	_, err := app.resumeAs(ctx, dir, sessionID, cwd, prompt, claude.NewJob{})
+	return err
 }
 
 // resumeAs resumes a session with claude --bg --resume under the account dir
-// reaches, and waits for it to show as running. For a session with no
-// background job, job gives the new job's name and options; resumeSession
-// passes none, and Claude Code wakes a job with the options it started with.
-func (app *App) resumeAs(ctx context.Context, dir claude.ConfigDir, sessionID, cwd, prompt string, job claude.NewJob) error {
+// reaches, waits for it to show as running, and returns it as listed then. For
+// a session with no background job, job gives the new job's name and options;
+// resumeSession passes none, and Claude Code wakes a job with the options it
+// started with.
+func (app *App) resumeAs(ctx context.Context, dir claude.ConfigDir, sessionID, cwd, prompt string, job claude.NewJob) (claude.Session, error) {
 	out, err := app.Agents.Resume(ctx, dir, sessionID, cwd, prompt, job)
 	if err != nil {
-		return err
+		return claude.Session{}, err
 	}
 	for line := range strings.Lines(out) {
 		if line = strings.TrimSpace(line); strings.HasPrefix(line, "note:") {
@@ -154,17 +156,22 @@ func (app *App) resumeAs(ctx context.Context, dir claude.ConfigDir, sessionID, c
 	// claude agents lists a resumed session without a PID for about a second,
 	// and a command run in that window would take it for stopped.
 	list := app.waitList(dir)
+	var back claude.Session
 	err = app.poll(ctx, startWait, func() (bool, error) {
 		sessions, err := list(ctx)
 		if err != nil {
 			return false, err
 		}
-		return selection.RunningIn(sessions, func(x claude.Session) bool { return x.SessionID == sessionID }), nil
+		i := slices.IndexFunc(sessions, func(x claude.Session) bool { return x.SessionID == sessionID && x.Running() })
+		if i >= 0 {
+			back = sessions[i]
+		}
+		return i >= 0, nil
 	})
 	if errors.Is(err, errTimedOut) {
-		return errNotYetRunning
+		return back, errNotYetRunning
 	}
-	return err
+	return back, err
 }
 
 // errNotYetRunning is a resume claude accepted for a session that has not

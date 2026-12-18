@@ -142,6 +142,7 @@ binary by its full path rather than assuming it is gone.
 | which MCPs does X have, what's on    | `claudes mcp ls X`, or `--in DIR`; `-o json` for scripts  |
 | what would profile P turn off        | `claudes mcp ls X --profile P`; it changes nothing        |
 | only my work account's sessions      | add `--account NAME`; see "Accounts"                      |
+| move X to my work account            | `claudes hop ID NAME --dry-run`; see "Accounts"           |
 
 Type command names exactly as shown. claudes passes any command it does not know
 to `claude agents`, so a typo can open the full-screen agent view.
@@ -211,8 +212,8 @@ These commands are read-only. Run them freely:
 - `mcp ls` and `mcp profiles`
 - `doctor`, `doctor env`, `config get`, `config path`, `upgrade --check`,
   `skill` without `--install` or `--dir`, `--version`, and `--help`
-- `restart`, `pause`, `resume`, `gc`, `session gc`, and `session restore` with
-  `--dry-run`
+- `restart`, `hop`, `pause`, `resume`, `gc`, `session gc`, and `session restore`
+  with `--dry-run`
 
 Every other command changes the user's sessions or their computer, such as
 `upgrade`, `skill --install`, `config set`, and `gc --teams`. Run one only as
@@ -221,7 +222,7 @@ the rules below say.
 1. **One session the user asked for, found as above:** run it. Change claudes
    itself or its settings only when the user asked for that change.
 2. **No target, or several sessions:** show the user the plan, and go ahead only
-   once they agree. `restart`, `pause`, `resume`, and `gc` print it with
+   once they agree. `restart`, `hop`, `pause`, `resume`, and `gc` print it with
    `--dry-run`. `stop`, `ping`, `pin`, and `unpin` have no dry run, so list the
    sessions you will name.
 3. **An interactive session:** ask first, even when named. `stop` ends it
@@ -279,6 +280,13 @@ accounts and where claudes found them.
   `CLAUDE_CONFIG_DIR` first. Give it to the user as printed.
 - `session resume` resumes under the account claudes runs as. Pass `--account`
   when the user wants it under another.
+- `claudes hop ID... NAME` moves running sessions to account NAME, as
+  `restart ID... --to NAME` does. It stops each session, so treat it as a
+  restart: plan it with `--dry-run`, pass `--ping`, and check `status` first.
+  The last argument must be an account, or hop changes nothing. A session
+  already there is left alone. Your own session goes last and stays parked: tell
+  the user to run `claudes resume` afterwards. A move cut short stays parked
+  too, and `claudes resume` finishes it.
 - If `doctor` warns that a cswap profile claudes skips still runs sessions, tell
   the user, and offer the `accounts.dirs` line it prints. Adding it changes
   their `config.yaml`: ask first.

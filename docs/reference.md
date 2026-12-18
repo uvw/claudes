@@ -438,9 +438,12 @@ as usual. `--version` prints the version.
 | `run.lock`            | `$XDG_STATE_HOME/claudes`, or `~/.local/state/claudes` | `%LOCALAPPDATA%\claudes\state` |
 | `claude-version.json` | `$XDG_CACHE_HOME/claudes`, or `~/.cache/claudes`       | `%LOCALAPPDATA%\claudes\cache` |
 
-- `parked.json` lists paused sessions, and is deleted when it's empty. On
-  Windows, claudes also reads one in `~/.local/state/claudes`, and moves it
-  under `%LOCALAPPDATA%` the first time it changes the list.
+- `parked.json` lists paused sessions, and is deleted when it's empty. An entry
+  for a session on its way to another account holds a `move` object: the
+  directory of the account it left, and its old job's name, options, and pin,
+  which `resume` needs to finish the move. On Windows, claudes also reads one in
+  `~/.local/state/claudes`, and moves it under `%LOCALAPPDATA%` the first time
+  it changes the list.
 - `moves.json` maps each copy `session mv` made to the directory it belongs to.
   When `session mv` removed the session's stopped background job, the entry is
   an object, `{"dir": DIR, "options": [...]}`, with the options Claude Code had

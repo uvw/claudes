@@ -29,6 +29,8 @@ type lifecycleFlags struct {
 	// pingDefault is what --ping sends: the config's ping.text, or the
 	// built-in prompt.
 	pingDefault string
+	// to is the account restart --to and hop move sessions to.
+	to string
 }
 
 func (f *lifecycleFlags) addCommon(cmd *cobra.Command, completeSkip cobra.CompletionFunc) {
@@ -90,10 +92,12 @@ func (f *planFlags) add(cmd *cobra.Command) {
 func (app *App) withAccount(cmd *cobra.Command) *cobra.Command {
 	cmd.PersistentFlags().StringVar(&app.accountFlag, "account", "",
 		"only this account: a name from config.yaml, or a cswap account number, alias, or email")
-	cmd.RegisterFlagCompletionFunc("account", func(*cobra.Command, []string, string) ([]cobra.Completion, cobra.ShellCompDirective) {
-		return app.Found.Names(), cobra.ShellCompDirectiveNoFileComp
-	})
+	cmd.RegisterFlagCompletionFunc("account", app.completeAccounts)
 	return cmd
+}
+
+func (app *App) completeAccounts(*cobra.Command, []string, string) ([]cobra.Completion, cobra.ShellCompDirective) {
+	return app.Found.Names(), cobra.ShellCompDirectiveNoFileComp
 }
 
 // forceUsage is --force's help on the commands that act on sessions.

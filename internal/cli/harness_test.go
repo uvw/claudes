@@ -59,6 +59,8 @@ type fakeAgents struct {
 	beforeRespawn func(sessionID string)
 	// beforeList runs before every listing.
 	beforeList func()
+	// beforeRemove runs before every rm.
+	beforeRemove func(jobID string)
 	// lagStop leaves a stopped session running until the next snapshot, as
 	// when `claude stop` returns before the job is down.
 	lagStop bool
@@ -280,6 +282,9 @@ func (f *fakeAgents) Stop(ctx context.Context, dir claude.ConfigDir, jobID strin
 func (f *fakeAgents) Remove(ctx context.Context, dir claude.ConfigDir, jobID string) (string, error) {
 	if g := f.in(dir); g != f {
 		return g.Remove(ctx, claude.ConfigDir{}, jobID)
+	}
+	if f.beforeRemove != nil {
+		f.beforeRemove(jobID)
 	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
