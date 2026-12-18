@@ -211,6 +211,34 @@ func TestSessionMvKeepsAJobItCannotRemove(t *testing.T) {
 	assertCalls(t, h, "resume "+s.SessionID+" in to prompt= name=plan options=--model m")
 }
 
+// If claude rm exits 0 but keeps the job, mv says so with what claude printed,
+// after one listing, and never says it removed the job.
+func TestSessionMvReportsAJobClaudeRmKept(t *testing.T) {
+	h := newHarness(t)
+	to := h.folder("to")
+	s := h.stoppedJob(t, "plan", "--model", "m")
+	refusal := "worktree wt-1 has unpushed commits: pass --discard-unpushed 1a2b3c4@wt-1 to remove it"
+	h.agents.rmKeeps = map[string]string{s.JobID: refusal}
+	listsAfterRm := 0
+	h.agents.beforeList = func() {
+		h.agents.mu.Lock()
+		defer h.agents.mu.Unlock()
+		if slices.Contains(h.agents.calls, "rm "+s.JobID) {
+			listsAfterRm++
+		}
+	}
+
+	h.fails(t, "session", "mv", "plan", to)
+	assertCalls(t, h, "rm "+s.JobID)
+	assertContains(t, h.err.String(), "claude rm left it listed: "+refusal+". Remove it with claudes gc "+s.JobID)
+	if strings.Contains(h.out.String(), "removed its") {
+		t.Fatalf("mv claimed a removal claude rm did not make:\n%s", h.out)
+	}
+	if listsAfterRm != 1 {
+		t.Fatalf("listed %d times after claude rm, want 1", listsAfterRm)
+	}
+}
+
 func TestSessionMvLeavesAJobThatIsNotStoppedOrIsPaused(t *testing.T) {
 	for _, c := range []struct {
 		name, want string

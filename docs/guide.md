@@ -352,7 +352,8 @@ session in the old directory. The next `session resume --bg` starts a new job in
    its `respawnFlags`.
 
 Until such a job is gone, `session resume --bg` refuses the session and prints
-the `claudes gc` command that removes the job.
+the `claudes gc` command that removes the job. When `claude rm` fails or leaves
+the job listed, `mv` shows claude's output and the same `claudes gc` command.
 
 A copy's transcript still names the old directory until it is first resumed from
 the new one, so claudes records each move in `moves.json`, with the options of

@@ -390,9 +390,10 @@ For a stopped background session, `session mv` also removes its job with
 `mv` says it kept the job, `session resume --bg` refuses until the job is gone:
 tell the user, and run the `claudes gc` command it prints only when they say so.
 
-When `gc` reports that `claude rm` left a job listed, give the user what claude
-printed. A `--discard-unpushed` value there throws away commits that were never
-pushed: pass it to `claude rm` only when the user says so.
+When `gc` or `session mv` reports that `claude rm` left a job listed, give the
+user what claude printed. A `--discard-unpushed` value there throws away the
+worktree's unpushed commits and uncommitted changes: pass it to `claude rm` only
+when the user says so.
 
 `claudes session gc` removes past sessions. Run it with `--dry-run` first and
 show the user the plan; run it for real only when they say so. A kind flag

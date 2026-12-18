@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"path/filepath"
+	"slices"
 	"time"
 
 	"github.com/uvw/claudes/internal/claude"
@@ -51,6 +52,21 @@ func (app *App) relistLocked(ctx context.Context, accts []*account, all bool) ([
 	app.listedAt, app.lastList = before, sessions
 	app.log().Debug("listed sessions", "all", all, "count", len(sessions))
 	return sessions, nil
+}
+
+// checkRemoved is "" when after, a listing of dir's account made after
+// claude rm, no longer has jobID, and why the job stays otherwise. claude rm
+// can keep a job whose worktree is not safe to delete.
+func checkRemoved(jobID string, dir claude.ConfigDir, out string, after []claude.Session, listErr error) string {
+	switch {
+	case listErr != nil:
+		return "claude rm finished, but listing the sessions again to check failed: " + listErr.Error()
+	case !slices.ContainsFunc(after, func(s claude.Session) bool { return s.JobID == jobID && s.ConfigDir == dir }):
+		return ""
+	case out == "":
+		return "claude rm left it listed"
+	}
+	return "claude rm left it listed: " + out
 }
 
 // host is the session running claudes.

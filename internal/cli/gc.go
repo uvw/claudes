@@ -89,8 +89,8 @@ the system trash; --purge deletes them for good.`,
 	return cmd
 }
 
-// removeJobs removes picked with claude rm and reports a job still listed
-// afterwards as a failure, whatever claude rm's exit code said.
+// removeJobs removes picked with claude rm, then lists their accounts again
+// to check, once each.
 func (app *App) removeJobs(ctx context.Context, picked []claude.Session) error {
 	hand := context.WithoutCancel(ctx)
 	type removal struct {
@@ -118,17 +118,11 @@ func (app *App) removeJobs(ctx context.Context, picked []claude.Session) error {
 	}
 	var failures []render.Failure
 	for _, r := range done {
-		reason := ""
-		switch {
-		case r.err != nil:
+		var reason string
+		if r.err != nil {
 			reason = r.err.Error()
-		case listErr != nil:
-			reason = "claude rm finished, but listing the sessions again to check failed: " + listErr.Error()
-		case slices.ContainsFunc(left, func(x claude.Session) bool { return x.JobID == r.s.JobID && x.ConfigDir == r.s.ConfigDir }):
-			reason = "claude rm left it listed"
-			if r.out != "" {
-				reason += ": " + r.out
-			}
+		} else {
+			reason = checkRemoved(r.s.JobID, r.s.ConfigDir, r.out, left, listErr)
 		}
 		if reason == "" {
 			app.progress("removed", r.s, "")
