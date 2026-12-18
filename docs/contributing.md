@@ -32,6 +32,7 @@
    | Session archives, which `session export` writes and `session import` reads                                             | `internal/transcripts` |
    | `trashed.json`, in claudes' state directory, and the system trash                                                      | `internal/trash`       |
    | `run.lock`, in claudes' state directory                                                                                | `internal/files`       |
+   | `arrivals`, in claudes' state directory                                                                                | `internal/cli`         |
    | The park file                                                                                                          | `internal/park`        |
    | `config.yaml`                                                                                                          | `internal/config`      |
    | The directories claudes keeps its own files in                                                                         | `internal/paths`       |

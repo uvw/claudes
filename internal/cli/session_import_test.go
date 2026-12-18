@@ -3,6 +3,7 @@ package cli
 import (
 	"archive/zip"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -286,4 +287,53 @@ func TestSessionImportGoesToTheAccountNamed(t *testing.T) {
 		t.Fatal(err)
 	}
 	assertContains(t, h.out.String(), "CLAUDE_CONFIG_DIR")
+}
+
+// refuseLineBreaks refuses a prompt as npm's claude.cmd shim on Windows does.
+func refuseLineBreaks(prompt string) error {
+	if strings.ContainsAny(prompt, "\r\n") {
+		return errors.New("claude.cmd is a batch script, which cannot pass a line break safely")
+	}
+	return nil
+}
+
+func TestSessionImportResumeReadsANoteWhenClaudeCannotTakeThePrompt(t *testing.T) {
+	file, id := exportedFrom(t, newHarness(t), "## Goal\n\nShip the API.")
+	h := newHarness(t)
+	h.agents.checkPrompt = refuseLineBreaks
+	to := h.folder("api")
+
+	h.ok(t, "session", "import", "-r", file, "--to", to)
+	note := filepath.Join(h.root, "state", "arrivals", id+".md")
+	if len(h.execs) != 1 || len(h.execs[0]) != 4 {
+		t.Fatalf("execs %q", h.execs)
+	}
+	prompt := h.execs[0][3]
+	if refuseLineBreaks(prompt) != nil || !strings.Contains(prompt, "read "+note) {
+		t.Fatalf("prompt %q", prompt)
+	}
+	data, err := os.ReadFile(note)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertContains(t, string(data), "moved this session here from another machine")
+	assertContains(t, string(data), "## Goal\n\nShip the API.")
+}
+
+func TestSessionImportResumeImportsNothingWhenNoPromptWouldReachClaude(t *testing.T) {
+	file, _ := exportedFrom(t, newHarness(t), "")
+	h := newHarness(t)
+	h.agents.checkPrompt = func(string) error { return errors.New("no prompt passes") }
+	to := h.folder("api")
+
+	h.fails(t, "session", "import", "-r", file, "--to", to)
+	assertContains(t, h.err.String(), "nothing was imported")
+	for _, gone := range []string{h.app.Transcripts.Dir, filepath.Join(h.root, "state", "arrivals")} {
+		if _, err := os.Stat(gone); !os.IsNotExist(err) {
+			t.Errorf("%s exists: %v", gone, err)
+		}
+	}
+	if len(h.execs) != 0 {
+		t.Fatalf("execs %q", h.execs)
+	}
 }

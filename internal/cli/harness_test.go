@@ -79,6 +79,9 @@ type fakeAgents struct {
 	rmKeeps map[string]string
 	// removed are the jobs rm took off the list.
 	removed map[string]bool
+	// checkPrompt, when set, also refuses prompts, as claude.cmd on Windows
+	// refuses a line break.
+	checkPrompt func(string) error
 	// forkPrompts are the prompts Fork was given, and forkReply its answer.
 	forkPrompts []string
 	forkReply   string
@@ -339,7 +342,14 @@ func (f *fakeAgents) Resume(ctx context.Context, dir claude.ConfigDir, sessionID
 	return f.resumeOut, err
 }
 
-func (f *fakeAgents) CheckPrompt(prompt string) error { return claude.CheckOption(prompt) }
+func (f *fakeAgents) CheckPrompt(prompt string) error {
+	if f.checkPrompt != nil {
+		if err := f.checkPrompt(prompt); err != nil {
+			return err
+		}
+	}
+	return claude.CheckOption(prompt)
+}
 
 // Fork records the call and answers with forkReply, or fails as failures
 // says for "fork".

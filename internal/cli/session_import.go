@@ -5,6 +5,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
+	"path/filepath"
 	"runtime"
 	"slices"
 	"strconv"
@@ -13,6 +15,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/uvw/claudes/internal/claude"
+	"github.com/uvw/claudes/internal/files"
 	"github.com/uvw/claudes/internal/history"
 	"github.com/uvw/claudes/internal/paths"
 	"github.com/uvw/claudes/internal/render"
@@ -120,26 +123,59 @@ func (app *App) importSession(ctx context.Context, file string, f importFlags) e
 		app.dryRunDone()
 		return nil
 	}
+	var prompt, note string
+	if f.resume {
+		if !paths.IsDir(cwd) {
+			return fmt.Errorf("%s does not exist here, and claude resumes a session only from its own directory. Create it, or import without --resume", cwd)
+		}
+		if prompt, note, err = app.firstPrompt(ctx, a, mapper, cwd); err != nil {
+			return err
+		}
+	}
 	if _, err := app.Transcripts.Import(a, cwd, mapper); err != nil {
+		if note != "" {
+			os.Remove(note)
+		}
 		return err
 	}
 	app.say("imported %s (%s) to %s, with these paths mapped:\n", label, claude.ShortID(m.SessionID), cwd)
 	if err := app.mappingTable(mapper); err != nil {
 		return err
 	}
-	if !paths.IsDir(cwd) {
-		app.warn("claudes: %s does not exist here. Create it before you resume the session, since claude resumes it only from there.", cwd)
-	}
-	p := history.Session{ShortID: claude.ShortID(m.SessionID), Session: transcripts.Session{SessionID: m.SessionID, Name: m.Name, Cwd: cwd}}
 	if !f.resume {
+		if !paths.IsDir(cwd) {
+			app.warn("claudes: %s does not exist here. Create it before you resume the session, since claude resumes it only from there.", cwd)
+		}
 		app.say("\nResume it with:\n  %s", app.resumeAccount().ConfigDir.ResumeCommand(m.SessionID, cwd, true))
 		return nil
 	}
-	prompt := arrivalPrompt(m, mapper, cwd, app.gitAt(ctx, cwd), a.Handoff)
-	if err := app.Agents.CheckPrompt(prompt); err != nil {
-		return fmt.Errorf("imported, but cannot resume it with what changed as its first prompt: %w", err)
+	if note != "" {
+		app.say("\nWhat changed is in %s, since claude cannot take it as a prompt here.", note)
 	}
+	p := history.Session{ShortID: claude.ShortID(m.SessionID), Session: transcripts.Session{SessionID: m.SessionID, Name: m.Name, Cwd: cwd}}
 	return app.resumePast(ctx, p, prompt, f.bg)
+}
+
+// firstPrompt is what import --resume sends, checked before anything is
+// imported. It is arrivalPrompt, unless claude cannot take that as an
+// argument, as npm's claude.cmd shim on Windows cannot take a line break.
+// Then it writes arrivalPrompt to note, in claudes' state directory, and
+// returns a one-line prompt to read it.
+func (app *App) firstPrompt(ctx context.Context, a *transcripts.Archive, mapper *transcripts.Mapper, cwd string) (prompt, note string, err error) {
+	prompt = arrivalPrompt(a.Manifest, mapper, cwd, app.gitAt(ctx, cwd), a.Handoff)
+	if app.Agents.CheckPrompt(prompt) == nil {
+		return prompt, "", nil
+	}
+	note = filepath.Join(filepath.Dir(app.Park.Path), "arrivals", a.Manifest.SessionID+".md")
+	short := "claudes moved this session here from another machine. Before anything else, read " + note +
+		", which says what changed and holds the handoff note when there is one."
+	if err := app.Agents.CheckPrompt(short); err != nil {
+		return "", "", fmt.Errorf("cannot resume it with what changed as its first prompt, so nothing was imported: %w. Import it without --resume", err)
+	}
+	if err := files.WriteFileAll(note, []byte(prompt+"\n"), 0o600); err != nil {
+		return "", "", fmt.Errorf("cannot write what changed to %s, so nothing was imported: %w", note, err)
+	}
+	return short, note, nil
 }
 
 // importRoot is where the repository's top directory, or the session's

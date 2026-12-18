@@ -483,7 +483,10 @@ background. The first prompt it sends holds facts claudes writes, then
 `handoff.md` when the archive has one. The facts are the old and new
 directories, the OS change, the rules and what they mapped, the git remote and
 branch on both machines, and what did not travel: uncommitted changes when
-`git status` differs, a background job, and a pin.
+`git status` differs, a background job, and a pin. When `claude` cannot take
+that prompt as an argument, as npm's `claude.cmd` shim on Windows cannot take a
+line break, claudes writes it to `arrivals/ID.md` in its state directory and
+asks the session to read that file instead.
 
 ### Restoring past sessions
 

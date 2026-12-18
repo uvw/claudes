@@ -499,6 +499,7 @@ records the imported copy in `moves.json`, as `session mv` does.
 | `moves.json`          | `$XDG_STATE_HOME/claudes`, or `~/.local/state/claudes` | `%LOCALAPPDATA%\claudes\state` |
 | `trashed.json`        | `$XDG_STATE_HOME/claudes`, or `~/.local/state/claudes` | `%LOCALAPPDATA%\claudes\state` |
 | `run.lock`            | `$XDG_STATE_HOME/claudes`, or `~/.local/state/claudes` | `%LOCALAPPDATA%\claudes\state` |
+| `arrivals/ID.md`      | `$XDG_STATE_HOME/claudes`, or `~/.local/state/claudes` | `%LOCALAPPDATA%\claudes\state` |
 | `claude-version.json` | `$XDG_CACHE_HOME/claudes`, or `~/.cache/claudes`       | `%LOCALAPPDATA%\claudes\cache` |
 
 - `parked.json` lists paused sessions, and is deleted when it's empty. An entry
@@ -520,6 +521,9 @@ records the imported copy in `moves.json`, as `session mv` does.
   drops a session once every file of it has left the trash, and deletes the file
   when nothing is left. Windows does not say where the Recycle Bin put a file,
   so nothing is recorded there.
+- `arrivals/ID.md` holds the first prompt of a session `session import --resume`
+  resumed, when `claude` could not take it as an argument. claudes never reads
+  it back or removes it.
 - `run.lock` is a directory that exists only while a command changes sessions.
   Its `owner` file holds the PID and start time of the claudes that holds it. A
   lock that has not been refreshed for 30 seconds is broken only once that
