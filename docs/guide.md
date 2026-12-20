@@ -109,6 +109,7 @@ writing. A session with no process runs no subagents or shells, whatever its
 | `-A`, `--account ACCOUNT` | every command that lists or acts on sessions                       | Only that account's sessions; `--as` too; see [Accounts](#accounts) |
 | `-o`, `--output`          | the commands in [Output](reference.md#output)                      | Print `text`, `json`, or `yaml`                                     |
 | `-v`, `--verbose`         | every command                                                      | Log each `claude` call and step to stderr                           |
+| `--color WHEN`            | every command                                                      | Color `always`, `never`, or `auto`: [Colors](reference.md#colors)   |
 
 `hop` takes the flags of `restart` except `--outdated`, `--pinned`, `--all`, and
 `--to`. `restart --to ACCOUNT` moves the named sessions to ACCOUNT, as `hop`

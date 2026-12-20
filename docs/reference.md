@@ -293,6 +293,11 @@ failures and errors, and each `doctor` result. Stdout and stderr are checked
 apart, so a pipe gets plain text. `json`, `yaml`, completions, `init`, and
 `skill` are never colored.
 
+`--color` settles it for text output on every command. `--color=always` colors a
+pipe too, such as `viddy claudes ls --color=always`, and `--color=never` keeps a
+terminal plain. Either one wins over the environment variables below.
+`--color=auto`, the default, leaves the choice to them.
+
 Environment variables change that for text output, as the
 [clicolors convention](https://bixense.com/clicolors/) says. claudes reads these
 variables in this order, and the first that applies wins. An empty variable

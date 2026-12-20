@@ -164,3 +164,31 @@ func stripANSI(s string) string {
 	}
 	return b.String()
 }
+
+func TestChooseSettlesColorsWhateverTheEnvironmentSays(t *testing.T) {
+	const pipe, tty = false, true
+	for _, tc := range []struct {
+		mode string
+		tty  bool
+		env  []string
+		want bool
+	}{
+		{"always", pipe, nil, true},
+		{"always", pipe, []string{"NO_COLOR=1"}, true},
+		{"always", tty, []string{"TERM=dumb"}, true},
+		{"never", tty, terminal, false},
+		{"never", pipe, []string{"CLICOLOR_FORCE=1"}, false},
+		{"auto", pipe, nil, false},
+		{"auto", pipe, []string{"CLICOLOR_FORCE=1"}, true},
+		{"auto", tty, terminal, true},
+	} {
+		t.Run(tc.mode+" "+strings.Join(tc.env, " "), func(t *testing.T) {
+			if tc.tty {
+				asTerminal(t)
+			}
+			if got := Choose(tc.mode, &bytes.Buffer{}, tc.env).Colors(); got != tc.want {
+				t.Fatalf("colors %v, want %v", got, tc.want)
+			}
+		})
+	}
+}
