@@ -280,3 +280,42 @@ func TestAsAndCapitalAAreAccount(t *testing.T) {
 		}
 	}
 }
+
+func TestColorFlagWinsOverTheEnvironment(t *testing.T) {
+	h := newHarness(t)
+	h.agents.snapshots = [][]claude.Session{{h.bg("api", "idle")}}
+	for _, tc := range []struct {
+		args   []string
+		env    []string
+		colors bool
+	}{
+		{[]string{"ls", "--color=always"}, nil, true},
+		{[]string{"ls", "--color", "always"}, []string{"NO_COLOR=1"}, true},
+		{[]string{"--color", "always", "ls"}, nil, true},
+		{[]string{"--color=never", "ls"}, []string{"CLICOLOR_FORCE=1"}, false},
+		{[]string{"ls", "--color=auto"}, []string{"CLICOLOR_FORCE=1"}, true},
+		{[]string{"ls"}, nil, false},
+	} {
+		h.out.Reset()
+		h.env(tc.env...)
+		h.ok(t, tc.args...)
+		assertContains(t, h.out.String(), "api")
+		if got := sgr.MatchString(h.out.String()); got != tc.colors {
+			t.Fatalf("%q with %q: colors %v, want %v:\n%q", tc.args, tc.env, got, tc.colors, h.out.String())
+		}
+	}
+	if len(h.execs) != 0 {
+		t.Fatalf("passed through to claude agents: %q", h.execs)
+	}
+}
+
+func TestColorFlagRefusesAnUnknownMode(t *testing.T) {
+	h := newHarness(t)
+	h.fails(t, "ls", "--color=sometimes")
+	assertContains(t, h.err.String(), `must be auto, always, or never, not "sometimes"`)
+}
+
+func TestColorFlagOffersItsModes(t *testing.T) {
+	h := newHarness(t)
+	assertOffers(t, h.complete(t, "ls", "--color", ""), "auto", "always", "never")
+}

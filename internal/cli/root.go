@@ -35,6 +35,19 @@ func fixesConfig(command string) bool {
 	return false
 }
 
+// chooseColors applies --color, which wins over the environment variables
+// Run read colors from.
+func (app *App) chooseColors(mode string) {
+	if mode == "auto" {
+		return
+	}
+	var env []string
+	if app.Environ != nil {
+		env = app.Environ()
+	}
+	app.colors, app.errColors = render.Choose(mode, app.Out, env), render.Choose(mode, app.Err, env)
+}
+
 // Run runs claudes with app's dependencies and returns the exit code.
 func (app *App) Run(args []string) int {
 	var env []string
@@ -113,11 +126,15 @@ func (app *App) Run(args []string) int {
 	return exitCode(err)
 }
 
-// commandName is the first argument after claudes' own -v or --verbose, or
-// "" when there is none.
+// commandName is the first argument after claudes' own -v, --verbose, and
+// --color, or "" when there is none.
 func commandName(args []string) string {
-	for _, a := range args {
-		if a != "-v" && a != "--verbose" && !strings.HasPrefix(a, "--verbose=") {
+	for i := 0; i < len(args); i++ {
+		switch a := args[i]; {
+		case a == "-v", a == "--verbose", strings.HasPrefix(a, "--verbose="), strings.HasPrefix(a, "--color="):
+		case a == "--color":
+			i++ // its value
+		default:
 			return a
 		}
 	}
@@ -147,6 +164,7 @@ func passThrough(root *cobra.Command, args []string) bool {
 }
 
 func (app *App) rootCommand() *cobra.Command {
+	color := &choiceFlag{value: "auto", of: render.ColorModes}
 	root := &cobra.Command{
 		Use:   "claudes",
 		Short: "A wrapper around claude agents",
@@ -162,6 +180,7 @@ same as Ctrl+T in agent view.`,
 		SilenceUsage:  true,
 		SilenceErrors: true,
 		PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
+			app.chooseColors(color.value)
 			if verbose, _ := cmd.Flags().GetBool("verbose"); verbose {
 				if err := app.setLogLevel("debug"); err != nil {
 					return err
@@ -179,6 +198,8 @@ same as Ctrl+T in agent view.`,
 		},
 	}
 	root.PersistentFlags().BoolP("verbose", "v", false, "log each claude call and step to stderr")
+	root.PersistentFlags().Var(color, "color", "color text output: auto, always, or never")
+	_ = root.RegisterFlagCompletionFunc("color", cobra.FixedCompletions(render.ColorModes, cobra.ShellCompDirectiveNoFileComp))
 	root.AddCommand(
 		app.withAccount(app.lsCommand()),
 		alone(app.reports(app.withAccount(app.pinCommand(true)))),

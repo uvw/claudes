@@ -32,6 +32,27 @@ func Detect(w io.Writer, env []string) Palette {
 			return Palette{}
 		}
 	}
+	return on(w)
+}
+
+// ColorModes are the values of --color.
+var ColorModes = []string{"auto", "always", "never"}
+
+// Choose decides whether text written to w gets colors, from a --color mode:
+// always and never settle it, whatever the environment says, and auto leaves
+// it to Detect.
+func Choose(mode string, w io.Writer, env []string) Palette {
+	switch mode {
+	case "always":
+		return on(w)
+	case "never":
+		return Palette{}
+	}
+	return Detect(w, env)
+}
+
+// on is a Palette that colors w.
+func on(w io.Writer) Palette {
 	if f, ok := w.(*os.File); ok {
 		// The console in Windows 10 and later shows colors only once asked to.
 		lipgloss.EnableLegacyWindowsANSI(f)
