@@ -2,10 +2,11 @@
 
 ## [0.12.0](https://github.com/uvw/claudes/compare/v0.11.1...v0.12.0) (2026-12-20)
 
-
 ### Features
 
-* **cli:** add a global --color flag ([#56](https://github.com/uvw/claudes/issues/56)) ([1dfbab5](https://github.com/uvw/claudes/commit/1dfbab56171312bae39588b849eff53c8a30728e))
+- **cli:** add a global --color flag
+  ([#56](https://github.com/uvw/claudes/issues/56))
+  ([1dfbab5](https://github.com/uvw/claudes/commit/1dfbab56171312bae39588b849eff53c8a30728e))
 
 ## [0.11.1](https://github.com/uvw/claudes/compare/v0.11.0...v0.11.1) (2026-12-18)
 
