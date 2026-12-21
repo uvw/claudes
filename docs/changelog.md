@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.13.0](https://github.com/uvw/claudes/compare/v0.12.0...v0.13.0) (2026-12-21)
+
+
+### Features
+
+* **upgrade:** install and upgrade claudes with scoop ([#65](https://github.com/uvw/claudes/issues/65)) ([9894596](https://github.com/uvw/claudes/commit/989459693b9480c8902d95a239a5807426b90b36))
+
+
+### Bug fixes
+
+* **deps:** update the indirect modules claudes ships ([#62](https://github.com/uvw/claudes/issues/62)) ([e037f13](https://github.com/uvw/claudes/commit/e037f13fcd21631d0df58d329c966c087fe13478))
+* **procs:** let a session save after ctrl-break ([#66](https://github.com/uvw/claudes/issues/66)) ([761b09e](https://github.com/uvw/claudes/commit/761b09ed496891c4c23c7a5d77c4c74419084546))
+
 ## [0.12.0](https://github.com/uvw/claudes/compare/v0.11.1...v0.12.0) (2026-12-20)
 
 ### Features
