@@ -134,6 +134,8 @@ you name.
 
 ## Install
 
+claudes is an unofficial tool, not made by or affiliated with Anthropic.
+
 claudes needs Claude Code with `claude agents` on `PATH`. `claudes doctor` names
 the Claude Code versions claudes was tested with, and says whether yours works.
 
