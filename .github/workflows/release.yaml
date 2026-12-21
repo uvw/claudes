@@ -167,7 +167,9 @@ jobs:
         include:
           - { os: ubuntu-26.04, archive: linux_amd64.tar.gz }
           - { os: ubuntu-26.04-arm, archive: linux_arm64.tar.gz }
-          - { os: macos-26, archive: darwin_arm64.tar.gz }
+          # Not macos-26: GitHub often has no Apple silicon machine free for it,
+          # and cancels a job that waits 15 minutes, which stops the release.
+          - { os: macos-15, archive: darwin_arm64.tar.gz }
           - { os: macos-26-intel, archive: darwin_amd64.tar.gz }
           - { os: windows-2025, archive: windows_amd64.zip }
           - { os: windows-11-arm, archive: windows_arm64.zip }
