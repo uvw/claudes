@@ -84,8 +84,8 @@ To upgrade a release you installed, run `claudes upgrade`. It downloads the
 latest release for your computer, checks it as the install script does, and puts
 it in place of the running binary. `claudes upgrade --check` only says whether a
 newer release is out, and `--to v0.1.0` installs a given release, older ones
-included. A claudes installed with Homebrew, winget, or `go install` prints the
-command that upgrades it instead.
+included. A claudes installed with Homebrew, winget, Scoop, or `go install`
+prints the command that upgrades it instead.
 
 Then run `claudes doctor`.
 

@@ -82,8 +82,8 @@ ARCH is `amd64` or `arm64`, and Windows archives are `.zip`, the rest `.tar.gz`.
 
 `claudes upgrade --check` says whether a newer release is out, and
 `claudes upgrade` installs it in place, after checking it. Ask the user first.
-When claudes came from Homebrew, winget, or `go install`, it prints that tool's
-upgrade command instead; give the user that command.
+When claudes came from Homebrew, winget, Scoop, or `go install`, it prints that
+tool's upgrade command instead; give the user that command.
 
 ### Other ways
 

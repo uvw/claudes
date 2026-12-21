@@ -29,6 +29,10 @@ func TestManagedBy(t *testing.T) {
 		"/opt/homebrew/Cellar/claudes/0.1.0/bin/claudes":                    "brew upgrade claudes",
 		"/home/linuxbrew/.linuxbrew/Cellar/claudes/0.1.0/bin/claudes":       "brew upgrade claudes",
 		`C:\Users\me\AppData\Local\Microsoft\WinGet\Packages\uvw.claudes\x`: "winget upgrade uvw.claudes",
+		`C:\Users\me\scoop\apps\claudes\current\claudes.exe`:                "scoop update claudes",
+		`D:\Tools\apps\claudes\0.13.0\claudes.exe`:                          "scoop update claudes",
+		`C:\Users\me\AppData\Local\Programs\claudes\claudes.exe`:            "",
+		`C:\apps\claudes\claudes.exe`:                                       "",
 		"/usr/local/bin/claudes":                                            "",
 	} {
 		got := ManagedBy(exe)
