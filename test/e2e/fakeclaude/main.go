@@ -223,7 +223,7 @@ func (st *state) start(s *fake.Session) {
 // it is free, where files.Lock polls with a backoff that makes a burst of calls
 // take seconds.
 func lock(path string) (unlock func(), err error) {
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_RDWR, 0o644)
+	f, err := os.OpenFile(path, os.O_CREATE|os.O_RDONLY, 0o644)
 	if err != nil {
 		return nil, err
 	}
