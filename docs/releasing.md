@@ -221,16 +221,21 @@ moving or recreating the repository.
 
 1. **Ruleset for `main`:** it requires a pull request, allows squash merges
    only, blocks force-pushes and deletion, and requires the "CI (all green)"
-   check. It also requires CodeQL's results, and blocks a merge on an error
-   alert or a security alert of high severity or higher.
+   check. Only GitHub Actions, app 15368, can report that check, so no other
+   token can post a passing one under its name. It also requires CodeQL's
+   results, and blocks a merge on an error alert or a security alert of high
+   severity or higher.
 
    ```bash
    gh api -X POST repos/uvw/claudes/rulesets --input .github/rulesets/main.json
    ```
 
 2. **Ruleset for release tags:** "release tags" covers `refs/tags/v*` and blocks
-   moving, deleting, and force-pushing a tag. The repository admin role can
-   bypass it, to repair a broken tag whose release is not published yet.
+   creating, moving, deleting, and force-pushing a tag, since a `v*` tag can run
+   a changed release workflow with the `release` environment's secrets. The
+   repository admin role can bypass it, to repair a broken tag whose release is
+   not published yet. release-please creates its tags through that bypass too,
+   as `RELEASE_PLEASE_TOKEN` belongs to an admin.
 
    ```bash
    gh api -X POST repos/uvw/claudes/rulesets --input .github/rulesets/tags.json
@@ -254,6 +259,13 @@ moving or recreating the repository.
    ```bash
    gh api -X PUT repos/uvw/claudes/actions/permissions/workflow \
      -f default_workflow_permissions=read -F can_approve_pull_request_reviews=true
+   ```
+
+   Every action must be pinned to a full commit SHA, or its workflow fails:
+
+   ```bash
+   gh api -X PUT repos/uvw/claudes/actions/permissions \
+     -F enabled=true -f allowed_actions=all -F sha_pinning_required=true
    ```
 
 5. **The `release` environment:** its deployment policy admits only the `main`
