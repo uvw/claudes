@@ -86,7 +86,7 @@ fi
 if gh repo view "$bucket" >/dev/null 2>&1; then
   say "   $bucket exists"
 else
-  gh repo create "$bucket" --public --description "Scoop bucket for claudes" --add-readme >/dev/null
+  gh repo create "$bucket" --public --description "Scoop bucket for the Windows apps by uvw" --add-readme >/dev/null
   say "   created $bucket"
 fi
 if gh repo view uvw/winget-pkgs >/dev/null 2>&1; then
