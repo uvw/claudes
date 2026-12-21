@@ -6,13 +6,13 @@ and approving the release once its archives pass their tests.
 ## How a release happens
 
 1. Pull requests squash-merge, so each PR title becomes one Conventional Commit
-   on `main`. CI's "Pull request title" job enforces the format, and CI runs
-   again when the title changes. Dependabot's titles, such as
-   `fix(deps): Bump charm.land/lipgloss/v2 from 2.0.6 to 2.1.0`, pass with their
-   capital "Bump", since Dependabot has no setting to lower it, but only from a
-   pull request Dependabot opened. A `fix(deps)` update lands in the changelog's
-   "Bug fixes" as **deps:** and makes a patch release, since it changes the
-   binary. A `ci(deps)` update makes none.
+   on `main`. The "Pull request title" check enforces the format, and runs
+   again, without the rest of CI, when the title changes. Dependabot's titles,
+   such as `fix(deps): Bump charm.land/lipgloss/v2 from 2.0.6 to 2.1.0`, pass
+   with their capital "Bump", since Dependabot has no setting to lower it, but
+   only from a pull request Dependabot opened. A `fix(deps)` update lands in the
+   changelog's "Bug fixes" as **deps:** and makes a patch release, since it
+   changes the binary. A `ci(deps)` update makes none.
 2. On every push to `main`, `.github/workflows/release-please.yaml` updates an
    open pull request titled `chore(main): release X.Y.Z`. It holds the next
    version and the `docs/changelog.md` entry, worked out from those commits:
@@ -23,7 +23,9 @@ and approving the release once its archives pass their tests.
    can push. When `COPILOT_TOKEN` is set, another job writes the
    [release notes](#release-notes). A later job pushes both in one commit with
    `RELEASE_PLEASE_TOKEN` (`.github/workflows/hack/release-pr-push.sh`), so the
-   pull request's checks start without approval.
+   pull request's checks start without approval. CI runs every job on this pull
+   request, even though it changes only docs, since merging it starts the
+   release. It waits two minutes for that commit before it starts them.
 3. Merging that pull request makes release-please create the `vX.Y.Z` tag and a
    draft release with the changelog as its notes. The workflow checks that the
    tag exists, then calls `.github/workflows/release.yaml` with it.
@@ -32,7 +34,9 @@ and approving the release once its archives pass their tests.
       `main`. Every later job builds the commit the tag named here, and publish
       checks that the tag still names it, so moving the tag mid-run fails the
       release.
-   2. **CI:** the whole of `ci.yaml` on the tag.
+   2. **CI:** every job of `ci.yaml` on that commit, with none skipped and no
+      cache read or written. The push to `main` that starts the release skips
+      the slow jobs, so they run once per release.
    3. **Build:** goreleaser builds every archive, `checksums.txt`, and one SBOM
       per archive, but publishes nothing.
    4. **Smoke:** all six archives, each on a runner of its own OS and
@@ -124,7 +128,7 @@ what a run used.
    Edit them in the pull request, or delete the file to release with the list
    alone. Each merge to `main` writes them again, so edit them just before you
    merge.
-4. Merge it once CI is green: `gh pr merge --squash --auto <number>`.
+4. Merge it once both checks are green: `gh pr merge --squash --auto <number>`.
 5. Watch the release: `gh run watch` on the newest "Release Please" run.
 6. [Approve it](#approving-a-release) once the smoke tests pass, about 10
    minutes after the merge.
@@ -301,11 +305,11 @@ These live in GitHub, not in files, and are all in place. Apply them again when
 moving or recreating the repository.
 
 1. **Ruleset for `main`:** it requires a pull request, allows squash merges
-   only, blocks force-pushes and deletion, and requires the "CI (all green)"
-   check. Only GitHub Actions, app 15368, can report that check, so no other
-   token can post a passing one under its name. It also requires CodeQL's
-   results, and blocks a merge on an error alert or a security alert of high
-   severity or higher.
+   only, blocks force-pushes and deletion, and requires the "CI (all green)" and
+   "Pull request title" checks. Only GitHub Actions, app 15368, can report them,
+   so no other token can post a passing one under the same name. It also
+   requires CodeQL's results, and blocks a merge on an error alert or a security
+   alert of high severity or higher.
 
    ```bash
    gh api -X POST repos/uvw/claudes/rulesets --input .github/rulesets/main.json
