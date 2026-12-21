@@ -13,8 +13,10 @@ on:
 permissions:
   contents: read
 
+# Every commit on main gets a group of its own, as in ci.yaml, so none loses its
+# CodeQL results.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
