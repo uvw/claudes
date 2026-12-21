@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sets up the tokens the release workflows use, as secrets of the release
-# environment on uvw/claudes, which only jobs on main or a v* tag can read:
+# environment on uvw/claudes, which only jobs on main can read:
 #
 #   RELEASE_PLEASE_TOKEN  opens and updates the release pull request, so its
 #                         checks start without a maintainer's approval

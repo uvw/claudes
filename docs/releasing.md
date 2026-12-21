@@ -1,7 +1,7 @@
 # Releasing claudes
 
-Releases are automated. Merging a pull request into `main` is the only manual
-step.
+Releases are automated. Two steps are yours: merging the release pull request,
+and approving the release once its archives pass their tests.
 
 ## How a release happens
 
@@ -25,8 +25,8 @@ step.
    `RELEASE_PLEASE_TOKEN` (`.github/workflows/hack/release-pr-push.sh`), so the
    pull request's checks start without approval.
 3. Merging that pull request makes release-please create the `vX.Y.Z` tag and a
-   draft release with the changelog as its notes. It then calls
-   `.github/workflows/release.yaml` with the tag.
+   draft release with the changelog as its notes. The workflow checks that the
+   tag exists, then calls `.github/workflows/release.yaml` with it.
 4. `release.yaml` runs, in order:
    1. **Eligibility:** the tag is `vX.Y.Z`, with no prerelease part, and is on
       `main`. Every later job builds the commit the tag named here, and publish
@@ -39,10 +39,15 @@ step.
       architecture, are unpacked and run through
       `.github/workflows/hack/smoke.sh`, which checks that `--version` reports
       the tag, then installed with their install script.
-   5. **Attest:** build provenance for every file in `checksums.txt`.
-   6. **Publish:** uploads the assets to the draft, puts the release notes above
+   5. **Approve:** waits for [your approval](#approving-a-release), the only one
+      a release asks for. Every later job needs it. Only the tag is public
+      before it, and [Go already serves that](#approving-a-release).
+   6. **Attest:** build provenance for every file in `checksums.txt`.
+   7. **Publish:** uploads the assets to the draft, puts the release notes above
       the changelog list when there are any, checks the tag again, and publishes
       it.
+   8. **Homebrew**, **winget**, and **Scoop:** update the
+      [package managers](#package-managers).
 
 Publishing comes last, so a release is never out without its provenance.
 Releases are immutable once published, so a broken release is fixed by releasing
@@ -121,6 +126,55 @@ what a run used.
    merge.
 4. Merge it once CI is green: `gh pr merge --squash --auto <number>`.
 5. Watch the release: `gh run watch` on the newest "Release Please" run.
+6. [Approve it](#approving-a-release) once the smoke tests pass, about 10
+   minutes after the merge.
+
+## Approving a release
+
+GitHub emails you when the Approve job starts waiting. Open the run, choose
+**Review deployments**, check `release-approval`, and choose **Approve and
+deploy**. From a terminal, with the run's id:
+
+```bash
+gh run list --workflow release-please.yaml --status waiting
+id=$(gh api repos/uvw/claudes/environments/release-approval --jq .id)
+gh api -X POST repos/uvw/claudes/actions/runs/<run id>/pending_deployments \
+  -F "environment_ids[]=$id" -f state=approved -f comment="Release vX.Y.Z"
+```
+
+A release started by hand waits in a `release.yaml` run instead. To turn a
+release down, choose **Reject**, or send `state=rejected`. The run fails with
+nothing published, and the draft and the tag stay;
+[When it fails](#when-it-fails) says what to do next. A request nobody answers
+fails by itself after 30 days.
+
+Approval holds back the archives, their provenance, and the package managers,
+but not the source. The tag is public from the moment the release pull request
+merges, and `go install github.com/uvw/claudes/cmd/claudes@latest` builds the
+newest tag, so read the release pull request before you merge it.
+
+While a release waits, later pushes to `main` queue behind it, so the next
+release pull request appears only after you answer.
+
+## Dry run
+
+A dry run runs Eligibility, CI, Build, and Smoke, and skips everything after
+them. It asks for no approval, and it cannot attest, publish, or read a release
+token. Run one before merging a change to the release workflow, its scripts, or
+`.goreleaser.yaml`, on that change's branch:
+
+```bash
+gh workflow run release.yaml --ref <branch> -f dry-run=true
+gh run watch
+```
+
+Without a tag, it builds the branch's newest commit as version 0.0.0, a tag that
+exists only inside the Build job. Add `-f tag=vX.Y.Z` to build an existing tag
+instead. The run keeps the archives as its `dist` artifact:
+
+```bash
+gh run download <run id> --name dist
+```
 
 ## Checking a release
 
@@ -143,8 +197,8 @@ curl -fsSL https://github.com/uvw/claudes/releases/latest/download/install.sh |
 
 ## Package managers
 
-Once a release is published, two jobs in the release workflow update the package
-managers. Each is skipped with a notice when its secret is missing.
+Once a release is published, three jobs in the release workflow update the
+package managers. Each is skipped with a notice when its secret is missing.
 
 1. **Homebrew:** `.github/workflows/hack/homebrew.sh` writes
    `Formula/claudes.rb` from `checksums.txt`, for macOS and Linux on Intel and
@@ -155,19 +209,28 @@ managers. Each is skipped with a notice when its secret is missing.
    [komac](https://github.com/russellbanks/Komac), pinned by version and
    checksum, to open a pull request on microsoft/winget-pkgs from the
    uvw/winget-pkgs fork, with `WINGET_TOKEN`. That must be a classic token with
-   `public_repo`: a fine-grained one cannot open pull requests on another
-   owner's public repository.
+   `public_repo` and `workflow`: a fine-grained one cannot open pull requests on
+   another owner's public repository, and without `workflow` komac cannot sync
+   the fork after winget-pkgs changes its own workflows.
+3. **Scoop:** `.github/workflows/hack/scoop.sh` writes `bucket/claudes.json`
+   from `checksums.txt`, for Windows on Intel and ARM, and pushes it to
+   [uvw/scoop-bucket](https://github.com/uvw/scoop-bucket) with
+   `SCOOP_BUCKET_TOKEN`, a fine-grained token that can write only that
+   repository's contents. It pushes nothing when the bucket already has that
+   manifest. Without the token it prints the manifest, so you can check one by
+   hand: `bash .github/workflows/hack/scoop.sh vX.Y.Z checksums.txt`.
 
 The weekly Tool pins workflow opens an issue when komac, goreleaser, or syft has
 a release newer than its pin ([contributing.md](contributing.md#checks)).
 
-`hack/release-tokens.sh` sets both up: it creates the tap and the fork if they
-are missing, opens each token's page with its fields filled in, checks the token
-you paste, and saves it as a secret of the `release` environment
-([Repository settings](#repository-settings)). When a token expires, run it
-again with the secret's name, such as `hack/release-tokens.sh WINGET_TOKEN`.
-Each token's name ends in the day it was made, since GitHub refuses a name
-another of your tokens has. Revoke the old token once the new secret is saved.
+`hack/release-tokens.sh` sets all three up: it creates the tap, the bucket, and
+the fork if they are missing, opens each token's page with its fields filled in,
+checks the token you paste, and saves it as a secret of the `release`
+environment ([Repository settings](#repository-settings)). When a token expires,
+run it again with the secret's name, such as
+`hack/release-tokens.sh WINGET_TOKEN`. Each token's name ends in the day it was
+made, since GitHub refuses a name another of your tokens has. Revoke the old
+token once the new secret is saved.
 
 komac adds versions only to a package winget already has, so the first version
 of `uvw.claudes` is submitted by hand, on any machine with komac:
@@ -185,34 +248,52 @@ handles every version after it.
 
 ## When it fails
 
+- **The "Release pull request" job says the tag does not exist:** the ruleset
+  for release tags refused it, and release-please made the draft anyway. Create
+  the tag as an admin on the release pull request's merge commit, then run the
+  release:
+
+  ```bash
+  sha=$(gh pr view <number> --json mergeCommit -q .mergeCommit.oid)
+  gh api -X POST repos/uvw/claudes/git/refs -f ref=refs/tags/vX.Y.Z -f sha="$sha"
+  gh workflow run release.yaml -f tag=vX.Y.Z
+  ```
+
+- **The "Release pull request" job says `RELEASE_PLEASE_TOKEN` is not set, or
+  GitHub refuses it:** the secret is missing or expired. Renew it with
+  `hack/release-tokens.sh RELEASE_PLEASE_TOKEN`, then run the workflow again:
+  `gh workflow run release-please.yaml`. The workflow never falls back to
+  `GITHUB_TOKEN`, which starts no checks on the pull request it opens.
 - **A workflow failed before publish:** the draft and the tag exist, and nothing
   is published. Fix the workflow on `main` through a pull request, then rerun
   with `gh workflow run release.yaml -f tag=vX.Y.Z`. A rerun takes the workflows
   from `main` but everything else from the tag, such as `go.mod`,
   `.goreleaser.yaml`, and the scripts under `.github/workflows/hack/`. The
   publish job uploads with `--clobber`, so it replaces any partial upload.
-- **The fix is in the tagged code, or the release should wait:** delete the
-  draft and the tag (`gh release delete vX.Y.Z --cleanup-tag`), which only a
-  repository admin can do, through the tag ruleset's bypass. Then revert the
-  `chore(main): release X.Y.Z` commit through a pull request. That puts the
-  manifest and `docs/changelog.md` back on the last published version, so
-  release-please proposes X.Y.Z again, with every change since that release.
-  Without the revert, it finds no release for the manifest's version, and
-  proposes the next one with every change since the first commit.
-- **The release pull request's checks wait for approval:** without a working
-  `RELEASE_PLEASE_TOKEN` secret, as when it expired, release-please opens the
-  pull request as `github-actions[bot]`, and GitHub holds the workflows it
-  starts until a maintainer approves them. Approve them in the pull request's
-  Checks tab, or approve each waiting run:
+- **The release should wait:** leave the request unanswered for up to 30 days,
+  or reject it and run `gh workflow run release.yaml -f tag=vX.Y.Z` when it's
+  time, unless a newer version is out by then, since Publish marks the release
+  as the latest. Both release the same commit.
+- **The fix is in the tagged code:** move on to the next version. Never delete,
+  move, or reuse a tag: Go's module proxy and checksum database keep the first
+  commit they saw under a version, and another one fails `go install` with a
+  checksum error.
 
-  ```bash
-  gh run list --branch release-please--branches--main--components--claudes \
-    --status action_required --json databaseId -q '.[].databaseId' |
-    xargs -I{} gh api -X POST repos/uvw/claudes/actions/runs/{}/approve
-  ```
+  1. Reject the release if it is waiting, and delete its draft but not its tag,
+     so without `--cleanup-tag`: `gh release delete vX.Y.Z --yes`.
+  2. Leave the `chore(main): release X.Y.Z` commit in place. release-please
+     finds the last release by the manifest's version, and counts changes from
+     that version's tag when the release is gone.
+  3. Merge the fix as a `fix` pull request. release-please then proposes the
+     next patch version, with only the changes since the tag. If X.Y.Z does
+     harm, add `retract vX.Y.Z` to `go.mod` in the same pull request, so Go
+     marks that version as retracted.
+  4. Just before you merge that release pull request, say in its changelog entry
+     and its release notes that X.Y.Z was never released and that this version
+     holds its changes. No release page lists them otherwise.
 
-  A CI run started by hand with `gh workflow run` does not count toward the
-  required check.
+  No release has needed these steps yet. They follow the code of release-please
+  17.13.1, which the pinned action runs.
 
 ## Repository settings
 
@@ -231,11 +312,11 @@ moving or recreating the repository.
    ```
 
 2. **Ruleset for release tags:** "release tags" covers `refs/tags/v*` and blocks
-   creating, moving, deleting, and force-pushing a tag, since a `v*` tag can run
-   a changed release workflow with the `release` environment's secrets. The
-   repository admin role can bypass it, to repair a broken tag whose release is
-   not published yet. release-please creates its tags through that bypass too,
-   as `RELEASE_PLEASE_TOKEN` belongs to an admin.
+   creating, moving, deleting, and force-pushing a tag. A tag names the commit a
+   release builds, and Go's module proxy serves every `v*` tag as a version, for
+   good. The repository admin role can bypass it, to create a tag release-please
+   could not ([When it fails](#when-it-fails)). release-please creates its tags
+   through that bypass too, as `RELEASE_PLEASE_TOKEN` belongs to an admin.
 
    ```bash
    gh api -X POST repos/uvw/claudes/rulesets --input .github/rulesets/tags.json
@@ -269,10 +350,12 @@ moving or recreating the repository.
    ```
 
 5. **The `release` environment:** its deployment policy admits only the `main`
-   branch and `v*` tags. Every job that reads a release token runs in it: the
-   release-please job and the changelog push in `release-please.yaml`, and
-   publish, Homebrew, and winget in `release.yaml`. A workflow dispatched from
-   any other branch cannot publish or read the tokens.
+   branch. Tags are left out, since a workflow run on a tag uses the workflow
+   files of that tag, and older ones publish without an approval. Every job that
+   reads a release token runs in it: the release-please job and the changelog
+   push in `release-please.yaml`, and publish, Homebrew, winget, and Scoop in
+   `release.yaml`. A workflow dispatched from any other branch cannot publish or
+   read the tokens.
 
    ```bash
    gh api -X PUT repos/uvw/claudes/environments/release \
@@ -280,21 +363,47 @@ moving or recreating the repository.
      -F 'deployment_branch_policy[custom_branch_policies]=true'
    gh api -X POST repos/uvw/claudes/environments/release/deployment-branch-policies \
      -f name=main -f type=branch
-   gh api -X POST repos/uvw/claudes/environments/release/deployment-branch-policies \
-     -f name='v*' -f type=tag
    ```
 
-   `RELEASE_PLEASE_TOKEN`, `HOMEBREW_TAP_TOKEN`, `WINGET_TOKEN`, and
-   `COPILOT_TOKEN` are secrets of this environment, not of the repository.
-   `RELEASE_PLEASE_TOKEN` is a fine-grained token for this repository with
-   contents and pull requests read and write. With it, release-please opens and
-   updates the release pull request as you, so its checks start without
-   approval. `hack/release-tokens.sh` sets all four, skipping any already set;
-   name a secret to renew it, such as
+   `RELEASE_PLEASE_TOKEN`, `HOMEBREW_TAP_TOKEN`, `WINGET_TOKEN`,
+   `SCOOP_BUCKET_TOKEN`, and `COPILOT_TOKEN` are secrets of this environment,
+   not of the repository. `RELEASE_PLEASE_TOKEN` is a fine-grained token for
+   this repository with contents and pull requests read and write. With it,
+   release-please opens and updates the release pull request as you, so its
+   checks start without approval. `hack/release-tokens.sh` sets all five,
+   skipping any already set; name a secret to renew it, such as
    `hack/release-tokens.sh RELEASE_PLEASE_TOKEN`. Each token lasts a year.
 
-6. **Releases:** immutable releases are on
+6. **The `release-approval` environment:** it asks you to approve each release,
+   holds no secrets, and admits only `main`, for the same reason. Only the
+   Approve job in `release.yaml` runs in it. GitHub asks for a review of every
+   job that reaches an environment with reviewers, so a reviewer on `release`
+   would mean several requests per release. Self-review stays allowed, since you
+   both start the release and approve it.
+
+   ```bash
+   id=$(gh api users/uvw --jq .id)
+   gh api -X PUT repos/uvw/claudes/environments/release-approval --input - <<EOF
+   {"wait_timer":0,"prevent_self_review":false,
+    "reviewers":[{"type":"User","id":$id}],
+    "deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}
+   EOF
+   gh api -X POST repos/uvw/claudes/environments/release-approval/deployment-branch-policies \
+     -f name=main -f type=branch
+   ```
+
+   GitHub creates an environment a job names but nobody set up, with no
+   reviewer, so create this one before `release.yaml` names it. Check it with
+   the first command, which prints `required_reviewers` and `branch_policy`:
+
+   ```bash
+   gh api repos/uvw/claudes/environments/release-approval --jq '.protection_rules[].type'
+   gh api repos/uvw/claudes/environments/release-approval/deployment-branch-policies \
+     --jq '.branch_policies[] | .type + " " + .name'
+   ```
+
+7. **Releases:** immutable releases are on
    (`gh api -X PUT repos/uvw/claudes/immutable-releases`).
-7. **Security:** private vulnerability reporting, Dependabot alerts and security
+8. **Security:** private vulnerability reporting, Dependabot alerts and security
    updates, secret scanning, and push protection are on. Code scanning's default
    setup stays off, since `security.yaml` runs CodeQL itself.

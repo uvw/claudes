@@ -16,7 +16,7 @@ sha() {
   local sum
   sum=$(awk -v f="claudes_${version}_$1.tar.gz" '$2 == f { print $1 }' "$sums")
   [[ $sum =~ ^[0-9a-f]{64}$ ]] || {
-    echo "::error::$sums has no claudes_${version}_$1.tar.gz"
+    echo "::error::$sums has no claudes_${version}_$1.tar.gz" >&2
     exit 1
   }
   printf '%s' "$sum"

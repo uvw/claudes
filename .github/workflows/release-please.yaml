@@ -18,26 +18,42 @@ jobs:
   release-please:
     name: Release pull request
     # RELEASE_PLEASE_TOKEN is a secret of the release environment, which admits
-    # only main and v* tags.
+    # only main.
     environment: release
     runs-on: ubuntu-26.04
     timeout-minutes: 10
+    # release-please acts with its own token.
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     outputs:
       created: ${{ steps.release.outputs.release_created }}
       tag: ${{ steps.release.outputs.tag_name }}
     steps:
+      # Without the token, release-please would act as GITHUB_TOKEN, which
+      # starts no checks on the pull request it opens and cannot create a v* tag.
+      - name: The release token is set
+        env:
+          RELEASE_PLEASE_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+        run: |
+          [[ -n $RELEASE_PLEASE_TOKEN ]] ||
+            { echo "::error::RELEASE_PLEASE_TOKEN is not set in the release environment. Run hack/release-tokens.sh RELEASE_PLEASE_TOKEN (docs/releasing.md)."; exit 1; }
       - id: release
         uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         with:
-          # A pull request opened with GITHUB_TOKEN starts no workflows, so its
-          # required check would never run. RELEASE_PLEASE_TOKEN is a
-          # fine-grained token or app token that can open pull requests.
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           config-file: .github/release-please-config.json
           manifest-file: .github/release-please-manifest.json
+      # release-please reads a refused tag (HTTP 422) as one that already
+      # exists, and still makes the draft release. Failing here keeps the
+      # release workflow from starting without its tag.
+      - name: The release's tag exists
+        if: steps.release.outputs.release_created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --silent ||
+            { echo "::error::release-please made the draft release, but the tag $TAG does not exist. Create it as an admin, then run release.yaml with it (docs/releasing.md, When it fails)."; exit 1; }
 
   # release-please writes the changelog with long lines, so this job formats
   # the release pull request's copy, for the push job to push. It holds no
@@ -163,7 +179,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
-      contents: write
+      contents: read
       pull-requests: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -181,7 +197,7 @@ jobs:
           path: ${{ runner.temp }}/notes
       - name: Push them to the release pull request
         env:
-          TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           GH_TOKEN: ${{ github.token }}
           # The runner has no git identity; the commit is the workflow's own.
           GIT_AUTHOR_NAME: github-actions[bot]
@@ -210,3 +226,4 @@ jobs:
     secrets:
       HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
       WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+      SCOOP_BUCKET_TOKEN: ${{ secrets.SCOOP_BUCKET_TOKEN }}
