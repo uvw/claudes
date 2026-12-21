@@ -135,7 +135,10 @@ if wanted WINGET_TOKEN; then
   open_url "https://github.com/settings/tokens/new?scopes=public_repo,workflow&description=claudes+winget+releases+$today"
   read_token "winget"
   scopes=$(GH_TOKEN=$token gh api -i user 2>/dev/null | tr -d '\r' | sed -n 's/^[Xx]-[Oo][Aa]uth-[Ss]copes: //p') || scopes=
-  [[ ",${scopes// /}," == *,public_repo,* ]] || die "that token lacks the public_repo scope (it has: ${scopes:-none})"
+  # komac needs workflow too: syncing the fork brings in winget-pkgs' workflows.
+  for scope in public_repo workflow; do
+    [[ ",${scopes// /}," == *",$scope,"* ]] || die "that token lacks the $scope scope (it has: ${scopes:-none})"
+  done
   printf '%s' "$token" | gh secret set WINGET_TOKEN -R "$repo" --env "$env"
   say "   saved WINGET_TOKEN in the $env environment on $repo"
 fi
