@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
-	"os/signal"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -254,6 +253,7 @@ var (
 	procAttachConsole        = kernel32.NewProc("AttachConsole")
 	procFreeConsole          = kernel32.NewProc("FreeConsole")
 	procGetConsoleProcessIDs = kernel32.NewProc("GetConsoleProcessList")
+	procSetCtrlHandler       = kernel32.NewProc("SetConsoleCtrlHandler")
 	procGenerateCtrlEvent    = kernel32.NewProc("GenerateConsoleCtrlEvent")
 )
 
@@ -362,7 +362,6 @@ func sendBreak(list string) int {
 	if r, _, _ := procAttachConsole.Call(uintptr(target)); r == 0 {
 		return 1
 	}
-	defer func() { _, _, _ = procFreeConsole.Call() }()
 	ids := make([]uint32, 64)
 	n, _, _ := procGetConsoleProcessIDs.Call(uintptr(unsafe.Pointer(&ids[0])), uintptr(len(ids)))
 	if n == 0 || int(n) > len(ids) {
@@ -373,9 +372,14 @@ func sendBreak(list string) int {
 			return 2
 		}
 	}
-	// Go reports Ctrl-Break as os.Interrupt. Catching it keeps the event this
-	// helper sends from ending the helper before it returns.
-	signal.Notify(make(chan os.Signal, 1), os.Interrupt)
+	// The event reaches this helper too, and without a handler ends it with an
+	// exit code askToStop takes for a failure. AttachConsole and FreeConsole
+	// drop every handler, Go's own among them, so this one is added once
+	// attached, and the helper stays attached until it exits.
+	handled := windows.NewCallback(func(uint32) uintptr { return 1 })
+	if r, _, _ := procSetCtrlHandler.Call(handled, 1); r == 0 {
+		return 3
+	}
 	if r, _, _ := procGenerateCtrlEvent.Call(windows.CTRL_BREAK_EVENT, 0); r == 0 {
 		return 3
 	}
