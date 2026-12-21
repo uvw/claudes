@@ -39,7 +39,7 @@ func isClaudeCommand(command string) bool {
 	// as several words. A longer prefix counts only when it is a file that
 	// exists, so an argument that ends in claude never does.
 	for i := len(first) + 1; i <= len(command); i++ {
-		if i < len(command) && command[i] != ' ' {
+		if rest := command[i:]; rest != "" && rest[0] != ' ' {
 			continue
 		}
 		if prefix := command[:i]; isClaudeExecutable(prefix) && isFile(prefix) {
