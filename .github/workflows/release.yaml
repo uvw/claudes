@@ -35,7 +35,7 @@ env:
 jobs:
   eligibility:
     name: Release eligibility
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: read
@@ -76,7 +76,7 @@ jobs:
   build:
     name: Build
     needs: [eligibility, ci]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
       contents: read
@@ -130,10 +130,10 @@ jobs:
       matrix:
         # Every archive the release ships, each on a runner that runs it.
         include:
-          - { os: ubuntu-24.04, archive: linux_amd64.tar.gz }
-          - { os: ubuntu-24.04-arm, archive: linux_arm64.tar.gz }
-          - { os: macos-15, archive: darwin_arm64.tar.gz }
-          - { os: macos-15-intel, archive: darwin_amd64.tar.gz }
+          - { os: ubuntu-26.04, archive: linux_amd64.tar.gz }
+          - { os: ubuntu-26.04-arm, archive: linux_arm64.tar.gz }
+          - { os: macos-26, archive: darwin_arm64.tar.gz }
+          - { os: macos-26-intel, archive: darwin_amd64.tar.gz }
           - { os: windows-2025, archive: windows_amd64.zip }
           - { os: windows-11-arm, archive: windows_arm64.zip }
     runs-on: ${{ matrix.os }}
@@ -183,7 +183,7 @@ jobs:
   attest:
     name: Attest provenance
     needs: [build, smoke]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -210,7 +210,7 @@ jobs:
     name: Publish
     needs: [eligibility, attest]
     environment: release
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: write
@@ -275,7 +275,7 @@ jobs:
     name: Homebrew tap
     needs: [eligibility, publish]
     environment: release
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: read
@@ -298,7 +298,7 @@ jobs:
     name: winget
     needs: [eligibility, publish]
     environment: release
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
