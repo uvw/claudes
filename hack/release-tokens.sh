@@ -6,13 +6,14 @@
 #                         checks start without a maintainer's approval
 #   HOMEBREW_TAP_TOKEN    pushes the formula to uvw/homebrew-tap
 #   WINGET_TOKEN          opens winget-pkgs pull requests from uvw/winget-pkgs
+#   SCOOP_BUCKET_TOKEN    pushes the manifest to uvw/scoop-bucket
 #   COPILOT_TOKEN         lets Copilot CLI write the release notes
 #
-# It also creates the tap and the fork when they are missing. GitHub creates
-# tokens only in the browser, so the script opens each token page with its
-# fields filled in, then reads the token you paste. It never prints a token or
-# passes one on a command line. A secret that is already set is skipped, unless
-# its name is given to renew it.
+# It also creates the tap, the bucket, and the fork when they are missing.
+# GitHub creates tokens only in the browser, so the script opens each token page
+# with its fields filled in, then reads the token you paste. It never prints a
+# token or passes one on a command line. A secret that is already set is
+# skipped, unless its name is given to renew it.
 #
 # Usage: hack/release-tokens.sh [SECRET...]
 set -euo pipefail
@@ -20,6 +21,7 @@ set -euo pipefail
 repo=uvw/claudes
 env=release
 tap=uvw/homebrew-tap
+bucket=uvw/scoop-bucket
 
 say() { printf '%s\n' "$*"; }
 die() {
@@ -81,6 +83,12 @@ else
   gh repo create "$tap" --public --description "Homebrew tap for claudes" --add-readme >/dev/null
   say "   created $tap"
 fi
+if gh repo view "$bucket" >/dev/null 2>&1; then
+  say "   $bucket exists"
+else
+  gh repo create "$bucket" --public --description "Scoop bucket for claudes" --add-readme >/dev/null
+  say "   created $bucket"
+fi
 if gh repo view uvw/winget-pkgs >/dev/null 2>&1; then
   say "   uvw/winget-pkgs exists"
 else
@@ -127,13 +135,30 @@ if wanted WINGET_TOKEN; then
   open_url "https://github.com/settings/tokens/new?scopes=public_repo,workflow&description=claudes+winget+releases+$today"
   read_token "winget"
   scopes=$(GH_TOKEN=$token gh api -i user 2>/dev/null | tr -d '\r' | sed -n 's/^[Xx]-[Oo][Aa]uth-[Ss]copes: //p') || scopes=
-  [[ ",${scopes// /}," == *,public_repo,* ]] || die "that token lacks the public_repo scope (it has: ${scopes:-none})"
+  # komac needs workflow too: syncing the fork brings in winget-pkgs' workflows.
+  for scope in public_repo workflow; do
+    [[ ",${scopes// /}," == *",$scope,"* ]] || die "that token lacks the $scope scope (it has: ${scopes:-none})"
+  done
   printf '%s' "$token" | gh secret set WINGET_TOKEN -R "$repo" --env "$env"
   say "   saved WINGET_TOKEN in the $env environment on $repo"
 fi
 
 say ""
-say "5. COPILOT_TOKEN: a fine-grained token that can make Copilot requests"
+say "5. SCOOP_BUCKET_TOKEN: a fine-grained token that can push to $bucket"
+if wanted SCOOP_BUCKET_TOKEN; then
+  say "   The page opens with the name, owner, expiry, and Contents: write filled in."
+  say "   Under Repository access, choose \"Only select repositories\" and pick"
+  say "   $bucket, then Generate token and copy it."
+  open_url "https://github.com/settings/personal-access-tokens/new?name=claudes+scoop-bucket+$today&description=Release+workflow+pushes+the+claudes+manifest+to+$bucket&target_name=uvw&expires_in=366&contents=write"
+  read_token "Scoop bucket"
+  push=$(GH_TOKEN=$token gh api "repos/$bucket" -q .permissions.push 2>/dev/null) || push=
+  [[ $push == true ]] || die "that token cannot push to $bucket; check its repository access and Contents permission"
+  printf '%s' "$token" | gh secret set SCOOP_BUCKET_TOKEN -R "$repo" --env "$env"
+  say "   saved SCOOP_BUCKET_TOKEN in the $env environment on $repo"
+fi
+
+say ""
+say "6. COPILOT_TOKEN: a fine-grained token that can make Copilot requests"
 if wanted COPILOT_TOKEN; then
   say "   The page opens with the name, owner, expiry, and the account permission"
   say "   Copilot Requests filled in. It needs no repository access. Generate the"

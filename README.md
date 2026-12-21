@@ -134,6 +134,8 @@ you name.
 
 ## Install
 
+claudes is an unofficial tool, not made by or affiliated with Anthropic.
+
 claudes needs Claude Code with `claude agents` on `PATH`. `claudes doctor` names
 the Claude Code versions claudes was tested with, and says whether yours works.
 
@@ -156,6 +158,13 @@ release later. With Homebrew on macOS or Linux, or with Go:
 ```bash
 brew install uvw/tap/claudes
 go install github.com/uvw/claudes/cmd/claudes@latest
+```
+
+With [Scoop](https://scoop.sh) on Windows:
+
+```powershell
+scoop bucket add uvw https://github.com/uvw/scoop-bucket
+scoop install uvw/claudes
 ```
 
 [Installing claudes](https://github.com/uvw/claudes/blob/main/docs/install.md)

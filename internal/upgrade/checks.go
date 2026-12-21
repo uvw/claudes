@@ -11,6 +11,15 @@ import (
 
 var releaseTag = regexp.MustCompile(`^v?\d+\.\d+\.\d+$`)
 
+// scoopApp matches where Scoop keeps claudes under any root the user picked:
+// "current" is a junction to the version's directory.
+var scoopApp = regexp.MustCompile(`/apps/claudes/(current|\d+\.\d+\.\d+)/claudes\.exe$`)
+
+// wingetApp matches winget's package directory, named for the package and its
+// source, under any root: each scope has its own, and settings can move both.
+// It also matches winget's link to claudes, for when it does not resolve.
+var wingetApp = regexp.MustCompile(`/uvw\.claudes_[^/]+/claudes\.exe$|/winget/links/claudes\.exe$`)
+
 // Tag is the tag of the release a user names, such as v0.2.0 for 0.2.0, and
 // whether it names one at all.
 func Tag(release string) (string, bool) {
@@ -29,8 +38,10 @@ func ManagedBy(exe string) string {
 	// Homebrew links its binaries from the Cellar, on macOS and Linux alike.
 	case strings.Contains(path, "/cellar/"):
 		return "Homebrew. Upgrade it with:\n  brew upgrade claudes"
-	case strings.Contains(path, "/microsoft/winget/"):
+	case wingetApp.MatchString(path):
 		return "winget. Upgrade it with:\n  winget upgrade uvw.claudes"
+	case scoopApp.MatchString(path):
+		return "Scoop. Upgrade it with:\n  scoop update claudes"
 	}
 	return ""
 }

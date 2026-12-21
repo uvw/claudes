@@ -26,8 +26,8 @@ release's checksums.txt, and put it in place of this claudes. With the GitHub
 CLI signed in, it also checks the archive's build provenance, as the install
 scripts do.
 
-A claudes installed with Homebrew, winget, or go install is upgraded the same
-way it was installed, so claudes upgrade prints that command instead.
+A claudes installed with Homebrew, winget, Scoop, or go install is upgraded the
+same way it was installed, so claudes upgrade prints that command instead.
 
 --check only says whether a newer release is out. --to installs the release it
 names instead, such as v0.2.0, an older one too.`,

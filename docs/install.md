@@ -53,20 +53,29 @@ blocked by Gatekeeper on macOS until you run
 `xattr -d com.apple.quarantine claudes`; the install script and `gh` are not.
 [Security](security.md) explains how to check a download's provenance.
 
-## Homebrew and winget
+## Homebrew, Scoop, and winget
 
-With Homebrew, on macOS or Linux, or winget on Windows:
+With Homebrew, on macOS or Linux:
 
 ```bash
 brew install uvw/tap/claudes
 ```
+
+With [Scoop](https://scoop.sh), on Windows:
+
+```powershell
+scoop bucket add uvw https://github.com/uvw/scoop-bucket
+scoop install uvw/claudes
+```
+
+With winget, on Windows:
 
 ```powershell
 winget install uvw.claudes
 ```
 
 winget does not list claudes yet, since Microsoft reviews a package's first
-version by hand. Until it does, use the install script.
+version by hand. Until it does, use Scoop or the install script.
 
 ## With Go
 
@@ -84,15 +93,16 @@ To upgrade a release you installed, run `claudes upgrade`. It downloads the
 latest release for your computer, checks it as the install script does, and puts
 it in place of the running binary. `claudes upgrade --check` only says whether a
 newer release is out, and `--to v0.1.0` installs a given release, older ones
-included. A claudes installed with Homebrew, winget, or `go install` prints the
-command that upgrades it instead.
+included. A claudes installed with Homebrew, winget, Scoop, or `go install`
+prints the command that upgrades it instead.
 
 Then run `claudes doctor`.
 
 ## Uninstalling
 
-1. Remove the binary: `brew uninstall claudes`, `winget uninstall uvw.claudes`,
-   or delete `claudes` from where the install script or `go install` put it.
+1. Remove the binary: `brew uninstall claudes`, `scoop uninstall claudes`,
+   `winget uninstall uvw.claudes`, or delete `claudes` from where the install
+   script or `go install` put it.
 2. Remove the agent skill: delete `~/.claude/skills/claudes`, or the `claudes`
    directory under the `--dir` you gave. A copy added with
    `npx skills add uvw/claudes` goes with `npx skills remove claudes`.
