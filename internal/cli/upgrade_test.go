@@ -137,9 +137,10 @@ func TestUpgradeLeavesPackageManagersAndSourceBuildsAlone(t *testing.T) {
 	h.installed(t, "0.1.0")
 	h.release(t, "0.2.0", []byte("new"))
 	for exe, want := range map[string]string{
-		"/opt/homebrew/Cellar/claudes/0.1.0/bin/claudes":                    "brew upgrade claudes",
-		`C:\Users\me\AppData\Local\Microsoft\WinGet\Packages\uvw.claudes\x`: "winget upgrade uvw.claudes",
-		`C:\Users\me\scoop\apps\claudes\current\claudes.exe`:                "scoop update claudes",
+		"/opt/homebrew/Cellar/claudes/0.1.0/bin/claudes":                                                                    "brew upgrade claudes",
+		`C:\Users\me\AppData\Local\Microsoft\WinGet\Packages\uvw.claudes_Microsoft.Winget.Source_8wekyb3d8bbwe\claudes.exe`: "winget upgrade uvw.claudes",
+		`C:\Program Files\WinGet\Packages\uvw.claudes_Microsoft.Winget.Source_8wekyb3d8bbwe\claudes.exe`:                    "winget upgrade uvw.claudes",
+		`C:\Users\me\scoop\apps\claudes\current\claudes.exe`:                                                                "scoop update claudes",
 	} {
 		h.app.Executable = func() (string, error) { return exe, nil }
 		h.out.Reset()
