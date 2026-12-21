@@ -131,6 +131,7 @@ npm ci --prefix tools --ignore-scripts
 tools/node_modules/.bin/prettier --check .
 tools/node_modules/.bin/markdownlint-cli2
 bash .github/workflows/hack/release-notes.sh test
+bash .github/workflows/hack/changes.sh test
 ```
 
 Both `go mod tidy -diff` commands and `gofmt -l` must print nothing. The quotes
@@ -157,7 +158,8 @@ checked each week:
    the workflows, each written once per workflow. The weekly Tool pins workflow
    (`.github/workflows/tool-pins.yaml`) keeps an issue labeled `tool-pins` open
    while any of them is behind its latest release, and opens one when the check
-   itself fails. A pull request that changes `.github/` gets a dry run of it.
+   itself fails. A pull request that changes `.github/workflows/` gets a dry run
+   of it.
 
 Node, the Go toolchain, and the demo's VHS image are raised by hand instead,
 since no weekly check fits them:
@@ -198,12 +200,25 @@ and the notices, the Markdown checks, zizmor, and gitleaks on Linux. Each
 platform also builds and runs the release binary
 (`.github/workflows/hack/smoke.sh`) and installs it with its install script.
 macOS does that inside its Go job, on Intel; `.github/workflows/ci.yaml` says
-why. The "CI (all green)" job is the one required check, and a finding from
-zizmor or gitleaks fails it. The weekly Security workflow
-(`.github/workflows/security.yaml`) runs CodeQL, and runs zizmor and govulncheck
-again for what arrives between pushes. The weekly Fuzz workflow fuzzes the
-targets [Tests](#tests) lists. Workflow steps longer than a few lines live in
-`.github/workflows/hack/`, so they run the same way locally.
+why. A finding from zizmor or gitleaks fails CI.
+
+A pull request needs two checks to merge: "CI (all green)", which fails unless
+every job CI needed passed, and "Pull request title", a workflow of its own
+(`.github/workflows/pr-title.yaml`), so editing the title or the description
+never restarts CI.
+
+CI skips the Go, release build, and golangci-lint jobs when no file a change
+touches can affect them, as in a change to these docs. The list of such files is
+at the top of `.github/workflows/hack/changes.sh`, and any file not on it runs
+every job. When you make a test, a build, or a check read another file, make
+sure the list doesn't match it; `changes.sh test` checks the script, and CI runs
+it. A release, and the release pull request, run every job.
+
+The weekly Security workflow (`.github/workflows/security.yaml`) runs CodeQL,
+and runs zizmor and govulncheck again for what arrives between pushes. The
+weekly Fuzz workflow fuzzes the targets [Tests](#tests) lists. Workflow steps
+longer than a few lines live in `.github/workflows/hack/`, so they run the same
+way locally.
 
 ## Tests
 
@@ -270,7 +285,7 @@ With write access to the repository:
 
 1. Branch from `main`: `git switch -c fix/short-name`.
 2. Open the pull request with `gh pr create --fill`, then turn on auto-merge
-   with `gh pr merge --squash --auto`. It merges once "CI (all green)" passes.
+   with `gh pr merge --squash --auto`. It merges once both required checks pass.
 3. Dependabot opens grouped pull requests weekly, and
    [releasing.md](releasing.md#how-a-release-happens) says how their titles pass
    the check. Read the changelog of anything that changes behavior before you
@@ -286,7 +301,7 @@ Without write access, work from a fork:
 3. On your first pull request, CI waits until a maintainer approves its runs.
    Later ones run on every push. Runs from a fork get a read-only token and none
    of the repository's secrets.
-4. A maintainer merges it once "CI (all green)" passes. You cannot turn on
+4. A maintainer merges it once both required checks pass. You cannot turn on
    auto-merge yourself.
 
 ## Releases

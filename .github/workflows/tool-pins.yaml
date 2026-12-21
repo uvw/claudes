@@ -10,7 +10,7 @@ on:
     - cron: "29 8 * * 1"
   workflow_dispatch:
   pull_request:
-    paths: [".github/**"]
+    paths: [".github/workflows/**"]
 
 permissions:
   contents: read
