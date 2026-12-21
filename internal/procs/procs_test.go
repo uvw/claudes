@@ -23,12 +23,14 @@ func TestMain(m *testing.M) {
 	switch os.Getenv(helperEnv) {
 	case "breakable":
 		// A session that saves its state on Ctrl-Break, which Go reports as
-		// os.Interrupt, then exits.
+		// os.Interrupt, then exits. Saving takes a while, as Claude Code's
+		// does, so a session killed right after Ctrl-Break leaves no marker.
 		stop := make(chan os.Signal, 1)
 		ossignal.Notify(stop, os.Interrupt)
 		fmt.Println(os.Getpid())
 		select {
 		case <-stop:
+			time.Sleep(500 * time.Millisecond)
 			os.WriteFile(os.Getenv("CLAUDES_PROCS_MARKER"), []byte("stopped"), 0o644)
 		case <-time.After(30 * time.Second):
 		}
