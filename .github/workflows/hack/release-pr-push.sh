@@ -9,9 +9,8 @@
 # but docs/changelog.md and the notes for the branch's version, and checks the
 # notes again, so a job that went wrong cannot write anywhere else.
 #
-# With RELEASE_PLEASE_TOKEN as TOKEN, the push starts CI like any other. With
-# the workflow's own token it starts none, and the pull request's checks wait
-# for a maintainer's approval (docs/releasing.md).
+# TOKEN is RELEASE_PLEASE_TOKEN, so the push starts CI like any other. A push
+# with the workflow's own token would start none.
 #
 # Usage: .github/workflows/hack/release-pr-push.sh [--dry-run] DIR...
 # Env: GITHUB_REPOSITORY, GH_TOKEN (read-only, for gh), and unless --dry-run,

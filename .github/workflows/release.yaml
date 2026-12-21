@@ -1,7 +1,13 @@
 name: Release
 
 # release-please calls this once its release pull request merges and the draft
-# release and tag exist. Running it by hand (re)publishes an existing tag.
+# release and tag exist. Running it by hand (re)publishes an existing tag, or
+# does a dry run, which builds and tests every archive and stops there.
+#
+# The owner approves each release once, in the approve job, after every archive
+# passed its tests. Every job that attests, publishes, or reads a release secret
+# needs that job, directly or through another, so a dry run, which skips it,
+# skips them all.
 on:
   workflow_call:
     inputs:
@@ -19,14 +25,21 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: An existing tag to release, such as v0.1.0.
-        required: true
+        description: An existing tag to release, such as v0.1.0. A dry run can leave it empty to build the chosen branch.
         type: string
+      dry-run:
+        description: Build and test every archive, but publish nothing and ask for no approval.
+        type: boolean
+        default: false
 
 permissions: {}
 
+# A dry run gets a group of its own, since a run that joins a group cancels the
+# one pending there, which could be a release. GitHub ignores case in group
+# names, and ci.yaml's group in this run is Release-<run id>, so this one must
+# not be release-<run id>.
 concurrency:
-  group: release-${{ inputs.tag }}
+  group: ${{ inputs.dry-run && format('release-dry-{0}', github.run_id) || format('release-{0}', inputs.tag) }}
   cancel-in-progress: false
 
 env:
@@ -43,6 +56,7 @@ jobs:
     # cannot slip an unchecked commit into the build.
     outputs:
       sha: ${{ steps.check.outputs.sha }}
+      tag: ${{ steps.check.outputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -53,13 +67,22 @@ jobs:
         id: check
         env:
           TAG: ${{ inputs.tag }}
-        # Prereleases are refused: publish marks the release as latest.
+          DRY_RUN: ${{ inputs.dry-run }}
+        # Prereleases are refused: publish marks the release as latest. A dry
+        # run without a tag builds the branch it runs on as v0.0.0, a tag only
+        # its build job makes.
         run: |
+          if [[ -z "$TAG" ]]; then
+            [[ "$DRY_RUN" == true ]] ||
+              { echo "::error::Only a dry run can go without a tag"; exit 1; }
+            { echo "sha=$(git rev-parse HEAD)"; echo "tag=v0.0.0"; } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
             { echo "::error::$TAG is not a vMAJOR.MINOR.PATCH tag"; exit 1; }
           git merge-base --is-ancestor "refs/tags/$TAG" origin/main ||
             { echo "::error::$TAG is not on main"; exit 1; }
-          echo "sha=$(git rev-parse "refs/tags/$TAG^{commit}")" >> "$GITHUB_OUTPUT"
+          { echo "sha=$(git rev-parse "refs/tags/$TAG^{commit}")"; echo "tag=$TAG"; } >> "$GITHUB_OUTPUT"
 
   ci:
     name: CI
@@ -102,7 +125,17 @@ jobs:
         env:
           SYFT: ${{ steps.syft.outputs.cmd }}
         run: dirname "$SYFT" >> "$GITHUB_PATH"
+      # goreleaser builds only a tagged commit, and the install scripts take
+      # only an X.Y.Z version, which rules out its snapshot names.
+      - name: Tag the dry run's commit, in this checkout only
+        if: inputs.tag == ''
+        env:
+          TAG: ${{ needs.eligibility.outputs.tag }}
+        run: git tag "$TAG"
       - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+        env:
+          # The commit can carry a second tag.
+          GORELEASER_CURRENT_TAG: ${{ needs.eligibility.outputs.tag }}
         with:
           version: ${{ env.GORELEASER_VERSION }}
           args: release --clean --skip=publish
@@ -160,7 +193,7 @@ jobs:
       - name: Run the archive this platform downloads
         shell: bash
         env:
-          TAG: ${{ inputs.tag }}
+          TAG: ${{ needs.eligibility.outputs.tag }}
           ARCHIVE: ${{ matrix.archive }}
         run: |
           if [[ $RUNNER_OS == Windows ]]; then
@@ -171,18 +204,37 @@ jobs:
       - name: Install it with the install script
         if: runner.os != 'Windows'
         env:
-          TAG: ${{ inputs.tag }}
+          TAG: ${{ needs.eligibility.outputs.tag }}
         run: bash .github/workflows/hack/install-test.sh --release dist "$TAG"
       - name: Install it with the install script
         if: runner.os == 'Windows'
         shell: pwsh
         env:
-          TAG: ${{ inputs.tag }}
+          TAG: ${{ needs.eligibility.outputs.tag }}
         run: .github/workflows/hack/install-test.ps1 -Release dist -Version $env:TAG
+
+  # The one approval a release asks for. GitHub asks for a review of each job
+  # that reaches an environment with reviewers, so the reviewer sits on this
+  # job's environment alone. It comes after the smoke tests, so the owner
+  # approves archives that passed, and before the attestation, which is public
+  # and permanent.
+  approve:
+    name: Approve
+    needs: [eligibility, smoke]
+    if: ${{ !inputs.dry-run }}
+    environment: release-approval
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - run: echo "Approved $TAG at $SHA."
+        env:
+          TAG: ${{ inputs.tag }}
+          SHA: ${{ needs.eligibility.outputs.sha }}
 
   attest:
     name: Attest provenance
-    needs: [build, smoke]
+    needs: approve
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
@@ -203,7 +255,7 @@ jobs:
 
   # Runs last, so an immutable release is only ever published complete, with
   # every asset already attested.
-  # The release environment admits only main and v* tags (docs/releasing.md),
+  # The release environment admits only main (docs/releasing.md),
   # so a dispatch from another branch cannot publish or read the package
   # managers' tokens. It holds those tokens as its own secrets.
   publish:
