@@ -46,7 +46,7 @@ and approving the release once its archives pass their tests.
    7. **Publish:** uploads the assets to the draft, puts the release notes above
       the changelog list when there are any, checks the tag again, and publishes
       it.
-   8. **Homebrew** and **winget:** update the
+   8. **Homebrew**, **winget**, and **Scoop:** update the
       [package managers](#package-managers).
 
 Publishing comes last, so a release is never out without its provenance.
@@ -197,8 +197,8 @@ curl -fsSL https://github.com/uvw/claudes/releases/latest/download/install.sh |
 
 ## Package managers
 
-Once a release is published, two jobs in the release workflow update the package
-managers. Each is skipped with a notice when its secret is missing.
+Once a release is published, three jobs in the release workflow update the
+package managers. Each is skipped with a notice when its secret is missing.
 
 1. **Homebrew:** `.github/workflows/hack/homebrew.sh` writes
    `Formula/claudes.rb` from `checksums.txt`, for macOS and Linux on Intel and
@@ -212,17 +212,25 @@ managers. Each is skipped with a notice when its secret is missing.
    `public_repo` and `workflow`: a fine-grained one cannot open pull requests on
    another owner's public repository, and without `workflow` komac cannot sync
    the fork after winget-pkgs changes its own workflows.
+3. **Scoop:** `.github/workflows/hack/scoop.sh` writes `bucket/claudes.json`
+   from `checksums.txt`, for Windows on Intel and ARM, and pushes it to
+   [uvw/scoop-bucket](https://github.com/uvw/scoop-bucket) with
+   `SCOOP_BUCKET_TOKEN`, a fine-grained token that can write only that
+   repository's contents. It pushes nothing when the bucket already has that
+   manifest. Without the token it prints the manifest, so you can check one by
+   hand: `bash .github/workflows/hack/scoop.sh vX.Y.Z checksums.txt`.
 
 The weekly Tool pins workflow opens an issue when komac, goreleaser, or syft has
 a release newer than its pin ([contributing.md](contributing.md#checks)).
 
-`hack/release-tokens.sh` sets both up: it creates the tap and the fork if they
-are missing, opens each token's page with its fields filled in, checks the token
-you paste, and saves it as a secret of the `release` environment
-([Repository settings](#repository-settings)). When a token expires, run it
-again with the secret's name, such as `hack/release-tokens.sh WINGET_TOKEN`.
-Each token's name ends in the day it was made, since GitHub refuses a name
-another of your tokens has. Revoke the old token once the new secret is saved.
+`hack/release-tokens.sh` sets all three up: it creates the tap, the bucket, and
+the fork if they are missing, opens each token's page with its fields filled in,
+checks the token you paste, and saves it as a secret of the `release`
+environment ([Repository settings](#repository-settings)). When a token expires,
+run it again with the secret's name, such as
+`hack/release-tokens.sh WINGET_TOKEN`. Each token's name ends in the day it was
+made, since GitHub refuses a name another of your tokens has. Revoke the old
+token once the new secret is saved.
 
 komac adds versions only to a package winget already has, so the first version
 of `uvw.claudes` is submitted by hand, on any machine with komac:
@@ -345,7 +353,7 @@ moving or recreating the repository.
    branch. Tags are left out, since a workflow run on a tag uses the workflow
    files of that tag, and older ones publish without an approval. Every job that
    reads a release token runs in it: the release-please job and the changelog
-   push in `release-please.yaml`, and publish, Homebrew, and winget in
+   push in `release-please.yaml`, and publish, Homebrew, winget, and Scoop in
    `release.yaml`. A workflow dispatched from any other branch cannot publish or
    read the tokens.
 
@@ -357,13 +365,13 @@ moving or recreating the repository.
      -f name=main -f type=branch
    ```
 
-   `RELEASE_PLEASE_TOKEN`, `HOMEBREW_TAP_TOKEN`, `WINGET_TOKEN`, and
-   `COPILOT_TOKEN` are secrets of this environment, not of the repository.
-   `RELEASE_PLEASE_TOKEN` is a fine-grained token for this repository with
-   contents and pull requests read and write. With it, release-please opens and
-   updates the release pull request as you, so its checks start without
-   approval. `hack/release-tokens.sh` sets all four, skipping any already set;
-   name a secret to renew it, such as
+   `RELEASE_PLEASE_TOKEN`, `HOMEBREW_TAP_TOKEN`, `WINGET_TOKEN`,
+   `SCOOP_BUCKET_TOKEN`, and `COPILOT_TOKEN` are secrets of this environment,
+   not of the repository. `RELEASE_PLEASE_TOKEN` is a fine-grained token for
+   this repository with contents and pull requests read and write. With it,
+   release-please opens and updates the release pull request as you, so its
+   checks start without approval. `hack/release-tokens.sh` sets all five,
+   skipping any already set; name a secret to renew it, such as
    `hack/release-tokens.sh RELEASE_PLEASE_TOKEN`. Each token lasts a year.
 
 6. **The `release-approval` environment:** it asks you to approve each release,
