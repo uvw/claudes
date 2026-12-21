@@ -20,7 +20,7 @@ jobs:
     # RELEASE_PLEASE_TOKEN is a secret of the release environment, which admits
     # only main and v* tags.
     environment: release
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: write
@@ -30,7 +30,7 @@ jobs:
       tag: ${{ steps.release.outputs.tag_name }}
     steps:
       - id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         with:
           # A pull request opened with GITHUB_TOKEN starts no workflows, so its
           # required check would never run. RELEASE_PLEASE_TOKEN is a
@@ -48,7 +48,7 @@ jobs:
     name: Format the changelog
     needs: release-please
     if: needs.release-please.outputs.created != 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -95,7 +95,7 @@ jobs:
     # COPILOT_TOKEN is a secret of the release environment.
     environment: release
     continue-on-error: true
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
       contents: read
@@ -160,7 +160,7 @@ jobs:
       (needs.format-changelog.outputs.changed == 'true' ||
       needs.release-notes.outputs.written == 'true')
     environment: release
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: write
