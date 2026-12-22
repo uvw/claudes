@@ -16,7 +16,7 @@
 	})();
 </script>
 		<link rel="stylesheet" href="/claudes/_astro/print.C9eyqPGL.css" media="print">
-	<link rel="stylesheet" href="/claudes/_astro/index.C5zZ2voj.css">
+	<link rel="stylesheet" href="/claudes/_astro/index.BXQRrxng.css">
 <style>.wordmark[data-astro-cid-qisgtjgl]{overflow:visible}path[data-astro-cid-qisgtjgl]{fill:none;stroke:currentColor;stroke-width:var(--thin,1px)}
 </style><script type="module" src="/claudes/_astro/page.DAczVPFL.js"></script></head>
 	<body data-astro-cid-g5ptsecz>
@@ -109,7 +109,7 @@
 </button>
 		<script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script>
 		<sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true">
-			<div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="1cwyude" data-astro-cid-ipdry5cl="true">
+			<div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="03qn8xt" data-astro-cid-ipdry5cl="true">
 	<script aria-hidden="true">
 		(() => {
 			try {
@@ -138,7 +138,7 @@
 	<ul class="top-level" data-astro-cid-rmhv4bp6>
 	<li data-astro-cid-rmhv4bp6>
 		<a href="/claudes/install/" class="large" data-astro-cid-rmhv4bp6>
-				<span data-astro-cid-rmhv4bp6>Installing claudes</span>
+				<span data-astro-cid-rmhv4bp6>Installation</span>
 				
 			</a>
 	</li><li data-astro-cid-rmhv4bp6>
@@ -148,7 +148,7 @@
 			</a>
 	</li><li data-astro-cid-rmhv4bp6>
 		<a href="/claudes/guide/" aria-current="page" class="large" data-astro-cid-rmhv4bp6>
-				<span data-astro-cid-rmhv4bp6>Using claudes</span>
+				<span data-astro-cid-rmhv4bp6>Guide</span>
 				
 			</a>
 	</li><li data-astro-cid-rmhv4bp6>
@@ -435,7 +435,7 @@ runs <code dir="auto">claude agents</code> with those arguments. So a mistyped c
 <code dir="auto">claudes lst</code>, opens agent view rather than failing. <code dir="auto">claudes <span class="whole">--</span> ARGS</code> always
 passes through, even when ARGS starts with a claudes command name, so a script
 stays correct if claudes adds a command of the same name. In PowerShell with
-<code dir="auto">claudes init</code> loaded, quote it as <code dir="auto">claudes <span class="whole">'--'</span> ARGS</code>: a PowerShell function
+<code dir="auto">claudes init</code> loaded, quote it as <code dir="auto">claudes '--' ARGS</code>: a PowerShell function
 never receives a bare <code dir="auto"><span class="whole">--</span></code>. <code dir="auto">claudes COMMAND <span class="whole">--help</span></code> describes each command and
 its flags.</p>
 <p>Some commands answer to a second name: <code dir="auto">list</code> for <code dir="auto">ls</code>, <code dir="auto">respawn</code> for <code dir="auto">restart</code>,
@@ -660,7 +660,7 @@ a name picks the newest session that has it.</p>
 <p>claudes is built to restart and stop sessions without losing work:</p>
 <ol>
 <li><strong>Pins protect sessions.</strong> Pins are agent view's own (Ctrl+T, stored in
-<code dir="auto">~/.claude/jobs/pins.json</code>). Bulk <code dir="auto">restart</code>, <code dir="auto">pause</code>, and <code dir="auto">gc</code> skip pinned
+<code dir="auto">~/<wbr>.claude/<wbr>jobs/<wbr>pins.json</code>). Bulk <code dir="auto">restart</code>, <code dir="auto">pause</code>, and <code dir="auto">gc</code> skip pinned
 sessions; add <code dir="auto"><span class="whole">--pinned</span></code> to take them all. Named sessions replace the bulk
 selection, so to include one pinned session, name it and every other session
 you want.</li>
@@ -717,7 +717,7 @@ until it is seen running, so <code dir="auto">claudes resume</code> prints its c
 <code dir="auto">claudes resume <span class="whole">--forget</span> NAME</code> drops it.</p>
 <svg class="doc-object" viewBox="-2 -2 124 124" width="124" height="124" aria-hidden="true"><path class="straight" d="M0 4.5h4.91M4.8 4.5h4.64M9.6 4.5h4.38M14.4 4.5h4.12M19.2 4.5h3.86M24 4.5h3.6M28.8 4.5h3.34M33.6 4.5h3.09M38.4 4.5h2.84M43.2 4.5h2.59M48 4.5h2.34M52.8 4.5h2.09M57.6 4.5h1.85M62.4 4.5h1.61M67.2 4.5h1.37M72 4.5h1.14M76.8 4.5h0.91M0 13.5h7.55M7.6 13.5h4.49M12.4 13.5h4.23M17.2 13.5h3.97M22 13.5h3.71M26.8 13.5h3.45M31.6 13.5h3.2M36.4 13.5h2.94M41.2 13.5h2.69M46 13.5h2.44M50.8 13.5h2.19M55.6 13.5h1.95M60.4 13.5h1.71M65.2 13.5h1.47M70 13.5h1.23M74.8 13.5h1M0 31.5h8.31M8.4 31.5h4.44M13.2 31.5h4.18M18 31.5h3.92M22.8 31.5h3.67M27.6 31.5h3.41M32.4 31.5h3.15M37.2 31.5h2.9M42 31.5h2.65M46.8 31.5h2.4M51.6 31.5h2.15M56.4 31.5h1.91M61.2 31.5h1.67M66 31.5h1.43M70.8 31.5h1.19M75.6 31.5h0.96M0 40.5h6.42M6.4 40.5h4.55M11.2 40.5h4.29M16 40.5h4.03M20.8 40.5h3.77M25.6 40.5h3.52M30.4 40.5h3.26M35.2 40.5h3.01M40 40.5h2.75M44.8 40.5h2.5M49.6 40.5h2.26M54.4 40.5h2.01M59.2 40.5h1.77M64 40.5h1.53M68.8 40.5h1.29M73.6 40.5h1.06M0 49.5h9.06M9.2 49.5h4.4M14 49.5h4.14M18.8 49.5h3.88M23.6 49.5h3.62M28.4 49.5h3.37M33.2 49.5h3.11M38 49.5h2.86M42.8 49.5h2.61M47.6 49.5h2.36M52.4 49.5h2.11M57.2 49.5h1.87M62 49.5h1.63M66.8 49.5h1.39M71.6 49.5h1.16M76.4 49.5h0.93M0 58.5h7.17M7.2 58.5h4.51M12 58.5h4.25M16.8 58.5h3.99M21.6 58.5h3.73M26.4 58.5h3.47M31.2 58.5h3.22M36 58.5h2.96M40.8 58.5h2.71M45.6 58.5h2.46M50.4 58.5h2.21M55.2 58.5h1.97M60 58.5h1.73M64.8 58.5h1.49M69.6 58.5h1.25M74.4 58.5h1.02M0 67.5h5.28M5.2 67.5h4.62M10 67.5h4.36M14.8 67.5h4.1M19.6 67.5h3.84M24.4 67.5h3.58M29.2 67.5h3.32M34 67.5h3.07M38.8 67.5h2.82M43.6 67.5h2.57M48.4 67.5h2.32M53.2 67.5h2.07M58 67.5h1.83M62.8 67.5h1.59M67.6 67.5h1.35M72.4 67.5h1.12M0 85.5h6.04M6 85.5h4.58M10.8 85.5h4.31M15.6 85.5h4.05M20.4 85.5h3.79M25.2 85.5h3.54M30 85.5h3.28M34.8 85.5h3.03M39.6 85.5h2.77M44.4 85.5h2.52M49.2 85.5h2.28M54 85.5h2.03M58.8 85.5h1.79M63.6 85.5h1.55M68.4 85.5h1.31M73.2 85.5h1.08M0 94.5h8.69M8.8 94.5h4.42M13.6 94.5h4.16M18.4 94.5h3.9M23.2 94.5h3.64M28 94.5h3.39M32.8 94.5h3.13M37.6 94.5h2.88M42.4 94.5h2.63M47.2 94.5h2.38M52 94.5h2.13M56.8 94.5h1.89M61.6 94.5h1.65M66.4 94.5h1.41M71.2 94.5h1.18M76 94.5h0.95M0 103.5h6.8M6.8 103.5h4.53M11.6 103.5h4.27M16.4 103.5h4.01M21.2 103.5h3.75M26 103.5h3.49M30.8 103.5h3.24M35.6 103.5h2.98M40.4 103.5h2.73M45.2 103.5h2.48M50 103.5h2.24M54.8 103.5h1.99M59.6 103.5h1.75M64.4 103.5h1.51M69.2 103.5h1.27M74 103.5h1.04M0 112.5h4.91M4.8 112.5h4.64M9.6 112.5h4.38M14.4 112.5h4.12M19.2 112.5h3.86M24 112.5h3.6M28.8 112.5h3.34M33.6 112.5h3.09M38.4 112.5h2.84M43.2 112.5h2.59M48 112.5h2.34M52.8 112.5h2.09M57.6 112.5h1.85M62.4 112.5h1.61M67.2 112.5h1.37M72 112.5h1.14M76.8 112.5h0.91"/><path class="straight" d="M0 22.5H120M0 76.5H120"/></svg><div class="sl-heading-wrapper level-h2"><h2 id="past-sessions">Past sessions</h2><a class="sl-anchor-link" href="#past-sessions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Past sessions”</span></a></div>
 <p><code dir="auto">claudes session</code> reads the transcripts Claude Code keeps under
-<code dir="auto">~/.claude/projects</code>, so it finds every session, not only those agent view
+<code dir="auto">~/<wbr>.claude/<wbr>projects</code>, so it finds every session, not only those agent view
 lists. <code dir="auto">claudes s</code> and <code dir="auto">claudes sessions</code> are short for it. <code dir="auto">session ls</code> takes
 <code dir="auto"><span class="whole">--in</span> PATH</code> (<code dir="auto"><span class="whole">-i</span></code>), or a path target such as <code dir="auto">.</code>, for sessions run in a
 directory and below it, and <code dir="auto"><span class="whole">--since</span> 7d</code> (<code dir="auto"><span class="whole">-l</span></code>, for "last") for recent ones.
@@ -731,7 +731,7 @@ resuming it would start a copy; <code dir="auto"><span class="whole">--bg</span>
 <a href="#searching-past-sessions">Searching past sessions</a>.</p>
 <p><code dir="auto">session ls</code> shows the space each session takes on disk: its transcript, its
 subagent transcripts and tool results, older copies <code dir="auto">session mv</code> left, and
-Claude Code's backups of the files it edited, under <code dir="auto"><span class="whole">~/.claude/file-history</span></code>.
+Claude Code's backups of the files it edited, under <code dir="auto">~/<wbr>.claude/<wbr>file-history</code>.
 Sizes count the bytes in each file, never follow a link, and read the same on
 every platform. <code dir="auto"><span class="whole">--sort</span> size</code> lists the biggest first, and <code dir="auto">session show</code> breaks
 one session's size down. <code dir="auto">session show</code> also reads the whole transcript to count
@@ -788,7 +788,7 @@ it.</p>
 <code dir="auto"><span class="whole">--confirm</span></code> asks y/N before it removes anything.</p>
 <p><code dir="auto"><span class="whole">--sidecars</span></code> keeps every session and trims its sidecar directory instead, which
 is often most of a big session (<code dir="auto">session du <span class="whole">--top</span> 10</code> shows how much). It takes
-the big command outputs Claude Code saved under <code dir="auto"><span class="whole">tool-results</span></code>. The transcript
+the big command outputs Claude Code saved under <code dir="auto">tool-results</code>. The transcript
 keeps a preview of each, so the session resumes with everything the model saw,
 but cannot read a saved output again. With <code dir="auto"><span class="whole">--older-than</span> 30d</code>, it also takes the
 subagent transcripts of sessions idle that long. Such a session still resumes,
@@ -870,7 +870,7 @@ moved itself, so such a session resumes from its new directory.</p>
 unpacks it on another machine, which can run another OS. Nothing in Claude Code
 does this: <code dir="auto"><span class="whole">--teleport</span></code> only pulls web sessions down, and <code dir="auto">/export</code> writes text,
 not a session you can resume.</p>
-<div class="expressive-code"><link rel="stylesheet" href="/claudes/_astro/ec.ypf76.css"><script type="module" src="/claudes/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">claudes </span><span style="--0:#D8DCDB;--1:#15181A">session</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">export</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">api-work</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">--handoff</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">claudes </span><span style="--0:#D8DCDB;--1:#15181A">session</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">import</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">api-work.claudes.zip</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">--resume</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="claudes session export api-work --handoffclaudes session import api-work.claudes.zip --resume"><div></div></button></div></figure></div>
+<div class="expressive-code"><link rel="stylesheet" href="/claudes/_astro/ec.ypf76.css"><script type="module" src="/claudes/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#8FB4D1;--1:#2A5375">claudes</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">session</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">export</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">api-work</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#C3A3D0;--1:#6B4379">--handoff</span></div></div><div class="ec-line"><div class="code"><span style="--0:#8FB4D1;--1:#2A5375">claudes</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">session</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">import</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">api-work.claudes.zip</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#C3A3D0;--1:#6B4379">--resume</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="claudes session export api-work --handoffclaudes session import api-work.claudes.zip --resume"><div></div></button></div></figure></div>
 <p>The archive holds the transcript, subagent transcripts, tool results, and file
 history, so <code dir="auto">/rewind</code> still works. <code dir="auto">manifest.json</code> records the session's
 directory, git repository, remote, branch, and <code dir="auto">git status</code>, plus the home
@@ -942,8 +942,8 @@ directory, and its name. <code dir="auto"><span class="whole">-o</span> json</co
 and the command that moved it. <code dir="auto">session restore ID</code> puts every file of that
 session back where it came from, so the session resumes as before. <code dir="auto"><span class="whole">--dry-run</span></code>
 lists the files it would put back, and <code dir="auto"><span class="whole">--confirm</span></code> asks first.</p>
-<p>One session's files come from four places, <code dir="auto">projects</code>, <code dir="auto"><span class="whole">file-history</span></code>,
-<code dir="auto"><span class="whole">session-env</span></code>, and <code dir="auto">debug</code>, and the macOS Trash keeps no record of where a file
+<p>One session's files come from four places, <code dir="auto">projects</code>, <code dir="auto">file-history</code>,
+<code dir="auto">session-env</code>, and <code dir="auto">debug</code>, and the macOS Trash keeps no record of where a file
 came from. So claudes records each file it moves to the trash, and where it
 went, in <code dir="auto">trashed.json</code>. <code dir="auto"><span class="whole">--purge</span></code> records nothing, since nothing is left to put
 back.</p>
@@ -1014,15 +1014,15 @@ sessions searched, as in <code dir="auto">session ls</code>.</li>
 <p>Search masks secrets in what it prints, in text and in <code dir="auto"><span class="whole">-o</span> json</code>: the session's
 name and every snippet. Each secret prints as <code dir="auto">[redacted]</code>:</p>
 <ol>
-<li>Provider keys, such as <code dir="auto"><span class="whole">sk-…</span></code>, <code dir="auto"><span class="whole">sk-ant-…</span></code>, <code dir="auto">ghp_…</code>, <code dir="auto">gho_…</code>, <code dir="auto">github_pat_…</code>,
-<code dir="auto"><span class="whole">xoxb-…</span></code>, <code dir="auto">AKIA…</code>, <code dir="auto">AIza…</code>, and <code dir="auto"><span class="whole">glpat-…</span></code>.</li>
+<li>Provider keys, such as <code dir="auto">sk-…</code>, <code dir="auto">sk-ant-…</code>, <code dir="auto">ghp_…</code>, <code dir="auto">gho_…</code>, <code dir="auto">github_pat_…</code>,
+<code dir="auto">xoxb-…</code>, <code dir="auto">AKIA…</code>, <code dir="auto">AIza…</code>, and <code dir="auto">glpat-…</code>.</li>
 <li>The credential after <code dir="auto">Authorization: Bearer</code>, <code dir="auto">Basic</code>, or <code dir="auto">token</code>.</li>
 <li>The value of a name that ends in <code dir="auto">KEY</code>, <code dir="auto">TOKEN</code>, <code dir="auto">SECRET</code>, <code dir="auto">PASSWORD</code>, or
 <code dir="auto">PASSWD</code>, as in <code dir="auto">export GITHUB_TOKEN=…</code>, <code dir="auto"><span class="whole">--password=…</span></code>, or <code dir="auto">"api_key": "…"</code>.
-The name stays, so it prints <code dir="auto">GITHUB_TOKEN=[redacted]</code>. A value shorter than
+The name stays, so it prints <code dir="auto">GITHUB_<wbr>TOKEN=[redacted]</code>. A value shorter than
 six characters stays, and so does one that names a secret, such as
 <code dir="auto">$GITHUB_TOKEN</code> or <code dir="auto">&lt;token&gt;</code>.</li>
-<li>The user and password in a URL, as in <code dir="auto">https://user:pass@host</code>.</li>
+<li>The user and password in a URL, as in <code dir="auto">https://<wbr>user:pass@host</code>.</li>
 <li>The body of a private key block.</li>
 </ol>
 <p>Matching still reads the text as written, so a word inside a masked value finds
@@ -1032,7 +1032,7 @@ still prints. <code dir="auto"><span class="whole">--no-redact</span></code> pri
 <p>With Claude Code's agent teams on, a session can lead teammates that work in the
 same process. <code dir="auto">claude agents</code> lists only the lead; claudes shows the rest.
 <code dir="auto">claudes t</code> and <code dir="auto">claudes teams</code> are short for <code dir="auto">claudes team</code>.</p>
-<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="console"><code><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">$ claudes team ls</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">ID        TEAMMATES       TASKS                      DIR       LEAD</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">62d022d3  writer, tester  1/2 done, working: tester  ~/src/rev  teams-lead</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="$ claudes team lsID        TEAMMATES       TASKS                      DIR       LEAD62d022d3  writer, tester  1/2 done, working: tester  ~/src/rev  teams-lead"><div></div></button></div></figure></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="console"><code><div class="ec-line"><div class="code"><span style="--0:#8D9496;--1:#575E61">$</span><span style="--0:#D8DCDB;--0fw:bold;--1:#15181A;--1fw:bold"> </span><span style="--0:#8FB4D1;--0fw:bold;--1:#2A5375;--1fw:bold">claudes</span><span style="--0:#D8DCDB;--0fw:bold;--1:#15181A;--1fw:bold"> team ls</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">ID        TEAMMATES       TASKS                      DIR       LEAD</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">62d022d3  writer, tester  1/2 done, working: tester  ~/src/rev  teams-lead</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="claudes team ls"><div></div></button></div></figure></div>
 <ul>
 <li><code dir="auto">ls</code> marks a lead with its teammate count in the <code dir="auto">AGENTS</code> column, such as
 <code dir="auto">lead+2</code>, and <code dir="auto"><span class="whole">-o</span> json</code> lists them under <code dir="auto">teammates</code>.</li>
@@ -1055,14 +1055,14 @@ good. <code dir="auto"><span class="whole">--dry-run</span></code> shows them fi
 each one is on. Name a session, past or running, to list the servers of its
 directory, or pass <code dir="auto"><span class="whole">--in</span> DIR</code> (<code dir="auto"><span class="whole">-i</span></code>). With neither, it lists the current
 directory's.</p>
-<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="console"><code><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">$ claudes mcp ls api</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">MCP servers in ~/src/api:</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">NAME                SCOPE    STATE    KIND   PROFILES</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">browser             user     on       stdio  safe, web</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">plugin:docs:search  plugin   on       http   safe</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">repo-tool           project  pending  stdio  -</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">issue-tracker       user     off      http   web</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="$ claudes mcp ls apiMCP servers in ~/src/api:NAME                SCOPE    STATE    KIND   PROFILESbrowser             user     on       stdio  safe, webplugin:docs:search  plugin   on       http   saferepo-tool           project  pending  stdio  -issue-tracker       user     off      http   web"><div></div></button></div></figure></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="console"><code><div class="ec-line"><div class="code"><span style="--0:#8D9496;--1:#575E61">$</span><span style="--0:#D8DCDB;--0fw:bold;--1:#15181A;--1fw:bold"> </span><span style="--0:#8FB4D1;--0fw:bold;--1:#2A5375;--1fw:bold">claudes</span><span style="--0:#D8DCDB;--0fw:bold;--1:#15181A;--1fw:bold"> mcp ls api</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">MCP servers in ~/src/api:</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">NAME                SCOPE    STATE    KIND   PROFILES</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">browser             user     on       stdio  safe, web</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">plugin:docs:search  plugin   on       http   safe</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">repo-tool           project  pending  stdio  -</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">issue-tracker       user     off      http   web</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="claudes mcp ls api"><div></div></button></div></figure></div>
 <ol>
 <li><code dir="auto">SCOPE</code> says where the server comes from: <code dir="auto">user</code> is <code dir="auto">mcpServers</code> in
 <code dir="auto">~/.claude.json</code>, <code dir="auto">local</code> is that directory's entry there, <code dir="auto">project</code> is a
 <code dir="auto">.mcp.json</code> in the directory or one above it, <code dir="auto">plugin</code> is an enabled plugin,
-and <code dir="auto">managed</code> is an administrator's <code dir="auto"><span class="whole">managed-mcp.json</span></code>. When two scopes
+and <code dir="auto">managed</code> is an administrator's <code dir="auto">managed-mcp.json</code>. When two scopes
 define one name, claudes lists the one Claude Code uses: local, then project,
-then user, then plugin. A <code dir="auto"><span class="whole">managed-mcp.json</span></code> replaces all the others.</li>
+then user, then plugin. A <code dir="auto">managed-mcp.json</code> replaces all the others.</li>
 <li><code dir="auto">STATE</code> is <code dir="auto">on</code>, <code dir="auto">off</code> when <code dir="auto">/mcp</code> turned the server off in that directory,
 or <code dir="auto">pending</code> for a project server nobody has approved or rejected yet. Claude
 Code saves that answer in <code dir="auto">~/.claude.json</code> or a settings file, as
@@ -1083,7 +1083,7 @@ passed with <code dir="auto"><span class="whole">--mcp-config</span></code>, and
 <p>A profile names the servers that stay on for one kind of work. Profiles live
 under <code dir="auto">mcp.profiles</code> in <a href="/claudes/reference/#configuration">config.yaml</a>, and
 <code dir="auto">claudes config edit</code> changes them.</p>
-<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">mcp</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">profiles</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D8DCDB;--1:#15181A">safe</span><span style="--0:#D8DCDB;--1:#15181A">: [</span><span style="--0:#D8DCDB;--1:#15181A">browser</span><span style="--0:#D8DCDB;--1:#15181A">, </span><span style="--0:#D8DCDB;--1:#15181A">"plugin:docs:search"</span><span style="--0:#D8DCDB;--1:#15181A">]</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D8DCDB;--1:#15181A">web</span><span style="--0:#D8DCDB;--1:#15181A">: [</span><span style="--0:#D8DCDB;--1:#15181A">browser</span><span style="--0:#D8DCDB;--1:#15181A">, </span><span style="--0:#D8DCDB;--1:#15181A">issue-tracker</span><span style="--0:#D8DCDB;--1:#15181A">]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="mcp:  profiles:    safe: [browser, &quot;plugin:docs:search&quot;]    web: [browser, issue-tracker]"><div></div></button></div></figure></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#8FB4D1;--1:#2A5375">mcp</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#8FB4D1;--1:#2A5375">profiles</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#8FB4D1;--1:#2A5375">safe</span><span style="--0:#D8DCDB;--1:#15181A">: [</span><span style="--0:#9CC3A0;--1:#2F5F3D">browser</span><span style="--0:#D8DCDB;--1:#15181A">, </span><span style="--0:#9CC3A0;--1:#2F5F3D">"plugin:docs:search"</span><span style="--0:#D8DCDB;--1:#15181A">]</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#8FB4D1;--1:#2A5375">web</span><span style="--0:#D8DCDB;--1:#15181A">: [</span><span style="--0:#9CC3A0;--1:#2F5F3D">browser</span><span style="--0:#D8DCDB;--1:#15181A">, </span><span style="--0:#9CC3A0;--1:#2F5F3D">issue-tracker</span><span style="--0:#D8DCDB;--1:#15181A">]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="mcp:  profiles:    safe: [browser, &quot;plugin:docs:search&quot;]    web: [browser, issue-tracker]"><div></div></button></div></figure></div>
 <p><code dir="auto">claudes mcp profiles</code> lists them, and warns about a name that matches no server
 claudes can find: one of the current directory's, any directory's in
 <code dir="auto">~/.claude.json</code>, or an installed plugin's. <code dir="auto">claudes mcp ls <span class="whole">--profile</span> safe</code> adds
@@ -1098,10 +1098,10 @@ reply, tool call, and turn's end prints as one line as it happens, until Ctrl-C,
 and the session keeps running. <code dir="auto"><span class="whole">--tail</span> N</code> (<code dir="auto"><span class="whole">-t</span> N</code>) starts with the last N
 events, 10 by default with <code dir="auto"><span class="whole">-f</span></code>, or prints them and exits without <code dir="auto"><span class="whole">-f</span></code>. Both
 work for interactive and finished sessions too.</p>
-<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="console"><code><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">$ claudes logs -f api --tail 2</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">20:41:45 you    Run the tests.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">20:41:47 tool   Bash: go test ./...</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">20:41:58 claude All 214 tests pass.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">20:41:59 turn   done in 14s</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="$ claudes logs -f api --tail 220:41:45 you    Run the tests.20:41:47 tool   Bash: go test ./...20:41:58 claude All 214 tests pass.20:41:59 turn   done in 14s"><div></div></button></div></figure></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="console"><code><div class="ec-line"><div class="code"><span style="--0:#8D9496;--1:#575E61">$</span><span style="--0:#D8DCDB;--0fw:bold;--1:#15181A;--1fw:bold"> </span><span style="--0:#8FB4D1;--0fw:bold;--1:#2A5375;--1fw:bold">claudes</span><span style="--0:#D8DCDB;--0fw:bold;--1:#15181A;--1fw:bold"> logs </span><span style="--0:#C3A3D0;--0fw:bold;--1:#6B4379;--1fw:bold">-f</span><span style="--0:#D8DCDB;--0fw:bold;--1:#15181A;--1fw:bold"> api </span><span style="--0:#C3A3D0;--0fw:bold;--1:#6B4379;--1fw:bold">--tail</span><span style="--0:#D8DCDB;--0fw:bold;--1:#15181A;--1fw:bold"> 2</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">20:41:45 you    Run the tests.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">20:41:47 tool   Bash: go test ./...</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">20:41:58 claude All 214 tests pass.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">20:41:59 turn   done in 14s</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="claudes logs -f api --tail 2"><div></div></button></div></figure></div>
 <div class="sl-heading-wrapper level-h2"><h2 id="accounts">Accounts</h2><a class="sl-anchor-link" href="#accounts"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Accounts”</span></a></div>
 <p>claudes treats each Claude Code directory as an account. <code dir="auto">~/.claude</code>, or
-<code dir="auto">$CLAUDE_CONFIG_DIR</code> when it is set, is always one. People who run several
+<code dir="auto">$CLAUDE_<wbr>CONFIG_<wbr>DIR</code> when it is set, is always one. People who run several
 Claude accounts side by side have more, and claudes finds them in two places:</p>
 <ol>
 <li><strong>cswap.</strong> When <a href="https://github.com/realiti4/claude-swap">claude-swap</a>
@@ -1135,12 +1135,12 @@ account, the output is the same as without accounts.</p>
 MCP settings in its <code dir="auto">.claude.json</code>, so:</p>
 <ol>
 <li>Every <code dir="auto">claude</code> call for a session runs with that session's account in
-<code dir="auto">CLAUDE_CONFIG_DIR</code>, so a restart, ping, or resume stays on the session's own
+<code dir="auto">CLAUDE_<wbr>CONFIG_<wbr>DIR</code>, so a restart, ping, or resume stays on the session's own
 login and daemon. <code dir="auto">~/.claude</code> runs with the variable unset: Claude Code names
 its keychain entry after the variable's exact value, so spelling out
 <code dir="auto">~/.claude</code> would read as another login.</li>
 <li>A command printed to resume a session of another account sets
-<code dir="auto">CLAUDE_CONFIG_DIR</code> first. In PowerShell it stays set in that terminal.</li>
+<code dir="auto">CLAUDE_<wbr>CONFIG_<wbr>DIR</code> first. In PowerShell it stays set in that terminal.</li>
 <li>Pins protect a session in its own account, and <code dir="auto">pin</code> writes that account's
 <code dir="auto">pins.json</code>.</li>
 <li>The park file records each session's account, so <code dir="auto">resume</code> brings it back
@@ -1149,11 +1149,11 @@ under the same one.</li>
 each.</li>
 </ol>
 <p>Past sessions belong to no single account: cswap links each profile's <code dir="auto">projects</code>
-to <code dir="auto">~/.claude/projects</code>, so a conversation resumes under any of them. The
+to <code dir="auto">~/<wbr>.claude/<wbr>projects</code>, so a conversation resumes under any of them. The
 <code dir="auto">session</code> commands read each distinct projects directory once, and list a
 session once. <code dir="auto">session resume</code> resumes under the account claudes runs as, or the
 one <code dir="auto"><span class="whole">--account</span></code> names. <code dir="auto">session gc</code> and <code dir="auto">session restore</code> handle a session's
-<code dir="auto"><span class="whole">file-history</span></code> and <code dir="auto"><span class="whole">session-env</span></code> in every account, since each profile keeps its
+<code dir="auto">file-history</code> and <code dir="auto">session-env</code> in every account, since each profile keeps its
 own.</p>
 <p><code dir="auto">claudes doctor</code> lists each account and where claudes found it, and checks each
 one's sessions, pins, and teams. With cswap on <code dir="auto">PATH</code>, it runs
