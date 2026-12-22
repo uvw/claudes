@@ -2,13 +2,15 @@ import { heroSheet, sheet } from "../figures/sheet.ts";
 import { type Hole, holeAt, ripples, weightAt } from "../figures/fields.ts";
 import { Pixels, round } from "./pixels.ts";
 
-// Draws what depends on the page's layout. Each session in "claudes ls" is one line: it leaves its
-// row, runs down the page, stops at the reboot, and ends in the footer.
+// Draws what depends on the page's layout. A session is a line. One leaves the laptop, stops at the
+// gap, and carries on at the desktop. The search's answer and the four in "claudes ls" run down the
+// page and end in the footer.
 
 const SVG = "http://www.w3.org/2000/svg";
 const ORDER = ["docs", "api-refactor", "flaky-tests", "release-notes"];
 const RESTARTED = ["docs", "api-refactor"];
 const CURRENT = "flaky-tests";
+const TRAVELS = "api-refactor";
 
 function one<T extends Element = HTMLElement>(selector: string): T {
   const found = document.querySelector<T>(selector);
@@ -16,20 +18,21 @@ function one<T extends Element = HTMLElement>(selector: string): T {
   return found;
 }
 
-/** Redraws the straight strokes of the figures in the HTML. At a scale of 100% nothing moves. */
+/** Moves the straight strokes of the figures in the HTML onto whole device pixels. */
 function sharpen(pixels: Pixels) {
   for (const path of document.querySelectorAll<SVGPathElement>("path.straight")) {
     const svg = path.ownerSVGElement;
     if (!svg) continue;
     const box = svg.getBoundingClientRect();
     const view = svg.viewBox.baseVal;
-    // A hidden figure, or one scaled to fit a narrow screen.
-    if (!box.width || (view.width && Math.abs(box.width - view.width) > 0.5)) continue;
-    const left = box.left + window.scrollX - view.x;
-    const top = box.top + window.scrollY - view.y;
+    if (!box.width) continue; // A hidden figure.
+    const scale = view.width ? box.width / view.width : 1;
+    const left = box.left + window.scrollX - view.x * scale;
+    const top = box.top + window.scrollY - view.y * scale;
     const width = path.classList.contains("heavy") ? 3 : pixels.thin;
-    const across = (value: number) => round(pixels.snap(value + left, width) - left);
-    const down = (value: number) => round(pixels.snap(value + top, width) - top);
+    const across = (value: number) =>
+      round((pixels.snap(value * scale + left, width) - left) / scale);
+    const down = (value: number) => round((pixels.snap(value * scale + top, width) - top) / scale);
     path.dataset.d ??= path.getAttribute("d") ?? "";
     let x = 0;
     path.setAttribute(
@@ -69,7 +72,7 @@ function draw() {
   const cells = (height: number) => `${Math.round((height * Math.min(grow, 1.4)) / 50) * 50}px`;
   one(".field").style.height = grow > 1 ? cells(850) : "";
   one(".waves").style.height = grow > 1 ? cells(750) : "";
-  const wide = width >= 1400;
+  const wide = width >= 1420;
   const pixels = new Pixels();
   const snap = pixels.snap.bind(pixels);
   const root = document.documentElement.style;
@@ -95,7 +98,7 @@ function draw() {
     Math.floor((width - pitch) / 10) * 10 - 4.5,
     Math.round(139 * grow) * 10 - 4.5,
   );
-  const column = (i: number) => snap(last - (ORDER.length - 1 - i) * pitch);
+  const column = (i: number) => snap(last - (ORDER.length - i) * pitch);
 
   const paths: SVGPathElement[] = [];
   const add = (d: string, className = "", weight?: number) => {
@@ -109,21 +112,23 @@ function draw() {
   const turnBack = (x: number, y: number, r: number, to: number) =>
     `V${y - r}A${r} ${r} 0 0 1 ${x - r} ${y}H${to}`;
 
-  // The reboot: every line stops at the edge of one circle, and carries on below it.
+  // The gap between two computers: every line stops at the edge of one circle, and carries on from
+  // the other edge.
   const field = boxOf(one(".field"));
   const hole: Hole = {
     x: wide ? Math.round(56 * grow) * 10 + 0.5 : width / 2,
     y: field.top + field.height / 2,
     radius: Math.min(field.height * 0.4, width * 0.38),
   };
-  const label = one(".field > span");
-  label.style.left = `${hole.x - 40}px`;
-  label.style.top = `${field.height / 2 - 12.5}px`;
-  const columns = ORDER.map((_, i) => column(i));
+  document.querySelectorAll<HTMLElement>(".field > span").forEach((label, i) => {
+    label.style.left = `${hole.x}px`;
+    label.style.top = `${field.height / 2 + (i ? 1 : -1) * (hole.radius - 50) - 12.5}px`;
+  });
+  const crossing = column(ORDER.indexOf(TRAVELS));
   const weights = new Map<number, string>();
   for (let x = last - Math.ceil(last / 10) * 10; x < width; x += 10) {
-    if (columns.some((taken) => Math.abs(taken - x) < 2)) continue;
-    const weight = wide || x < (columns[0] ?? 0) ? weightAt(hole, x) : 1;
+    if (Math.abs(crossing - x) < 2) continue;
+    const weight = wide || x < crossing ? weightAt(hole, x) : 1;
     const at = snap(x, weight === 1 ? pixels.thin : weight);
     const gap = snap(holeAt(hole, x), 0);
     const line = `M${at} ${field.top}V${round(hole.y - gap)}M${at} ${round(hole.y + gap)}V${field.top + field.height}`;
@@ -131,31 +136,37 @@ function draw() {
   }
   for (const [weight, d] of weights) add(d, "", weight > 1 ? pixels.whole(weight) : undefined);
 
-  // The four sessions.
+  const gap = holeAt(hole, crossing);
+  const leaves = endOf(`[data-leaves="${TRAVELS}"]`);
+  const arrives = endOf(`[data-arrives="${TRAVELS}"]`);
+  add(`M${leaves.x} ${leaves.y}${turnDown(crossing, leaves.y, radius)}V${round(hole.y - gap)}`);
+  add(`M${crossing} ${round(hole.y + gap)}${turnBack(crossing, arrives.y, radius, arrives.x)}`);
+
+  // The four sessions. A line on the old version ends where its session stops, and a new one starts
+  // where it was restarted.
   ORDER.forEach((session, i) => {
     const x = column(i);
     const r = radius + i * pitch;
     const from = endOf(`[data-from="${session}"]`);
     const to = endOf(`[data-to="${session}"]`);
-    const gap = holeAt(hole, x);
-    const stop = round(hole.y - gap);
     const start = `M${from.x} ${from.y}${turnDown(x, from.y, r)}`;
     if (RESTARTED.includes(session)) {
       const stopped = endOf(`[data-stopped="${session}"]`);
       const restarted = endOf(`[data-restarted="${session}"]`);
       add(`${start}V${stopped.y}`, "old");
-      add(`M${restarted.x} ${restarted.y}${turnDown(x, restarted.y, radius)}V${stop}`);
+      add(
+        `M${restarted.x} ${restarted.y}${turnDown(x, restarted.y, radius)}${turnBack(x, to.y, r, to.x)}`,
+      );
     } else {
-      add(`${start}V${stop}`, session === CURRENT ? "" : "old");
+      add(`${start}${turnBack(x, to.y, r, to.x)}`, session === CURRENT ? "" : "old");
     }
-    add(`M${x} ${round(hole.y + gap)}${turnBack(x, to.y, r + pitch, to.x)}`);
   });
 
   // The search: a question spreads from one point, and one line answers.
   const waves = boxOf(one(".waves"));
   const x = wide ? 80 : 20;
   const y = snap(waves.top + waves.height / 2, 3);
-  const answer = snap(last - ORDER.length * pitch, 3);
+  const answer = snap(last, 3);
   const found = endOf('[data-to="found"]');
   add(
     ripples(
@@ -170,7 +181,7 @@ function draw() {
     ),
   );
   add(
-    `M${x} ${y}${turnDown(answer, y, radius)}${turnBack(answer, snap(found.y, 3), radius, found.x)}`,
+    `M${x} ${y}${turnDown(answer, y, radius)}${turnBack(answer, snap(found.y, 3), radius + ORDER.length * pitch, found.x)}`,
     "heavy",
   );
 

@@ -7,8 +7,11 @@ import { lineObject } from "../figures/objects.ts";
 import { heroSheet, sheet } from "../figures/sheet.ts";
 import { paths, range, round } from "../figures/svg.ts";
 import { fontLicense } from "../fonts.ts";
-import { more, ways } from "../landing/content.ts";
+import { more, travels, ways } from "../landing/content.ts";
+import { checked, checkedOn, gaps, ISSUES } from "../landing/gaps.ts";
 import {
+  exportHtml,
+  importHtml,
   listHtml,
   matchColumn,
   restartHtml,
@@ -56,7 +59,7 @@ const corners = [
 ];
 
 const story =
-  "Example sessions drawn as lines, with time running to the right. Claude Code updates, and the lines turn to the old version. claudes restart breaks each one, four at a time, and joins it again on the new version. A pinned session never bends.";
+  "Example sessions drawn as lines, with time running to the right. Claude Code updates, and the lines turn to the old version. The command claudes restart breaks each one, four at a time, and joins it again on the new version. A pinned session never bends.";
 ---
 
 <!doctype html>
@@ -84,7 +87,7 @@ const story =
         ))
       }
       <svg class="fold" aria-hidden="true"><path></path></svg>
-      <a class="mark" href={BASE} aria-label="claudes">
+      <a class="mark" href={BASE} aria-label="Claudes">
         <Wordmark x={20} y={50} tail={5200} class="wide" />
         <Wordmark x={10} y={25} tail={2000} class="narrow" />
       </a>
@@ -102,26 +105,27 @@ const story =
         <div class="say">
           <h1 class="big"><span>A pocketknife for your</span> <span>Claude Code sessions.</span></h1>
           <p>
-            Claude Code updates, and every session stays on the old version. You reboot, and they
-            all die. claudes restarts or parks them in one command, and finds or cleans up the old
-            ones.
+            Claude Code moves fast and leaves gaps. Claudes aims to close the ones you hit today:
+            take a session to another computer, keep a dozen of them up to date, and find last
+            week’s without burning tokens on “search every transcript on this machine for that lock
+            race”. As Claude Code closes a gap itself, the blades change.
           </p>
           <p>
-            <a href="#install">Install claudes</a>
+            <a href="#install">Install Claudes</a>
             <span class="dim" aria-hidden="true">{"--->"}</span>
           </p>
         </div>
         <svg
           class="sheet wide"
           role="img"
-          aria-label={`${story} claudes pause leaves a gap, and claudes resume carries on after it.`}
+          aria-label={`${story} After claudes pause there is a gap, and after claudes resume the lines carry on.`}
         >
           <Fragment set:html={paths(wideSheet)} />
-          <text data-event="update" x={hero.update} y="858">2.1.325 is out</text>
-          <text data-event="restart" x={hero.restart} y="858">claudes restart --outdated --ping</text>
-          <text data-event="pause" x={hero.pause} y="533">claudes pause</text>
-          <text data-event="resume" x={hero.resume} y="533">claudes resume --ping</text>
-          <text data-event="resume" x={hero.resume} y="723">pinned, so left alone</text>
+          <text data-event="update" x={hero.update} y="933">2.1.325 is out</text>
+          <text data-event="restart" x={hero.restart} y="933">claudes restart --outdated --ping</text>
+          <text data-event="pause" x={hero.pause} y="608">claudes pause</text>
+          <text data-event="resume" x={hero.resume} y="608">claudes resume --ping</text>
+          <text data-event="resume" x={hero.resume} y="798">pinned, so left alone</text>
         </svg>
         <svg class="sheet narrow" role="img" aria-label={story}>
           <Fragment set:html={paths(narrowSheet)} />
@@ -131,10 +135,101 @@ const story =
       </div>
 
       <section>
-        <h2 class="big">Claude Code just updated</h2>
+        <h2 class="big">Today’s gaps</h2>
+        <p>As of <time datetime={checked.date}>{checkedOn}</time>, and Claude Code {checked.version}.</p>
+        {/* A phone shows each row as a block, which would cost the table its roles. */}
+        <table class="gaps" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">You want to</th>
+              <th role="columnheader" scope="col">Claude Code</th>
+              <th role="columnheader" scope="col">Claudes</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            {
+              gaps.map(({ href, want, claude, claudes }) => (
+                <tr role="row">
+                  <th role="rowheader" scope="row">
+                    <a href={href}>{want}</a>
+                  </th>
+                  <td role="cell" data-label="Claude Code" set:html={claude} />
+                  <td role="cell" data-label="Claudes" set:html={claudes} />
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </section>
+
+      <section id="take-a-session-with-you">
+        <h3 class="mid">Take a session with you</h3>
         <p>
-          Your sessions still run the old version, and <code>claudes ls</code> marks them
-          <span class="old">(old)</span>. Restart those, and ping the ones that were busy.
+          You started on the laptop, and now you’re at your desk. Pack the session into one file,
+          and carry on where you left off. Windows, macOS, and Linux, in any direction.
+        </p>
+        <pre
+          class="output"
+          tabindex="0"
+          role="region"
+          aria-label="Output of claudes session export"
+          set:html={exportHtml}
+        />
+      </section>
+      <div class="field">
+        <svg class="still wide" aria-hidden="true"><Fragment set:html={wideField} /></svg>
+        <svg class="still narrow" aria-hidden="true">
+          <svg x="50%" overflow="visible"><Fragment set:html={narrowField} /></svg>
+        </svg>
+        <span class="dim">laptop</span>
+        <span class="dim">desktop</span>
+      </div>
+      <section class="arrival">
+        <pre
+          class="output"
+          tabindex="0"
+          role="region"
+          aria-label="Output of claudes session import"
+          set:html={importHtml}
+        />
+        <ul class="travels">
+          {
+            travels.map(({ lead, text }) => (
+              <li>
+                <b>{lead}</b> <Fragment set:html={text} />
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="find-an-old-session">
+        <h3 class="mid">Find an old session</h3>
+        <p>
+          “Which session fixed that lock race on Monday?” Asking Claude to read every transcript
+          costs tokens. Claudes searches them on your computer for none, then resumes the one you
+          pick, from any directory. Claudes greps, Claude reasons.
+        </p>
+        <pre
+          class="output"
+          style={`--hang: ${matchColumn}ch`}
+          tabindex="0"
+          role="region"
+          aria-label="Output of claudes session search"
+          set:html={searchHtml}
+        />
+      </section>
+      <div class="waves">
+        <svg class="still wide" aria-hidden="true"><Fragment set:html={wideWaves} /></svg>
+        <svg class="still narrow" aria-hidden="true"><Fragment set:html={narrowWaves} /></svg>
+      </div>
+
+      <section id="keep-them-running">
+        <h3 class="mid">Keep them running</h3>
+        <p>
+          Claude Code can restart all your background sessions after an update. Claudes restarts
+          the right ones: only those on the old version, never the ones you pinned. With
+          <code>--ping</code>, it tells any it caught mid-turn to carry on.
         </p>
         <pre
           class="output list"
@@ -151,61 +246,20 @@ const story =
           aria-label="Output of claudes restart"
           set:html={restartHtml}
         />
-        <p>
-          <code>api-refactor</code> was mid-turn with three subagents at work. claudes stopped it,
-          resumed it on the new version, and told it to pick up where it left off.
-        </p>
-        <p>
-          The pinned <code>release-notes</code> stayed put, and <code>flaky-tests</code>, already
-          current, kept working. Add <code>--dry-run</code> to see the plan first.
+        <p class="aside">
+          Shutting down instead? <code>claudes pause</code> stops your background sessions, and
+          <code>claudes resume</code> brings them back. Add <code>--pinned</code> for the pinned
+          ones, and <code>--interactive</code> for the ones in your terminals, which come back with
+          the commands it prints.
         </p>
       </section>
 
       <section>
-        <h2 class="big">Rebooting</h2>
-        <p>
-          A reboot kills every session. Park them first, and bring them back after.
-          <code>pause</code> skips pinned sessions unless you add <code>--pinned</code>.
-        </p>
-        <p class="step"><code>claudes pause --pinned</code></p>
-      </section>
-      <div class="field">
-        <svg class="still wide" aria-hidden="true"><Fragment set:html={wideField} /></svg>
-        <svg class="still narrow" aria-hidden="true">
-          <svg x="50%" overflow="visible"><Fragment set:html={narrowField} /></svg>
-        </svg>
-        <span class="dim"># reboot</span>
-      </div>
-      <section class="resume">
-        <p><code>claudes resume --ping</code></p>
-      </section>
-
-      <section>
-        <h2 class="big">Finding an old session</h2>
-        <p>
-          “Which session fixed that lock race on Monday?” Search every session, running or long
-          finished, by what was said in it.
-        </p>
-        <pre
-          class="output"
-          style={`--hang: ${matchColumn}ch`}
-          tabindex="0"
-          role="region"
-          aria-label="Output of claudes session search"
-          set:html={searchHtml}
-        />
-      </section>
-      <div class="waves">
-        <svg class="still wide" aria-hidden="true"><Fragment set:html={wideWaves} /></svg>
-        <svg class="still narrow" aria-hidden="true"><Fragment set:html={narrowWaves} /></svg>
-      </div>
-
-      <section>
-        <h2 class="big">What else it does</h2>
+        <h2 class="big">More blades</h2>
         <ul class="more">
           {
             more.map(({ object, command, text }) => (
-              <li>
+              <li id={object}>
                 <Fragment set:html={lineObject(object, 480, 32, "object")} />
                 <h3>
                   <code>{command}</code>
@@ -217,9 +271,21 @@ const story =
         </ul>
       </section>
 
+      <section>
+        <h2 class="big">What’s missing?</h2>
+        <p>
+          Is there something you wish <code>claude</code> had a command for?
+          <a href={ISSUES}>Open an issue</a>. We’ll gladly consider it, and most likely build it.
+        </p>
+      </section>
+
       <section id="install">
         <h2 class="big">Install</h2>
-        <p>claudes needs Claude Code with <code>claude agents</code> on <code>PATH</code>.</p>
+        <p>
+          One small binary, with nothing running in the background. It goes online only when you
+          run <code>claudes upgrade</code>.
+        </p>
+        <p>Claudes needs Claude Code with <code>claude agents</code> on <code>PATH</code>.</p>
         <dl>
           {
             ways.map(({ name, commands }) => (
@@ -235,26 +301,26 @@ const story =
           }
         </dl>
         <p>
-          Then run <code>claudes doctor</code>. It says whether claudes works with your Claude
-          Code. <a href={`${BASE}install/`}>Installing claudes</a> covers the other ways, shell
+          Then run <code>claudes doctor</code>. It says whether Claudes works with your Claude
+          Code. <a href={`${BASE}install/`}>Installing Claudes</a> covers the other ways, shell
           setup, and the agent skill.
         </p>
       </section>
     </main>
     <footer>
-      <p><span data-to="found"><a href={REPO}>GitHub</a></span></p>
-      <p><span data-to="docs"><a href={`${BASE}guide/`}>Docs</a></span></p>
+      <p><span data-to="docs"><a href={REPO}>GitHub</a></span></p>
+      <p><span data-to="api-refactor"><a href={`${BASE}guide/`}>Docs</a></span></p>
       <p>
-        <span data-to="api-refactor"><a href={`${REPO}/blob/main/LICENSE`}>MIT license</a></span>
+        <span data-to="flaky-tests"><a href={`${REPO}/blob/main/LICENSE`}>MIT license</a></span>
       </p>
       <p>
-        <span data-to="flaky-tests"
+        <span data-to="release-notes"
           >Set in <a href="https://github.com/be5invis/Iosevka">Iosevka</a>, <a
             href={fontLicense}>SIL Open Font License</a
           ></span
         >
       </p>
-      <p><span data-to="release-notes">Unofficial. Not made by or affiliated with Anthropic.</span></p>
+      <p><span data-to="found">Unofficial. Not made by or affiliated with Anthropic.</span></p>
     </footer>
     <p class="unseen" role="status"></p>
     <script>

@@ -56,6 +56,35 @@ for (const session of RESTARTED) {
   }
 }
 
+/** The session that crosses to the other computer. */
+const TRAVELS = "api-refactor";
+
+/** A command's output, with the place its session's line leaves from or arrives at. */
+function crossing(command: string, verb: string, kind: string): string {
+  const lines = output(command);
+  const at = lines.findIndex((line) => line.startsWith(`${verb} ${TRAVELS} `));
+  if (at === -1) throw new Error(`"${command}" in README.md no longer says "${verb} ${TRAVELS}"`);
+  return lines
+    .map((line, i) => {
+      if (i === 0) return prompt(line);
+      if (i === at) return mark(kind, TRAVELS, escape(line));
+      return /^RULE /.test(line) ? dim(line) : escape(line);
+    })
+    .join("\n");
+}
+
+/** `claudes session export` and `claudes session import`, as the README shows them. */
+export const exportHtml = crossing(
+  "claudes session export api-refactor --handoff",
+  "exported",
+  "leaves",
+);
+export const importHtml = crossing(
+  "claudes session import ~/Downloads/api-refactor.claudes.zip --resume",
+  "imported",
+  "arrives",
+);
+
 const search = output("claudes session search lock race -l week");
 /** Where the MATCH column starts, so a long match wraps under it. */
 export const matchColumn = (search[1] ?? "").indexOf("MATCH");

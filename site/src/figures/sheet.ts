@@ -69,7 +69,7 @@ export function heroSheet(width: number): Required<Sheet> {
   return {
     count: 28,
     pinned: [9, 18],
-    y: 825,
+    y: 900,
     rise: 325,
     left: -80,
     right: 5200,

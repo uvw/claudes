@@ -154,6 +154,81 @@ const objects: Record<string, LineObject> = {
     return [{ d: original, straight: true }, { d: copy }];
   },
 
+  /** Every teammate's circle goes through one point. The heavy one is the lead's. */
+  team(s, n) {
+    const r = s / 4;
+    const circle = (i: number) => {
+      const angle = ((i / n) * 2 - 0.5) * Math.PI;
+      return ellipse(s / 2 + r * Math.cos(angle), s / 2 + r * Math.sin(angle), r);
+    };
+    return [
+      {
+        d: range(n - 1)
+          .map((i) => circle(i + 1))
+          .join(""),
+      },
+      { d: circle(0), heavy: true },
+    ];
+  },
+
+  /** Five switches, one for each server. Two are off. */
+  mcp(s) {
+    const [lines, space] = [4, 3];
+    const step = s / (5 * lines + 4 * space);
+    const [top, hinge] = [s * 0.3, s * 0.7];
+    let closed = "";
+    let open = "";
+    for (const i of range(5)) {
+      for (const j of range(lines)) {
+        const x = pixel((i * (lines + space) + j + 0.5) * step);
+        if (i % 2 === 0) {
+          closed += `M${x} 0V${s}`;
+          continue;
+        }
+        closed += `M${x} 0V${round(top)}M${x} ${round(hinge)}V${s}`;
+        open += polyline([
+          [x, hinge],
+          [x + space * step, top + step],
+        ]);
+      }
+    }
+    return [{ d: closed, straight: true }, { d: open }];
+  },
+
+  /** Every third line goes to the same pile: remove, review, or keep. */
+  triage(s, n) {
+    const each = Math.round(n / 3);
+    const [pile, gap] = [s * 0.22, s * 0.17];
+    const d = range(each * 3)
+      .map((i) => {
+        const from = round(((i + 0.5) / (each * 3)) * s);
+        const place = (Math.floor(i / 3) + 0.5) / each;
+        const to = round((i % 3) * (pile + gap) + place * pile);
+        return `M0 ${from}C${s / 2} ${from} ${s / 2} ${to} ${s} ${to}`;
+      })
+      .join("");
+    return [{ d }];
+  },
+
+  /** Each square leans on the last one, and together the straight lines learn to turn. */
+  skill(s, n) {
+    let square: [number, number][] = [
+      [0, 0],
+      [s, 0],
+      [s, s],
+      [0, s],
+    ];
+    let d = "";
+    for (const _ of range(n - 4)) {
+      d += `${polyline(square)}Z`;
+      square = square.map(([x, y], i) => {
+        const [toX, toY] = square[(i + 1) % 4] ?? [x, y];
+        return [x + (toX - x) * 0.085, y + (toY - y) * 0.085];
+      });
+    }
+    return [{ d }];
+  },
+
   /** Sessions with nothing in them thin out to dust. The rest run on. */
   gc(s, n) {
     const step = Math.round(s / n);

@@ -3,7 +3,7 @@ import { range } from "./svg.ts";
 // The two large figures. The landing page draws them once at build time, for a browser without
 // JavaScript, and again in the browser, where they meet the sessions' lines.
 
-/** The empty circle every line stops at when the computer reboots. */
+/** The empty circle between two computers. Every line stops at its edge, and carries on after it. */
 export interface Hole {
   x: number;
   y: number;

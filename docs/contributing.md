@@ -223,7 +223,8 @@ sure the list doesn't match it; `changes.sh test` checks the script, and CI runs
 it.
 
 CI builds the website only when a change touches `site/`, `docs/`, the README,
-the Node version, or CI itself. The same script holds that list.
+`internal/compat/compat.go`, the Node version, or CI itself. The same script
+holds that list.
 
 The release pull request runs every job. A release runs every job but the
 website's, since no archive contains the site.
@@ -254,7 +255,10 @@ npm run preview --prefix site           # serves site/dist
 2. **The landing page reads the README.** It takes its terminal output from the
    README's `console` blocks and checks its install commands against the README,
    so a change there can fail the site's build. `site/src/landing/` holds that,
-   and the script that draws the sessions' lines.
+   and the script that draws the sessions' lines. "Today's gaps" is in
+   `site/src/landing/gaps.ts`, with the date and the Claude Code version someone
+   last checked it against. The build fails when the README's table differs, or
+   when that version is older than the newest one in `compat.Tested`.
 3. **The build checks itself.** It fails on a broken link or anchor, in the site
    or into the repository, on a character the site's font lacks, and on a code
    block without a language. Use `console` for a session, with `$` and a space
