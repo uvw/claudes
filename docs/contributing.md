@@ -99,7 +99,9 @@ Update a doc in the same change as the code it describes.
 When you raise `compat.Tested`, check each row of the README's
 [Today's gaps](../README.md#todays-gaps) against that Claude Code, and update
 the date and version above the table. A row goes when Claude Code closes its
-gap: a stale row is worse than none.
+gap: a stale row is worse than none. The website has the same table in
+`site/src/landing/gaps.ts`, so change both: its build fails when the two differ,
+or when the version is older than the newest one in `compat.Tested`.
 
 The [website](#website) publishes the user docs and the README's "Commands"
 section, and its landing page shows the README's example output and install
@@ -274,10 +276,8 @@ npm run preview --prefix site           # serves site/dist
 2. **The landing page reads the README.** It takes its terminal output from the
    README's `console` blocks and checks its install commands against the README,
    so a change there can fail the site's build. `site/src/landing/` holds that,
-   and the script that draws the sessions' lines. "Today's gaps" is in
-   `site/src/landing/gaps.ts`, with the date and the Claude Code version someone
-   last checked it against. The build fails when the README's table differs, or
-   when that version is older than the newest one in `compat.Tested`.
+   and the script that draws the sessions' lines. [Docs](#docs) says how its
+   "Today's gaps" table stays true.
 3. **The build checks itself.** It fails on a broken link or anchor, in the site
    or into the repository, on a character the site's font lacks, and on a code
    block without a language. Use `console` for a session, with `$` and a space

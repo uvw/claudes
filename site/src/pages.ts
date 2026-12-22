@@ -68,9 +68,11 @@ export const docPages: Record<string, DocPage> = {
       "How Claudes names and handles Claude Code sessions, what each kind of command does, and how it keeps work from being lost.",
     objects: {
       safety: "pin",
-      "past-sessions": "gc",
-      "moving-sessions-between-machines": "mv",
       "searching-past-sessions": "search",
+      "moving-sessions-between-machines": "pause",
+      "moving-a-session-to-another-directory": "mv",
+      "cleaning-up-past-sessions": "gc",
+      "sorting-past-sessions": "triage",
       "following-a-session": "logs",
       "moving-sessions": "hop",
     },

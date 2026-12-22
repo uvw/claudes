@@ -59,7 +59,7 @@ const objects: Record<string, LineObject> = {
     return [{ d: before, old: true }, { d: after }];
   },
 
-  /** A disc of lines, stopped along one band and carried on after it. */
+  /** A disc of lines, stopped along one band and carried on after it, later or elsewhere. */
   pause(s, n) {
     const step = Math.round(s / n);
     const middle = s / 2;

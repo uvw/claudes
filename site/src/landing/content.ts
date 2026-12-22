@@ -61,7 +61,7 @@ export const travels = [
   },
   {
     lead: "It stays yours.",
-    text: "Claudes writes a file and stops there. It never sends your sessions anywhere. The file holds everything the session saw, secrets included. Encrypt it, copy it, or hand it to a script: the next step is yours.",
+    text: "Claudes writes a file, tells you where it is and what’s in it, and stops there. It never sends your sessions anywhere. The file holds everything the session saw, secrets included. Encrypt it, copy it, or hand it to a script: the next step is yours.",
   },
 ];
 
