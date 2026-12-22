@@ -49,6 +49,28 @@ const LETTERS: Record<string, [number, number][]> = {
   ],
 };
 
+/** The width of the word in steps, from the first stroke to the last. */
+export const WORD_STEPS = 18;
+
+/**
+ * The strokes of the word claudes, one for each letter. `place` turns steps
+ * into pixels: across from the word's left edge, and down from its middle line.
+ */
+export function letters(place: (x: number, y: number) => [number, number]): string {
+  let left = 0;
+  let d = "";
+  for (const letter of "claudes") {
+    const points = LETTERS[letter] ?? [];
+    points.forEach(([x, y], i) => {
+      const [across, down] = place(left + x, y);
+      const level = points[i - 1]?.[1] === y;
+      d += i === 0 ? `M${across} ${down}` : level ? `H${across}` : `V${down}`;
+    });
+    left += letter === "l" ? 1 : 3;
+  }
+  return d;
+}
+
 export interface Wordmark {
   width: number;
   height: number;
@@ -56,24 +78,12 @@ export interface Wordmark {
 }
 
 /**
- * The word claudes, one stroke for each letter. A step is `x` pixels across and
- * `y` down, and `tail` runs the last letter's top stroke on.
+ * The word at a fixed size. A step is `x` pixels across and `y` down, and
+ * `tail` runs the last letter's top stroke on.
  */
 export function wordmark(x: number, y: number, tail = 0): Wordmark {
-  let left = 0;
-  let d = "";
-  for (const letter of "claudes") {
-    const [start, ...rest] = LETTERS[letter] ?? [];
-    if (!start) continue;
-    let [px, py] = start;
-    d += `M${left + px * x + 0.5} ${(py + 1) * y + 0.5}`;
-    for (const [nx, ny] of rest) {
-      d += ny === py ? `H${left + nx * x + 0.5}` : `V${(ny + 1) * y + 0.5}`;
-      [px, py] = [nx, ny];
-    }
-    left += (letter === "l" ? 1 : 3) * x;
-  }
-  const width = left - x;
+  const width = WORD_STEPS * x;
+  let d = letters((px, py) => [px * x + 0.5, (py + 1) * y + 0.5]);
   if (tail) d += `M${width} ${y + 0.5}H${width + tail}`;
   return { width: width + 1, height: 3 * y + 1, d };
 }

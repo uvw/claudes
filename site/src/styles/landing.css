@@ -50,12 +50,16 @@
   padding: 0;
 }
 
-html {
-  min-height: 100vh;
+html,
+.paper {
   background:
     var(--fold) left top / 60px 100% no-repeat,
     var(--grain) 0 0 / 192px 192px,
     var(--paper);
+}
+
+html {
+  min-height: 100vh;
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -108,12 +112,12 @@ a:hover {
 }
 
 .big {
-  font: 100 60px / 75px var(--mono);
+  font: 100 60px / 1.25 var(--mono);
 }
 
 .skip {
   position: absolute;
-  z-index: 2;
+  z-index: 5;
   top: -100px;
   left: var(--margin);
   background: var(--paper);
@@ -198,7 +202,7 @@ a:hover {
 
 header {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   top: 0;
   right: 0;
   left: 0;
@@ -229,6 +233,63 @@ nav {
 
 .narrow {
   display: none;
+}
+
+/* The top folds into a bar as the page scrolls: fold.ts sets every position and size. Until it
+   runs, and without JavaScript, the top is an ordinary one that scrolls away. */
+.paper,
+.fold {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.fold {
+  height: 100%;
+}
+
+.fold path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--thin, 1px);
+}
+
+.trim.top {
+  transform: translateY(var(--scrolled, 0));
+}
+
+.folds {
+  scroll-padding-top: 75px;
+}
+
+.folds .mark,
+.folds nav {
+  top: 0;
+  right: auto;
+  left: 0;
+}
+
+.folds .mark svg {
+  display: none;
+}
+
+.folding header {
+  position: fixed;
+}
+
+.moved h1 {
+  height: 150px;
+}
+
+.moved h1 > span {
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  contain: layout style;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 /* The hero: the words, and the sheet of sessions behind them. */
@@ -511,7 +572,8 @@ footer p {
     --margin: 20px;
   }
 
-  html {
+  html,
+  .paper {
     background:
       var(--grain) 0 0 / 192px 192px,
       var(--paper);
