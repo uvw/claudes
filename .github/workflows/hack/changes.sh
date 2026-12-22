@@ -44,6 +44,7 @@ no_code=(
 site_inputs=(
   '(site|docs)/.*'
   'README\.md'
+  'internal/compat/compat\.go'
   'tools/\.nvmrc'
   '\.github/workflows/(ci\.yaml|hack/changes\.sh)'
 )
@@ -131,6 +132,8 @@ selftest() {
   local c name code site files
   local cases=(
     "true|false|internal/cli/root.go"
+    "true|true|internal/compat/compat.go"
+    "true|false|internal/compat/compat_test.go"
     "true|true|docs/guide.md internal/cli/root.go"
     "true|false|skills/claudes/SKILL.md"
     "true|true|docs/third-party-notices.txt"

@@ -27,7 +27,7 @@ export default defineConfig({
   },
   integrations: [
     starlight({
-      title: "claudes",
+      title: "Claudes",
       description: DESCRIPTION,
       favicon: "/assets/icon.svg",
       disable404Route: true,

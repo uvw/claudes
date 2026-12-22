@@ -22,13 +22,13 @@ find old sessions and see what a session runs.
    unless you pass `--pinned`.
 2. `gc` and `session gc` take `--confirm` (`-c`) and ask y/N before they remove
    anything (#92).
-3. `session gc` keeps a session whose transcript has a record type claudes does
+3. `session gc` keeps a session whose transcript has a record type Claudes does
    not know, instead of trashing it.
 4. `session mv` and `session resume --bg` now run the compatibility check.
    `session resume` takes `--force`.
-5. claudes refuses to stop a process that started after its session (#70).
+5. Claudes refuses to stop a process that started after its session (#70).
 6. On Unix, SIGTERM and SIGHUP end a run like Ctrl-C, so you still get the
-   report. A suspended claudes keeps its run lock.
+   report. A suspended Claudes keeps its run lock.
 7. `doctor` warns when Claude Code may write `pins.json` without the lock (#66).
 
 ### Sessions
@@ -52,7 +52,7 @@ find old sessions and see what a session runs.
    `-r` for `session mv --resume`.
 5. `CLICOLOR=1` no longer colors piped output. `CLICOLOR_FORCE=1` does.
 
-## Scripts that read claudes' output
+## Scripts that read Claudes' output
 
 1. `ls -o json` keeps `teammates` and adds `subagents`, `shells`, `tokens`,
    `prs`, and `doing`. Read the `AGENTS` column, not `TEAM`.

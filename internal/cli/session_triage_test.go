@@ -158,7 +158,7 @@ func TestSessionTriageKeepsRunningParkedAndHostSessions(t *testing.T) {
 	for _, it := range report.Keep {
 		got[it.SessionID] = it.Why
 	}
-	want := map[string]string{live.SessionID: "running", parked: "parked", host: "the session running claudes"}
+	want := map[string]string{live.SessionID: "running", parked: "parked", host: "the session running Claudes"}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Fatalf("keep (-want +got):\n%s", diff)
 	}

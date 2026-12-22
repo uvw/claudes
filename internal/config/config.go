@@ -285,7 +285,7 @@ var Keys = []Key{
 	{"output.format", "the default -o of the commands that list or report: text, json, or yaml", func(c Config) string { return c.Output.Format }, false},
 	{"output.dirs", "how text tables shorten a directory too long for its column: middle, fish, or full", func(c Config) string { return c.Output.Dirs }, false},
 	{"mcp.profiles", "MCP server profiles: each name and the servers that stay on in it", profilesValue, true},
-	{"accounts.cswap", "whether claudes reads cswap's profiles as accounts: true or false", func(c Config) string { return c.Accounts.Cswap.value() }, false},
+	{"accounts.cswap", "whether Claudes reads cswap's profiles as accounts: true or false", func(c Config) string { return c.Accounts.Cswap.value() }, false},
 	{"accounts.dirs", "more Claude Code directories: each account's name and its directory", dirsValue, true},
 	{"ls.all", "whether ls lists finished sessions too, as -a does: true or false", func(c Config) string { return c.Ls.All.value() }, false},
 	{"ls.wide", "whether ls adds the --wide columns: true or false", func(c Config) string { return c.Ls.Wide.value() }, false},
@@ -501,7 +501,7 @@ func Set(path, name, value string) error {
 		}
 		doc = yaml.Node{Kind: yaml.DocumentNode, Content: []*yaml.Node{{Kind: yaml.MappingNode}}}
 	case doc.Content[0].Kind != yaml.MappingNode:
-		return fmt.Errorf("%s holds no list of settings, so claudes cannot add one", path)
+		return fmt.Errorf("%s holds no list of settings, so Claudes cannot add one", path)
 	}
 	setPath(doc.Content[0], strings.Split(name, "."), value)
 	d, err := yaml.NewDumper(&out, yaml.WithV3Defaults(), yaml.WithIndent(2), yaml.WithLineWidth(-1))
@@ -538,7 +538,7 @@ func Exists(path string) bool {
 // Template is what `claudes config edit` starts a new file with.
 func Template() []byte {
 	var b strings.Builder
-	b.WriteString("# claudes settings. Flags always win over these.\n")
+	b.WriteString("# Claudes settings. Flags always win over these.\n")
 	b.WriteString("# Every key is optional; remove the # to set one.\n\n")
 	var last []string
 	for _, k := range Keys {

@@ -20,13 +20,13 @@ func (app *App) upgradeCommand() *cobra.Command {
 	var to string
 	cmd := &cobra.Command{
 		Use:   "upgrade",
-		Short: "Upgrade claudes to its latest release",
-		Long: `Download claudes' latest release for this computer, check it against the
-release's checksums.txt, and put it in place of this claudes. With the GitHub
+		Short: "Upgrade Claudes to its latest release",
+		Long: `Download Claudes' latest release for this computer, check it against the
+release's checksums.txt, and put it in place of this Claudes. With the GitHub
 CLI signed in, it also checks the archive's build provenance, as the install
 scripts do.
 
-A claudes installed with Homebrew, winget, Scoop, or go install is upgraded the
+A Claudes installed with Homebrew, winget, Scoop, or go install is upgraded the
 same way it was installed, so claudes upgrade prints that command instead.
 
 --check only says whether a newer release is out. --to installs the release it
@@ -57,11 +57,11 @@ func (app *App) upgrade(ctx context.Context, to string, check bool) error {
 		exe = real
 	}
 	if how := upgrade.ManagedBy(exe); how != "" {
-		app.say("This claudes came from %s", how)
+		app.say("This Claudes came from %s", how)
 		return nil
 	}
 	if version.Version == "dev" {
-		app.say("This claudes was built from source, so upgrade it the same way:")
+		app.say("This Claudes was built from source, so upgrade it the same way:")
 		app.say("  go install github.com/uvw/claudes/cmd/claudes@latest")
 		return nil
 	}
@@ -74,13 +74,13 @@ func (app *App) upgrade(ctx context.Context, to string, check bool) error {
 	newer := version.Compare(rel.Version, version.Version)
 	switch {
 	case to == "" && newer <= 0:
-		app.say("claudes %s is the latest release.", version.Version)
+		app.say("Claudes %s is the latest release.", version.Version)
 		return nil
 	case to != "" && newer == 0:
-		app.say("claudes %s is already installed.", version.Version)
+		app.say("Claudes %s is already installed.", version.Version)
 		return nil
 	case check:
-		app.say("claudes %s is out; this is %s. Run claudes upgrade to install it.", rel.Version, version.Version)
+		app.say("Claudes %s is out; this is %s. Run claudes upgrade to install it.", rel.Version, version.Version)
 		return nil
 	}
 
@@ -110,6 +110,6 @@ func (app *App) upgrade(ctx context.Context, to string, check bool) error {
 		}
 		return err
 	}
-	app.say("Upgraded claudes %s to %s, in %s", version.Version, rel.Version, exe)
+	app.say("Upgraded Claudes %s to %s, in %s", version.Version, rel.Version, exe)
 	return nil
 }

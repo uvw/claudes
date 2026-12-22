@@ -44,7 +44,7 @@ if [ -n "$want" ]; then
     exit 1
   }
 fi
-has 'claudes lists, pins, restarts' "$bin" --help
+has 'Claudes closes gaps in Claude Code' "$bin" --help
 has '--ping' "$bin" restart --help
 
 skill=$("$bin" skill)

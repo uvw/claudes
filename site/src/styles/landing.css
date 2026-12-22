@@ -115,6 +115,10 @@ a:hover {
   font: 100 60px / 1.25 var(--mono);
 }
 
+.mid {
+  font: 100 40px / 1.25 var(--mono);
+}
+
 .skip {
   position: absolute;
   z-index: 5;
@@ -295,7 +299,7 @@ nav {
 /* The hero: the words, and the sheet of sessions behind them. */
 .hero {
   position: relative;
-  height: 925px;
+  height: 1000px;
   overflow: hidden;
 }
 
@@ -316,7 +320,7 @@ nav {
   top: 0;
   left: var(--margin);
   width: 3000px;
-  height: 925px;
+  height: 1000px;
   overflow: visible;
 }
 
@@ -328,10 +332,10 @@ nav {
    are there from the first frame. */
 @keyframes time {
   from {
-    clip-path: polygon(-80px 0, 580px 0, 200px 925px, -460px 925px);
+    clip-path: polygon(-80px 0, 611px 0, 200px 1000px, -460px 1000px);
   }
   to {
-    clip-path: polygon(-80px 0, calc(100vw + 360px) 0, calc(100vw - 20px) 925px, -460px 925px);
+    clip-path: polygon(-80px 0, calc(100vw + 391px) 0, calc(100vw - 20px) 1000px, -460px 1000px);
   }
 }
 
@@ -353,9 +357,12 @@ section {
 section > p {
   max-width: 600px;
   margin-top: 25px;
+  text-wrap: pretty;
 }
 
+/* It ends short of the sessions' lines, which run down its right side. */
 .output {
+  max-width: 1040px;
   margin-top: 50px;
   white-space: pre-wrap;
   overflow-wrap: break-word;
@@ -379,16 +386,66 @@ section > p {
   display: inline-block;
 }
 
-section > .step {
+section > .aside {
   margin-top: 50px;
 }
 
-section.resume {
+/* A rule stands on each cell, so the space between the columns breaks it. */
+.gaps {
+  width: calc(100% + 50px);
+  margin: 50px -25px 0;
+  border-spacing: 25px 0;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.gaps th {
+  width: 400px;
+}
+
+.gaps th + th {
+  width: 360px;
+}
+
+.gaps th + th + th {
+  width: 310px;
+}
+
+.gaps :is(th, td) {
+  padding: 12px 0;
+  border-top: 1px solid var(--ink);
+  font-weight: 300;
+  vertical-align: top;
+}
+
+.gaps thead th {
+  border: 0;
+  color: var(--dim);
+}
+
+.gaps td code {
+  font-weight: 400;
+}
+
+/* The second half of the gap: the other computer. */
+.arrival {
   padding-top: 0;
 }
 
-section.resume > p {
+.arrival > .output {
   margin-top: 0;
+}
+
+.travels {
+  display: grid;
+  grid-template-columns: repeat(2, 520px);
+  gap: 50px 80px;
+  margin-top: 75px;
+  list-style: none;
+}
+
+.travels code {
+  font-weight: 400;
 }
 
 .field {
@@ -399,8 +456,13 @@ section.resume > p {
 
 .field > span {
   position: absolute;
-  top: 412.5px;
-  left: 520.5px;
+  top: 122.5px;
+  left: 560.5px;
+  transform: translateX(-50%);
+}
+
+.field > span + span {
+  top: 702.5px;
 }
 
 .waves {
@@ -422,8 +484,8 @@ section.resume > p {
 
 .more {
   display: grid;
-  grid-template-columns: repeat(2, 480px);
-  gap: 75px 80px;
+  grid-template-columns: repeat(3, 320px);
+  gap: 75px 40px;
   margin-top: 75px;
   list-style: none;
 }
@@ -514,7 +576,7 @@ footer p {
   margin-bottom: 25px;
 }
 
-/* The lines are far enough out for a third column. */
+/* The lines are far enough out for the drawings at full size. */
 @media (min-width: 1960px) {
   section:has(.more) {
     max-width: none;
@@ -527,7 +589,7 @@ footer p {
 }
 
 /* draw.ts moves the lines to the page's right edge below this width. */
-@media (max-width: 1399px) {
+@media (max-width: 1419px) {
   main section,
   #install,
   footer {
@@ -536,6 +598,14 @@ footer p {
 }
 
 @media (max-width: 1240px) {
+  .gaps {
+    table-layout: auto;
+  }
+
+  .gaps th:nth-child(n) {
+    width: auto;
+  }
+
   .output {
     overflow-x: auto;
     white-space: pre;
@@ -552,11 +622,20 @@ footer p {
   }
 
   .more {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .travels {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 50px;
   }
 }
 
 @media (max-width: 1040px) {
+  .more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .hero {
     height: auto;
   }
@@ -596,6 +675,20 @@ footer p {
     line-height: 50px;
   }
 
+  .mid {
+    font-size: 30px;
+    line-height: 50px;
+  }
+
+  /* A heading reaches further right than the text, up to the lines. */
+  section > .big {
+    margin-right: -20px;
+  }
+
+  section > .mid {
+    margin-right: -60px;
+  }
+
   .mark {
     width: 191px;
     height: 76px;
@@ -630,16 +723,63 @@ footer p {
   }
 
   .field > span {
-    top: 237.5px;
-    left: calc(50% - 40px);
+    top: 142.5px;
+    left: 50%;
+  }
+
+  .field > span + span {
+    top: 332.5px;
   }
 
   .waves {
     height: 350px;
   }
 
-  .more {
+  .more,
+  .travels {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .travels {
+    gap: 25px;
+  }
+
+  /* Each row of the table becomes a block, and each cell names its column. */
+  .gaps {
+    display: block;
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .gaps :is(tbody, tr, th, td) {
+    display: block;
+  }
+
+  .gaps thead {
+    display: none;
+  }
+
+  .gaps tbody tr {
+    padding: 12px 0 25px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .gaps :is(tbody th, td) {
+    padding: 0;
+    border: 0;
+  }
+
+  .gaps tr td {
+    padding-left: 13ch;
+    text-indent: -13ch;
+  }
+
+  .gaps td::before {
+    display: inline-block;
+    width: 13ch;
+    color: var(--dim);
+    content: attr(data-label);
+    text-indent: 0;
   }
 
   footer {

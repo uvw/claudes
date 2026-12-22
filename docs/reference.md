@@ -1,7 +1,7 @@
 # Reference
 
 Output formats, exit codes, what to do when something goes wrong, configuration,
-compatibility checks, logging, session archives, and the files claudes keeps.
+compatibility checks, logging, session archives, and the files Claudes keeps.
 
 ## Output
 
@@ -74,7 +74,7 @@ columns:
 
 JSON and YAML use the camelCase field names of `claude agents --json`. Every key
 is always present, and an empty list is `[]`, except `account`, which is there
-only when claudes manages more than one [account](guide.md#accounts).
+only when Claudes manages more than one [account](guide.md#accounts).
 
 #### Running sessions
 
@@ -98,7 +98,7 @@ only when claudes manages more than one [account](guide.md#accounts).
 | `account`                 | Its account's name, with more than one account                      |
 
 `subagents`, `shells`, `tokens`, `prs`, and `doing` come from the job's
-`state.json`, and are `null` when claudes cannot tell, as for an interactive
+`state.json`, and are `null` when Claudes cannot tell, as for an interactive
 session. `subagents` leaves out teammates, which `teammates` lists. `tokens`
 keeps growing over the session's life, so it is not the size of the context.
 
@@ -246,7 +246,7 @@ Each server has:
 | `profileState` | Its state under `--profile`: `on` or `off`, or empty without one |
 
 `mcp profiles` prints a list of profiles, each with `name`, `servers`, and
-`unknown`: the servers that match none claudes can find.
+`unknown`: the servers that match none Claudes can find.
 
 #### Checks
 
@@ -299,7 +299,7 @@ terminal plain. Either one wins over the environment variables below.
 `--color=auto`, the default, leaves the choice to them.
 
 Environment variables change that for text output, as the
-[clicolors convention](https://bixense.com/clicolors/) says. claudes reads these
+[clicolors convention](https://bixense.com/clicolors/) says. Claudes reads these
 variables in this order, and the first that applies wins. An empty variable
 counts as unset.
 
@@ -316,11 +316,11 @@ counts as unset.
 | Code | Meaning                                                                                                     |
 | ---- | ----------------------------------------------------------------------------------------------------------- |
 | 0    | Done                                                                                                        |
-| 1    | Failed, such as a bad flag, a `--wait` that timed out, or a failed `doctor`                                 |
+| 1    | Failed, such as a bad flag, a `--wait` that timed out, a failed `doctor`, or a no to `--confirm`            |
 | 2    | A target named no session, or several where one was needed                                                  |
 | 3    | Some sessions failed; the rest were handled, and the output says which                                      |
 | 4    | Refused before any change: the wrong kind of session, a path where a name belongs, or a failed safety check |
-| 5    | Another claudes was changing sessions, so this one changed nothing                                          |
+| 5    | Another Claudes was changing sessions, so this one changed nothing                                          |
 | 130  | Ctrl-C, or SIGTERM or SIGHUP on Unix; some sessions may already be stopped                                  |
 
 [When something goes wrong](#when-something-goes-wrong) says what to do next.
@@ -338,16 +338,16 @@ The exit code says what happened, and the output names each session:
    such as an interactive one for `ping`, or a stopped one for `stop`. A
    compatibility refusal means Claude Code's output changed: run
    `claudes doctor`, and pass `--force` only once you know why.
-3. **Exit 5, another claudes is running.** Wait for it, then run the command
+3. **Exit 5, another Claudes is running.** Wait for it, then run the command
    again.
 4. **Exit 130, Ctrl-C, SIGTERM, or SIGHUP.** The sessions already handled are
    listed. Run `claudes ls -a` and `claudes resume --dry-run` to see where the
    rest are.
-5. **A session didn't come back.** When claudes says Claude Code accepted the
+5. **A session didn't come back.** When Claudes says Claude Code accepted the
    resume but the session isn't running yet, check `claudes ls` before resuming
    it again: resuming a running session starts a copy.
 
-Add `-v` to see each `claude` call claudes makes, and attach
+Add `-v` to see each `claude` call Claudes makes, and attach
 `claudes doctor env` to a bug report.
 
 ## Configuration
@@ -388,53 +388,57 @@ session:
     kinds: [empty, copies, leftovers, trivial] # what a bare session gc removes
 ```
 
-`restart.parallel` takes a whole number, 1 or more, and sets the default of
-`--parallel` for `restart`, `hop`, `pause`, `resume`, and `ping`
-([Sessions at once](guide.md#sessions-at-once)).
+| Key                 | Takes                                                                                                  | Default                                         | For one run                 |
+| ------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------- | --------------------------- |
+| `ping.text`         | The prompt `ping` and `--ping` send                                                                    | [Two built-in ones](guide.md#sending-a-message) | `ping -m`, `--ping-text`    |
+| `wait.timeout`      | A time such as `30m` or `1h30m`                                                                        | `30m`                                           | `--timeout`                 |
+| `restart.parallel`  | A whole number, 1 or more, for `restart`, `hop`, `pause`, `resume`, and `ping`                         | `4`                                             | `--parallel`                |
+| `restart.ping`      | `true` or `false`, for `restart`, `hop`, and `resume`                                                  | `false`                                         | `--ping=false`              |
+| `output.format`     | `text`, `json`, or `yaml`, for the commands [Output](#output) lists                                    | `text`                                          | `-o`                        |
+| `output.dirs`       | `middle`, `fish`, or `full` ([Table widths](#table-widths))                                            | `middle`                                        | -                           |
+| `mcp.profiles`      | Names, each with a list of MCP servers                                                                 | none                                            | -                           |
+| `accounts.cswap`    | `true` or `false`: whether cswap's profiles are accounts                                               | `true`                                          | -                           |
+| `accounts.dirs`     | Names, each with a Claude Code directory                                                               | none                                            | -                           |
+| `ls.all`            | `true` or `false`                                                                                      | `false`                                         | `ls --all=false`            |
+| `ls.wide`           | `true` or `false`                                                                                      | `false`                                         | `ls --wide=false`           |
+| `logs.tail`         | A whole number, 1 or more: how many events `logs -f` starts with                                       | `10`                                            | `logs -f -t N`              |
+| `session.resume.bg` | `true` or `false`                                                                                      | `false`                                         | `session resume --bg=false` |
+| `session.ls.wide`   | `true` or `false`                                                                                      | `false`                                         | `session ls --wide=false`   |
+| `session.ls.since`  | What `--since` takes, such as `7d` or `week`                                                           | no limit                                        | `session ls --since all`    |
+| `session.gc.kinds`  | Any of `empty`, `copies`, `leftovers`, `trivial`, `headless`, and `junk`, as a list or split by commas | `empty`, `copies`, `leftovers`                  | a kind flag                 |
 
-`restart.ping`, `ls.all`, `ls.wide`, `session.resume.bg`, and `session.ls.wide`
-take `true` or `false`, and a flag such as `--ping=false` overrides one for a
-run. `logs.tail` takes a whole number, 1 or more: how many events `logs -f`
-starts with, 10 unless set. `-t N` overrides it, and `logs` without `-f` is
-unchanged. `session.ls.since` takes what `--since` takes, and `--since all`
-overrides it. `session.gc.kinds` lists the kinds a `session gc` without flags or
-targets removes, from `empty`, `copies`, `leftovers`, `trivial`, `headless`, and
-`junk`, as a list or one string split by commas. It refuses `gone`, which also
-matches a disk that is only unplugged. A kind flag replaces the list for one
-run. Unset, a bare `session gc` removes empty sessions, copies, and leftovers.
+`claudes config get` lists every key with its value.
+`claudes config set KEY VALUE` changes one and keeps the file's comments.
+`claudes config edit` opens the file in `$VISUAL` or `$EDITOR`, which is how
+`mcp.profiles` and `accounts.dirs` change, and `claudes config path` prints
+where it is.
 
-`claudes config get` lists every key with its value, and shows `mcp.profiles` as
-one line of JSON. `claudes config set KEY VALUE` changes one and keeps the
-file's comments, except `mcp.profiles`, which takes `claudes config edit`. A
-profile's name is letters, digits, `-`, and `_`, and each server name is a
-string; quote one that YAML would read as a number or `true`. `output.dirs`
-takes `middle`, the default, `fish`, or `full` ([Table widths](#table-widths)).
-`accounts.dirs` maps an account's name to a Claude Code directory, an absolute
-path or one under `~`, and takes `claudes config edit`. A name is letters,
-digits, `-`, and `_`, not all digits, since `--account` reads digits as a cswap
-account number. A directory that is already an account, such as a cswap profile,
-takes the name; any other becomes an account. Write it the way the tool that
-starts its sessions sets `CLAUDE_CONFIG_DIR`, since Claude Code names its
-keychain entry after that exact value. A directory that is not there is left out
-with a warning. `accounts.cswap: false` stops claudes reading cswap's profiles.
-See [Accounts](guide.md#accounts). `claudes config edit` opens the file in
-`$VISUAL` or `$EDITOR`, and `claudes config path` prints where it is. claudes
-refuses a file with an unknown key or a value it cannot use. Until it is fixed,
-only `config`, `doctor`, `init`, `completion`, `skill`, `--version`, help, and
-what passes through to `claude agents` run.
+Names in `mcp.profiles` and `accounts.dirs` are letters, digits, `-`, and `_`. A
+server name is a string, so quote one that YAML would read as a number or
+`true`. An account's name can't be all digits, since `--account` reads digits as
+a cswap account number.
+
+`accounts.dirs` takes absolute paths and paths under `~`. Write each the way the
+tool that starts its sessions sets `CLAUDE_CONFIG_DIR`, since Claude Code names
+its keychain entry after that exact value. A directory that is not there is left
+out with a warning. [Accounts](guide.md#accounts) says how the names are used.
+
+Claudes refuses a file with an unknown key or a value it cannot use. Until it is
+fixed, only `config`, `doctor`, `init`, `completion`, `skill`, `--version`,
+help, and what passes through to `claude agents` run.
 
 ## Compatibility
 
-claudes reads `claude agents --json`, files under `~/.claude/jobs`, and the
+Claudes reads `claude agents --json`, files under `~/.claude/jobs`, and the
 transcripts under `~/.claude/projects`, and none of them is a stable Claude Code
-interface. So before a command changes anything, claudes checks what it read:
+interface. So before a command changes anything, Claudes checks what it read:
 
 - A session kind, status, job id, or session id it doesn't recognize, or an
   entry in `pins.json` that isn't a job id, stops the command before it acts.
   `--force` goes ahead anyway, with a warning. A command that lists sessions
   again partway through checks only the session it is about to act on, since a
   session it has just restarted can show no status for a moment.
-- A Claude Code outside the range claudes was tested with gets a warning, once
+- A Claude Code outside the range Claudes was tested with gets a warning, once
   per run. The installed version is cached for six hours.
 
 `claudes mcp` reads Claude Code's MCP configuration, which is not a stable
@@ -443,30 +447,31 @@ file it cannot read gets a warning, so it never fails on them.
 
 `claudes doctor` runs every check and says what failed. It also warns when a
 flag in Claude Code's own settings file, `~/.claude.json`, says Claude Code may
-write `pins.json` without the lock claudes takes. Pinning from agent view and
-from claudes at the same moment could then lose one of the pins. `--cli-only`
+write `pins.json` without the lock Claudes takes. Pinning from agent view and
+from Claudes at the same moment could then lose one of the pins. `--cli-only`
 checks only the version and that `claude --help` and `claude agents --help`
-still list every command and flag claudes calls, and `--strict` fails on
-warnings too. `claudes doctor env` prints the versions, file locations, and
-environment variables for a bug report.
+still list the commands Claudes calls, and the flags it uses most. `--strict`
+fails on warnings too. `claudes doctor env` prints the versions, file locations,
+and environment variables for a bug report.
 
 ## Logging
 
-claudes logs nothing by default. `-v` (`--verbose`) prints a debug log to
+Claudes logs nothing by default. `-v` (`--verbose`) prints a debug log to
 stderr: each `claude` call with its arguments, directory, time, and result, and
 the steps a command takes, such as the run lock and each wait.
 `CLAUDES_LOG=debug` does the same without the flag, and `info`, `warn`, or
 `error` log less. What a command reports to you still goes to stdout and stderr
-as usual. `--version` prints the version.
+as usual. The debug log holds what a call was given, such as the text of a ping,
+so read it before you share it. `--version` prints the version.
 
 ## Session archives
 
-`session export` writes a zip archive, and `session import` reads one. Entry
-names are relative, with `/` between their parts:
+`session export` writes a plain zip archive, and `session import` reads one.
+Entry names are relative, with `/` between their parts:
 
 | Entry              | What it holds                                                         |
 | ------------------ | --------------------------------------------------------------------- |
-| `manifest.json`    | What claudes knew about the session and its machine, below            |
+| `manifest.json`    | What Claudes knew about the session and its machine, below            |
 | `transcript.jsonl` | The transcript, up to its last whole line                             |
 | `sidecar/...`      | The directory beside the transcript: subagents and tool results       |
 | `file-history/...` | Claude Code's backups of the files the session edited, for `/rewind`  |
@@ -487,7 +492,7 @@ names are relative, with `/` between their parts:
 | `home`           | The home directory, which `import` maps to its own             |
 | `os`             | The OS, as Go names it: `darwin`, `linux`, or `windows`        |
 | `claudeVersion`  | The Claude Code that wrote the transcript                      |
-| `claudesVersion` | The claudes that wrote the archive                             |
+| `claudesVersion` | The Claudes that wrote the archive                             |
 | `exportedAt`     | When it was written                                            |
 | `backgroundJob`  | Whether agent view had a job for it, which does not travel     |
 | `pinned`         | Whether that job was pinned, which does not travel             |
@@ -515,7 +520,7 @@ records the imported copy in `moves.json`, as `session mv` does.
 - `parked.json` lists paused sessions, and is deleted when it's empty. An entry
   for a session on its way to another account holds a `move` object: the
   directory of the account it left, and its old job's name, options, and pin,
-  which `resume` needs to finish the move. On Windows, claudes also reads one in
+  which `resume` needs to finish the move. On Windows, Claudes also reads one in
   `~/.local/state/claudes`, and moves it under `%LOCALAPPDATA%` the first time
   it changes the list.
 - `moves.json` maps each copy `session mv` made to the directory it belongs to.
@@ -527,15 +532,15 @@ records the imported copy in `moves.json`, as `session mv` does.
 - `trashed.json` records each file `session gc`, `session mv --rm`, and
   `gc --teams` moved to the trash: where it was, where it went, its size, and
   the session it belongs to, grouped by the run that moved it. `session restore`
-  reads it. claudes writes it atomically under a `trashed.json.lock` directory,
+  reads it. Claudes writes it atomically under a `trashed.json.lock` directory,
   drops a session once every file of it has left the trash, and deletes the file
   when nothing is left. Windows does not say where the Recycle Bin put a file,
   so nothing is recorded there.
 - `arrivals/ID.md` holds the first prompt of a session `session import --resume`
-  resumed, when `claude` could not take it as an argument. claudes never reads
+  resumed, when `claude` could not take it as an argument. Claudes never reads
   it back or removes it.
 - `run.lock` is a directory that exists only while a command changes sessions.
-  Its `owner` file holds the PID and start time of the claudes that holds it. A
+  Its `owner` file holds the PID and start time of the Claudes that holds it. A
   lock that has not been refreshed for 30 seconds is broken only once that
   process has ended, or when it has no `owner` file.
 - An `XDG_` variable that holds an absolute path moves its directory on every
@@ -545,15 +550,12 @@ records the imported copy in `moves.json`, as `session mv` does.
   an absolute path. When background sessions run but an account's `jobs`
   directory is missing, commands that change sessions stop rather than read pins
   from the wrong place.
-- With `cswap` on `PATH`, claudes reads cswap's backup directory:
-  `~/.claude-swap-backup` on macOS and Windows, and
-  `$XDG_DATA_HOME/claude-swap`, or `~/.local/share/claude-swap`, on Linux. It
-  reads `sequence.json`, for each account's number, email, and alias and the
-  account `~/.claude` is logged in as, and lists the profiles under `sessions`.
-  claudes never writes there. Each profile is an account, and claudes reads its
-  `jobs`, `teams`, `tasks`, `.claude.json`, `projects`, `file-history`, and
-  `session-env` as it does those of `~/.claude`.
-- claudes itself writes under `~/.claude`, and each other account's directory,
+- With `cswap` on `PATH`, Claudes reads `sequence.json` and the profiles under
+  `sessions` in cswap's backup directory: `~/.claude-swap-backup` on macOS and
+  Windows, and `$XDG_DATA_HOME/claude-swap`, or `~/.local/share/claude-swap`, on
+  Linux. It never writes there. [Accounts](guide.md#accounts) says which
+  profiles count.
+- Claudes itself writes under `~/.claude`, and each other account's directory,
   only for these: pinning and unpinning, as agent view does; `session mv`, which
   adds a copy, and its `--rm`, which moves the original to the system trash;
   `session import`, which adds a session and its file history; `session gc`,

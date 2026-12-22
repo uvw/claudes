@@ -200,7 +200,7 @@ func TestSessionImportRefusesAnUnsafeOrUnknownArchive(t *testing.T) {
 		h.err.Reset()
 		h.exits(t, exitRefused, "session", "import", file, "--to", to)
 		if name == "format" {
-			assertContains(t, h.err.String(), "Upgrade claudes")
+			assertContains(t, h.err.String(), "Upgrade Claudes")
 		}
 	}
 	if _, err := os.Stat(h.app.Transcripts.Dir); !os.IsNotExist(err) {
@@ -251,7 +251,7 @@ func TestSessionImportResumeBgResumesInTheBackground(t *testing.T) {
 		t.Fatal("no resume")
 	}
 	call := h.agents.calls[len(h.agents.calls)-1]
-	if !strings.HasPrefix(call, "resume "+id+" in api prompt=claudes moved this session") {
+	if !strings.HasPrefix(call, "resume "+id+" in api prompt=Claudes moved this session") {
 		t.Fatalf("calls %q", h.agents.calls)
 	}
 	if len(h.execs) != 0 {

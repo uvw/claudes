@@ -560,7 +560,7 @@ func records(data []byte, partial bool) (out []record, clean bool) {
 func (st Store) Copy(s Session, dir string, options []string) (string, error) {
 	name := Folder(dir)
 	if len(name) > maxFolder {
-		return "", fmt.Errorf("%s is too long: Claude Code shortens the names of such directories in a way claudes cannot match, so it would not find the copy", dir)
+		return "", fmt.Errorf("%s is too long: Claude Code shortens the names of such directories in a way Claudes cannot match, so it would not find the copy", dir)
 	}
 	dest := filepath.Join(filepath.Dir(filepath.Dir(s.Path)), name)
 	if err := os.MkdirAll(dest, 0o755); err != nil {
@@ -588,7 +588,7 @@ func (st Store) Copy(s Session, dir string, options []string) (string, error) {
 			os.RemoveAll(sidecarTarget)
 		}
 		os.Remove(target)
-		return "", fmt.Errorf("removed the copy, since claudes cannot record where it belongs: %w", err)
+		return "", fmt.Errorf("removed the copy, since Claudes cannot record where it belongs: %w", err)
 	}
 	return dest, nil
 }

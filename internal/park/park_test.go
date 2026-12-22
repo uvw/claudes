@@ -69,7 +69,7 @@ func TestLoadRefusesAFileFromANewerClaudes(t *testing.T) {
 	if err := os.WriteFile(f.Path, []byte(`{"version": 2, "sessions": []}`), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := f.Load(); err == nil || !strings.Contains(err.Error(), "written by a newer claudes") {
+	if _, err := f.Load(); err == nil || !strings.Contains(err.Error(), "written by a newer Claudes") {
 		t.Fatalf("err %v, want a newer park file refused", err)
 	}
 }

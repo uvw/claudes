@@ -123,7 +123,7 @@ func (app *App) stopHost(ctx context.Context, host claude.Session, heading strin
 func (app *App) lastWords(host claude.Session, verb string) {
 	app.record(func(rep *report) {
 		e := render.EntryOf(host)
-		e.Result, e.Note = verb, "this session, last: claudes ends when it stops"
+		e.Result, e.Note = verb, "this session, last: Claudes ends when it stops"
 		rep.Results = append(rep.Results, e)
 	})
 	app.printReport()
@@ -230,7 +230,7 @@ func (app *App) checkBack(ctx context.Context, respawned []claude.Session) []ren
 	case errors.Is(err, errTimedOut):
 		reason = fmt.Sprintf("respawned, but not running after %s: check claudes ls", backWait)
 	case ctx.Err() != nil:
-		reason = "respawned, but claudes was interrupted before it saw it running: check claudes ls"
+		reason = "respawned, but Claudes was interrupted before it saw it running: check claudes ls"
 	default:
 		return []render.Failure{{Label: "restarted sessions", Reason: "cannot check they came back: " + err.Error()}}
 	}

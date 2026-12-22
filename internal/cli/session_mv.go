@@ -30,13 +30,13 @@ func (app *App) sessionMvCommand() *cobra.Command {
 		Short:   "Copy a session to another directory, so it resumes from there",
 		Long: `Copy a session's transcript into DIR's project directory, so claude --resume
 finds it when started there. The original stays, so the session still resumes
-from its old directory too; claudes prints the command that removes it. The old
+from its old directory too; Claudes prints the command that removes it. The old
 directory's project memory and the directory recorded inside the transcript are
 left alone. --rm moves the original to the system trash once the copy matches it
 byte for byte, and --rm --purge deletes it for good.
 
 A running session is refused, since what it says after the copy stays in the old
-transcript. The session running claudes is the exception: copy it, then exit it
+transcript. The session running Claudes is the exception: copy it, then exit it
 and resume it from DIR. --resume resumes the copy in this terminal.
 
 A stopped background session's job would wake in the old directory, so mv
@@ -59,7 +59,7 @@ claudes session resume --bg then starts a new job in DIR with those options.`,
 	cmd.Flags().BoolVarP(&resume, "resume", "r", false, "resume the session from DIR once it is copied")
 	cmd.Flags().BoolVar(&rm, "rm", false, "move the original to the trash once the copy matches it")
 	cmd.Flags().BoolVar(&purge, "purge", false, "with --rm, delete the original for good instead")
-	app.addForce(cmd, "copy although claudes cannot tell whether the session runs, or Claude Code may name project directories differently now")
+	app.addForce(cmd, "copy although Claudes cannot tell whether the session runs, or Claude Code may name project directories differently now")
 	return cmd
 }
 
@@ -86,16 +86,16 @@ func (app *App) moveSession(ctx context.Context, token, to string, resume, rm, p
 	case !app.runningKnown && !host && !app.force:
 		return refusal(fmt.Errorf("cannot tell whether %s is running, and what a running session says after the copy stays behind. Try again, or pass --force", p.Label()))
 	case host && resume:
-		return fmt.Errorf("%s is the session running claudes, so it cannot resume here. Drop --resume, then exit it and run the printed command", p.Label())
+		return fmt.Errorf("%s is the session running Claudes, so it cannot resume here. Drop --resume, then exit it and run the printed command", p.Label())
 	case host && rm:
-		return fmt.Errorf("%s is the session running claudes, which writes to its transcript until it exits. Drop --rm, then exit it and run the printed remove command", p.Label())
+		return fmt.Errorf("%s is the session running Claudes, which writes to its transcript until it exits. Drop --rm, then exit it and run the printed remove command", p.Label())
 	}
 	sessions := make([]transcripts.Session, len(list))
 	for i, s := range list {
 		sessions[i] = s.Session
 	}
 	if !transcripts.FolderNamesMatch(sessions) {
-		if err := app.refuse(app.Transcripts.Dir, []string{"recent sessions live in directories claudes would not name that way"}); err != nil {
+		if err := app.refuse(app.Transcripts.Dir, []string{"recent sessions live in directories Claudes would not name that way"}); err != nil {
 			return err
 		}
 	}
@@ -145,7 +145,7 @@ func (app *App) moveSession(ctx context.Context, token, to string, resume, rm, p
 	}
 	app.say("\nResume it with:\n  %s", shell.ResumeCommand(p.SessionID, dir, true))
 	if host {
-		app.say("\nThis is the session running claudes. Exit it now: what it says from here on stays in the old transcript.")
+		app.say("\nThis is the session running Claudes. Exit it now: what it says from here on stays in the old transcript.")
 	}
 	return nil
 }
@@ -184,11 +184,11 @@ func (app *App) jobToMove(ctx context.Context, p history.Session, dir string) (m
 	parked, err := app.Park.Load()
 	switch {
 	case !ok:
-		job.keep = "claudes cannot read the options Claude Code saved for it"
+		job.keep = "Claudes cannot read the options Claude Code saved for it"
 	case !selection.IsFinished(s):
 		job.keep = fmt.Sprintf("it is not stopped (%s)", render.Dash(s.State))
 	case err != nil:
-		job.keep = fmt.Sprintf("claudes cannot tell whether it is paused: %v", err)
+		job.keep = fmt.Sprintf("Claudes cannot tell whether it is paused: %v", err)
 	case slices.ContainsFunc(parked, func(e park.Entry) bool { return e.SessionID == s.SessionID }):
 		job.keep = "it is paused, and claudes resume wakes it there"
 	default:

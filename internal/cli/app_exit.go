@@ -26,7 +26,7 @@ var errReported = errors.New("failures were reported")
 var errSomeFailed = fmt.Errorf("%w: some sessions failed", errReported)
 
 // errBusy means another claudes holds the run lock.
-var errBusy = errors.New("another claudes is changing sessions")
+var errBusy = errors.New("another Claudes is changing sessions")
 
 type refusalError struct{ error }
 

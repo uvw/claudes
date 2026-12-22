@@ -1,4 +1,4 @@
-# Contributing to claudes
+# Contributing to Claudes
 
 ## Design rules
 
@@ -14,7 +14,7 @@
    interface, and the terminal handoffs (`logs`, `attach`, passthrough, and
    `session resume`) only through `cli.App.Exec`, so every command can be tested
    with a fake.
-3. Each file and directory claudes reads or writes belongs to one package, and
+3. Each file and directory Claudes reads or writes belongs to one package, and
    only that package opens it; the others call it.
 
    | File or directory                                                                                                      | Owner                  |
@@ -28,18 +28,18 @@
    | `~/.claude/plugins/installed_plugins.json`, and each plugin's `.mcp.json`, `.claude-plugin/plugin.json`, and MCP files | `internal/mcp`         |
    | `managed-mcp.json`                                                                                                     | `internal/mcp`         |
    | cswap's `sequence.json` and the profile directories under its `sessions`, read only                                    | `internal/cswap`       |
-   | `moves.json`, in claudes' state directory                                                                              | `internal/transcripts` |
+   | `moves.json`, in Claudes' state directory                                                                              | `internal/transcripts` |
    | Session archives, which `session export` writes and `session import` reads                                             | `internal/transcripts` |
-   | `trashed.json`, in claudes' state directory, and the system trash                                                      | `internal/trash`       |
-   | `run.lock`, in claudes' state directory                                                                                | `internal/files`       |
-   | `arrivals`, in claudes' state directory                                                                                | `internal/cli`         |
+   | `trashed.json`, in Claudes' state directory, and the system trash                                                      | `internal/trash`       |
+   | `run.lock`, in Claudes' state directory                                                                                | `internal/files`       |
+   | `arrivals`, in Claudes' state directory                                                                                | `internal/cli`         |
    | The park file                                                                                                          | `internal/park`        |
    | `config.yaml`                                                                                                          | `internal/config`      |
-   | The directories claudes keeps its own files in                                                                         | `internal/paths`       |
+   | The directories Claudes keeps its own files in                                                                         | `internal/paths`       |
    | The cached `claude --version`                                                                                          | `internal/compat`      |
    | The installed agent skill                                                                                              | `internal/cli`         |
 
-   Nothing in claudes writes `~/.claude.json`, the settings files, `.mcp.json`
+   Nothing in Claudes writes `~/.claude.json`, the settings files, `.mcp.json`
    files, plugin files, `managed-mcp.json`, or cswap's files. Each account's
    Claude Code directory holds the same files as `~/.claude`, with the same
    owners.
@@ -52,30 +52,34 @@
 5. Code that differs by platform goes in `_unix.go` and `_windows.go` files with
    build tags, never in runtime checks.
 6. Keep to the README's [goals and non-goals](../README.md#goals-and-non-goals):
-   claudes manages Claude Code sessions and does not orchestrate agents or
-   support other coding agents.
-7. Unknown commands pass through to `claude agents`. A new claudes command name
+   Claudes closes gaps in Claude Code, a few small jobs done right. It never
+   carries a session across the user's trust boundary, does not orchestrate
+   agents, and supports no other coding agent. Decision 29 in
+   [decisions.md](decisions.md) says why.
+7. Unknown commands pass through to `claude agents`. A new Claudes command name
    or alias hides a `claude agents` argument of the same name, so check
    `claude agents --help` before adding one.
 8. Safeguards, such as `--wait`, `--confirm`, and `--dry-run`, are flags, never
-   defaults: claudes is an emergency tool
+   defaults: a command does what you typed
    ([decision 6](decisions.md#6-safeguards-are-opt-in)).
 
 ## Docs
 
-The README's [Documentation](../README.md#documentation) table lists every doc.
+The README's [Documentation](../README.md#documentation) table lists the docs
+for users, and its [Development](../README.md#development) section the rest.
 Update a doc in the same change as the code it describes.
 
-1. `README.md` is the front page: what claudes does, installing it, and a table
-   of every command. Keep it short; detail goes in the user docs below it.
-   `docs/install.md` covers installing, shell setup, and the agent skill,
-   `docs/guide.md` how commands act and stay safe, and `docs/reference.md`
-   output, exit codes, configuration, and files. The installers print a link to
-   the README's `#shell-setup` section, so that heading stays in the README.
+1. `README.md` is the front page: the gaps Claudes closes today, installing it,
+   and a table of every command. Keep it short; detail goes in the user docs
+   below it. `docs/install.md` covers installing, shell setup, and the agent
+   skill, `docs/guide.md` how commands act and stay safe, and
+   `docs/reference.md` output, exit codes, configuration, and files. The
+   installers print a link to the README's `#shell-setup` section, so that
+   heading stays in the README.
 2. `docs/decisions.md` records each settled choice, why, and the alternatives.
    It holds only what matters for the tool's design, behavior, critical
    operations, and safety, and that the code and the other docs do not already
-   say. How claudes renders a path or a table, which library it uses, and how CI
+   say. How Claudes renders a path or a table, which library it uses, and how CI
    and releases run are evident elsewhere and get no entry. Give each entry its
    why and the alternatives weighed, with any measurements, and link the guide
    or the reference for the rule itself. It is a living record: when a choice
@@ -91,6 +95,13 @@ Update a doc in the same change as the code it describes.
    repository. Update it in the same change as any command, flag, or safety rule
    it describes.
 
+When you raise `compat.Tested`, check each row of the README's
+[Today's gaps](../README.md#todays-gaps) against that Claude Code, and update
+the date and version above the table. A row goes when Claude Code closes its
+gap: a stale row is worse than none. The website has the same table in
+`site/src/landing/gaps.ts`, so change both: its build fails when the two differ,
+or when the version is older than the newest one in `compat.Tested`.
+
 The [website](#website) publishes the user docs and the README's "Commands"
 section, and its landing page shows the README's example output and install
 commands. Edit them here, never in `site/`.
@@ -103,6 +114,14 @@ output, run `hack/demo.sh`, which needs Docker, to render it again from
 Say "directory", "dir" in column headers and placeholders such as `DIR`, or
 "path" for a full path, in docs, help, messages, and code comments alike. Never
 say "folder".
+
+"Claudes" is a name, so write it with a capital letter in docs, help, and
+messages. Write it in lowercase only as code: the command, a file, a URL, or the
+`claudes:` that starts an error. "Claude" is the model, and "Claude Code" the
+tool Claudes works with.
+
+Tell the reader what a job costs and where its data goes, when either is a fair
+question. Never suggest that Claudes encrypts, protects, or uploads anything.
 
 Prettier wraps Markdown at 80 columns. Run
 `tools/node_modules/.bin/prettier --write` on a doc after editing it rather than
@@ -151,7 +170,7 @@ Every tool the checks run has a pinned version. These pins are updated or
 checked each week:
 
 1. staticcheck, govulncheck, and go-licenses are `tool` lines in `tools/go.mod`,
-   a module of its own, so their dependencies stay out of the `go.mod` claudes
+   a module of its own, so their dependencies stay out of the `go.mod` Claudes
    ships, its notices, and the govulncheck scan. `go tool -modfile=tools/go.mod`
    builds each from that module and runs it on this one. Dependabot updates
    them.
@@ -204,11 +223,12 @@ CI runs the Go checks on Linux and Windows, each on Intel and Arm, and on macOS,
 except `gofmt`, which skips Windows. Windows on Arm runs the tests without the
 race detector, which Go lacks there. The coverage floor of 80%
 (`.github/workflows/hack/coverage.sh`) and govulncheck run on Linux on Intel,
-and the notices, the Markdown checks, zizmor, and gitleaks on Linux. Each
-platform also builds and runs the release binary
-(`.github/workflows/hack/smoke.sh`) and installs it with its install script.
+and the notices, the Markdown checks, zizmor, and gitleaks on Linux. Linux and
+Windows on Intel, and macOS, also build and run the release binary
+(`.github/workflows/hack/smoke.sh`) and install it with its install script.
 macOS does that inside its Go job, on Intel; `.github/workflows/ci.yaml` says
-why. A finding from zizmor or gitleaks fails CI.
+why. A release tests all six archives. A finding from zizmor or gitleaks fails
+CI.
 
 A pull request needs two checks to merge: "CI (all green)", which fails unless
 every job CI needed passed, and "Pull request title", a workflow of its own
@@ -223,7 +243,8 @@ sure the list doesn't match it; `changes.sh test` checks the script, and CI runs
 it.
 
 CI builds the website only when a change touches `site/`, `docs/`, the README,
-the Node version, or CI itself. The same script holds that list.
+`internal/compat/compat.go`, the Node version, or CI itself. The same script
+holds that list.
 
 The release pull request runs every job. A release runs every job but the
 website's, since no archive contains the site.
@@ -254,7 +275,8 @@ npm run preview --prefix site           # serves site/dist
 2. **The landing page reads the README.** It takes its terminal output from the
    README's `console` blocks and checks its install commands against the README,
    so a change there can fail the site's build. `site/src/landing/` holds that,
-   and the script that draws the sessions' lines.
+   and the script that draws the sessions' lines. [Docs](#docs) says how its
+   "Today's gaps" table stays true.
 3. **The build checks itself.** It fails on a broken link or anchor, in the site
    or into the repository, on a character the site's font lacks, and on a code
    block without a language. Use `console` for a session, with `$` and a space
@@ -283,7 +305,7 @@ asks for a version with security advisories. Drop the override once
 css-what 8 or later.
 
 A pull request that changes only the site is `docs(site)` or `ci(site)`. `feat`
-or `fix` in its title would release a new claudes with nothing new in it.
+or `fix` in its title would release a new Claudes with nothing new in it.
 
 ## Tests
 
@@ -297,7 +319,7 @@ fails without it, and CI keeps total coverage at 80% or more.
 2. `test/e2e` builds the real `claudes` and a fake `claude`
    (`test/e2e/fakeclaude`), puts only the fake on `PATH`, and runs the binary as
    a subprocess. It covers what the in-process fake cannot: process launch, the
-   environment, exit codes, quoting, and the files claudes writes. It runs on
+   environment, exit codes, quoting, and the files Claudes writes. It runs on
    Linux, macOS, and Windows, and `cmdshim_windows_test.go` checks npm's
    `claude.cmd` shim.
 3. `internal/jobs` tests check `pins.json` byte for byte against the format
@@ -311,7 +333,7 @@ fails without it, and CI keeps total coverage at 80% or more.
    through `.github/workflows/hack/compat-live.sh`, which starts a background
    job and so runs only in CI.
 6. Fuzz targets check what must hold for any input:
-   1. `internal/shell`: every word claudes quotes, and every command it prints,
+   1. `internal/shell`: every word Claudes quotes, and every command it prints,
       reaches sh, bash, zsh, and pwsh unchanged. Each target runs the shells
       installed, and skips when there are none.
    2. `internal/transcripts`: no transcript bytes panic the readers, a session
@@ -336,9 +358,9 @@ fails without it, and CI keeps total coverage at 80% or more.
    inputs and opens an issue labeled `fuzz`.
 
 7. Untested on purpose: the terminal `claude.Exec` hands over. Check it by hand
-   in a terminal, on each platform it changes. On Windows, where claudes waits
+   in a terminal, on each platform it changes. On Windows, where Claudes waits
    for the child instead of becoming it, a test checks that the child ends with
-   claudes while what the child started does not.
+   Claudes while what the child started does not.
 
 ## Pull requests
 

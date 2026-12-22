@@ -1,14 +1,14 @@
-# Using claudes
+# Using Claudes
 
-How claudes names and handles sessions, what each kind of command does, and how
+How Claudes names and handles sessions, what each kind of command does, and how
 it keeps work from being lost. The [README](../README.md#commands) lists every
 command; `claudes COMMAND --help` describes each one's flags.
 
-## Words claudes uses
+## Words Claudes uses
 
 - **Background session (`bg`):** one started with `claude --bg`. It has a job
   id, and agent view can stop, respawn, and remove it.
-- **Interactive session (`tty`):** Claude Code running in a terminal. claudes
+- **Interactive session (`tty`):** Claude Code running in a terminal. Claudes
   leaves these alone unless you ask, since stopping one ends that terminal's
   session.
 - **Mid-turn:** a session that is `busy`, `waiting` on a question, or running a
@@ -16,7 +16,7 @@ command; `claudes COMMAND --help` describes each one's flags.
   prompt instead. `--ping` also prompts a session that leads an agent team with
   teammates at work, so it can start them again.
 - **Pin:** agent view's Ctrl+T. Bulk commands skip pinned sessions.
-- **Park:** claudes' record of a session it stopped and means to bring back, in
+- **Park:** Claudes' record of a session it stopped and means to bring back, in
   `parked.json`. `claudes resume` reads it.
 - **Target:** how you name a session: its name, job id, session id, or short id
   (the first eight characters of the session id). See
@@ -26,11 +26,11 @@ command; `claudes COMMAND --help` describes each one's flags.
 
 ## Commands
 
-`claudes` with no command, or with arguments that are not a claudes command,
+`claudes` with no command, or with arguments that are not a Claudes command,
 runs `claude agents` with those arguments. So a mistyped command, such as
 `claudes lst`, opens agent view rather than failing. `claudes -- ARGS` always
-passes through, even when ARGS starts with a claudes command name, so a script
-stays correct if claudes adds a command of the same name. In PowerShell with
+passes through, even when ARGS starts with a Claudes command name, so a script
+stays correct if Claudes adds a command of the same name. In PowerShell with
 `claudes init` loaded, quote it as `claudes '--' ARGS`: a PowerShell function
 never receives a bare `--`. `claudes COMMAND --help` describes each command and
 its flags.
@@ -40,20 +40,6 @@ Some commands answer to a second name: `list` for `ls`, `respawn` for `restart`,
 `log` for `logs`, `info` for `session show`, and `teams` for `team`. `team`
 alone runs `team ls`. `restart --all` is `restart --pinned`, as in
 `claude respawn --all`.
-
-A ping cuts off a turn in progress, and each session takes the `-m` message as
-its next prompt. Without `-m`, `ping` sends "Pick up where you left off.". Every
-argument to `ping` is a target. One that names no session stops `ping` before it
-pings any, so a message typed without `-m` pings nothing. A message that starts
-with `-` is refused, since `claude` would read it as an option. `restart --ping`
-and `resume --ping` send "Claude Code was restarted while you were working. Pick
-up where you left off." to the sessions that were mid-turn; `ping.text` in
-[Configuration](reference.md#configuration) or `--ping-text` changes both. `gc`
-removes through `claude rm`, which keeps each conversation, so `session resume`
-still finds it, and deletes the session's worktree only when that is safe. After
-its removals, `gc` lists the sessions again, and reports a job still listed as a
-failure, with what `claude rm` printed, such as the `--discard-unpushed` value
-it asks for.
 
 ### Listing sessions
 
@@ -85,31 +71,65 @@ sessions have no job, so they show `-`, as does a field Claude Code stops
 writing. A session with no process runs no subagents or shells, whatever its
 `state.json` lists.
 
+### Sending a message
+
+`claudes ping NAME -m "MSG"` sends a background session a message as its next
+prompt. Claude Code has no command for messaging a running session, so Claudes
+stops it and resumes it with the message, which cuts off a turn in progress. A
+stopped session is resumed with it. Without `-m`, `ping` sends "Pick up where
+you left off.".
+
+Every argument to `ping` is a target. One that names no session stops `ping`
+before it pings any, so a message typed without `-m` pings nothing. A message
+that starts with `-` is refused, since `claude` would read it as an option.
+
+`restart --ping`, `hop --ping`, and `resume --ping` send "Claude Code was
+restarted while you were working. Pick up where you left off." to the sessions
+that were mid-turn. `resume --ping` also sends it to every session you name that
+wasn't paused. `--ping-text` changes the text for one run, and `ping.text` in
+[Configuration](reference.md#configuration) changes both messages for good.
+
+### Taking finished sessions off the list
+
+`claudes gc` takes background sessions last active over 7 days ago off agent
+view's list, through `claude rm`. `--older-than` changes the 7 days. Pinned
+sessions stay unless you add `--pinned`, and paused ones always stay unless you
+name them.
+
+`claude rm` keeps each conversation, so `claudes session resume` still finds it.
+It also deletes the session's worktree when that is safe, and a session cannot
+resume in a directory that is gone. Copy it to another one first, with
+`claudes session mv NAME DIR`.
+
+After its removals, `gc` lists the sessions again. It reports a job still listed
+as a failure, with what `claude rm` printed, such as the `--discard-unpushed` or
+`--force-remove-worktree` value it asks for.
+
 ### Common flags
 
-| Flag                      | Commands                                                           | Effect                                                              |
-| ------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| `-n`, `--dry-run`         | `restart`, `pause`, `resume`, `gc`, `session gc`                   | Show the plan and change nothing                                    |
-| `-c`, `--confirm`         | `restart`, `pause`, `resume`, `gc`, `session gc`                   | Ask y/N before changing anything                                    |
-| `-s`, `--skip NAME`       | `restart`, `pause`, `resume`                                       | Leave out a session, matched like a target                          |
-| `-w`, `--wait`            | `restart`, `pause`                                                 | Wait for busy sessions to go idle first                             |
-| `--timeout AGE`           | `restart`, `pause`                                                 | With `--wait`, give up after this long; 30m by default              |
-| `-p`, `--ping`            | `restart`, `resume`                                                | Prompt sessions that were mid-turn so they carry on                 |
-| `--ping-text TEXT`        | `restart`, `resume`                                                | The prompt to send; implies `--ping`                                |
-| `--interactive`           | `restart`, `pause`                                                 | Also stop interactive sessions, and print their resume commands     |
-| `--interactive-bg`        | `restart`, `resume`                                                | Resume interactive sessions in the background, not print commands   |
-| `-u`, `--outdated`        | `restart`                                                          | Only sessions on an older Claude Code                               |
-| `--pinned`                | `restart`, `pause`, `gc`                                           | Without targets, take pinned sessions too                           |
-| `--forget`                | `resume`                                                           | Drop the named sessions from the park list                          |
-| `-j`, `--parallel N`      | `restart`, `pause`, `resume`, `ping`                               | Handle up to N sessions at a time; 4 by default                     |
-| `-x`, `--wide`            | `ls`, `session ls`                                                 | Add columns: see [Listing sessions](#listing-sessions)              |
-| `-i`, `--in DIR`          | `ls`, `where`, `session ls`, `du`, `search`, `triage`              | Only sessions run in DIR or below it                                |
-| `--older-than AGE`        | `gc`                                                               | Without targets, only sessions finished over AGE ago; 7d            |
-| `--force`                 | `restart`, `pause`, `resume`, `ping`, `stop`, `gc`, `pin`, `unpin` | Act although a compatibility check failed                           |
-| `-A`, `--account ACCOUNT` | every command that lists or acts on sessions                       | Only that account's sessions; `--as` too; see [Accounts](#accounts) |
-| `-o`, `--output`          | the commands in [Output](reference.md#output)                      | Print `text`, `json`, or `yaml`                                     |
-| `-v`, `--verbose`         | every command                                                      | Log each `claude` call and step to stderr                           |
-| `--color WHEN`            | every command                                                      | Color `always`, `never`, or `auto`: [Colors](reference.md#colors)   |
+| Flag                      | Commands                                                           | Effect                                                                                                        |
+| ------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `-n`, `--dry-run`         | `restart`, `pause`, `resume`, `gc`, `session gc`                   | Show the plan and change nothing                                                                              |
+| `-c`, `--confirm`         | `restart`, `pause`, `resume`, `gc`, `session gc`                   | Ask y/N before changing anything                                                                              |
+| `-s`, `--skip NAME`       | `restart`, `pause`, `resume`                                       | Leave out a session, matched like a target                                                                    |
+| `-w`, `--wait`            | `restart`, `pause`                                                 | Wait for busy sessions to go idle first                                                                       |
+| `--timeout AGE`           | `restart`, `pause`                                                 | With `--wait`, give up after this long; 30m by default                                                        |
+| `-p`, `--ping`            | `restart`, `resume`                                                | Prompt sessions that were mid-turn, so they carry on; on `resume`, also the ones you name that weren't paused |
+| `--ping-text TEXT`        | `restart`, `resume`                                                | The prompt to send; implies `--ping`                                                                          |
+| `--interactive`           | `restart`, `pause`                                                 | Also stop interactive sessions, and print their resume commands                                               |
+| `--interactive-bg`        | `restart`, `resume`                                                | Resume interactive sessions in the background, not print commands                                             |
+| `-u`, `--outdated`        | `restart`                                                          | Only sessions on an older Claude Code                                                                         |
+| `--pinned`                | `restart`, `pause`, `gc`                                           | Without targets, take pinned sessions too                                                                     |
+| `--forget`                | `resume`                                                           | Drop the named sessions from the park list                                                                    |
+| `-j`, `--parallel N`      | `restart`, `pause`, `resume`, `ping`                               | Handle up to N sessions at a time; 4 by default                                                               |
+| `-x`, `--wide`            | `ls`, `session ls`                                                 | Add columns: see [Listing sessions](#listing-sessions)                                                        |
+| `-i`, `--in DIR`          | `ls`, `where`, `session ls`, `du`, `search`, `triage`              | Only sessions run in DIR or below it                                                                          |
+| `--older-than AGE`        | `gc`                                                               | Without targets, only sessions finished over AGE ago; 7d                                                      |
+| `--force`                 | `restart`, `pause`, `resume`, `ping`, `stop`, `gc`, `pin`, `unpin` | Act although a compatibility check failed                                                                     |
+| `-A`, `--account ACCOUNT` | every command that lists or acts on sessions                       | Only that account's sessions; `--as` too; see [Accounts](#accounts)                                           |
+| `-o`, `--output`          | the commands in [Output](reference.md#output)                      | Print `text`, `json`, or `yaml`                                                                               |
+| `-v`, `--verbose`         | every command                                                      | Log each `claude` call and step to stderr                                                                     |
+| `--color WHEN`            | every command                                                      | Color `always`, `never`, or `auto`: [Colors](reference.md#colors)                                             |
 
 `hop` takes the flags of `restart` except `--outdated`, `--pinned`, `--all`, and
 `--to`. `restart --to ACCOUNT` moves the named sessions to ACCOUNT, as `hop`
@@ -142,7 +162,7 @@ process and its MCP servers, so four keeps the load bounded.
 
 Progress lines and the report keep the plan's order, however the sessions
 finish, so a slow session holds back the lines after it. The session running
-claudes goes last, alone, once every other session has finished.
+Claudes goes last, alone, once every other session has finished.
 
 ## Naming sessions
 
@@ -176,12 +196,13 @@ does. Every other command refuses a path with exit 4, so `stop .` never reaches
 a whole directory tree. List the directory first, and name the sessions it
 shows.
 
-Sessions reuse names over time, so for `session show`, `resume`, `mv`, and `cd`
-a name picks the newest session that has it.
+Sessions reuse names over time. In `session show`, `resume`, `mv`, `export`, and
+`where --one`, and in `cd` and `mcp ls`, a name picks the newest session that
+has it. To export an older one, use its id.
 
 ## Safety
 
-claudes is built to restart and stop sessions without losing work:
+Claudes acts on live work, so it takes care not to lose any:
 
 1. **Pins protect sessions.** Pins are agent view's own (Ctrl+T, stored in
    `~/.claude/jobs/pins.json`). Bulk `restart`, `pause`, and `gc` skip pinned
@@ -193,16 +214,16 @@ claudes is built to restart and stop sessions without losing work:
    stops it and resumes it with a prompt instead, and `--wait` waits for busy
    ones first.
 3. **Nothing is stopped that can't come back.** Before stopping a session it
-   will resume, claudes parks it, waits for its process to end, then resumes it.
+   will resume, Claudes parks it, waits for its process to end, then resumes it.
    If the resume fails, the session stays parked for `claudes resume`. `pause`,
    `ping`, and a restart that resumes a session leave it running when its
    directory is gone, since it could not come back. `stop` stops it anyway.
 4. **A resumed session keeps its settings.** Claude Code wakes a background
    session with the options it started with, such as `--model` and
    `--permission-mode`, so a ping, a restart, or `resume` keeps them.
-5. **Restarts are checked.** After a restart, claudes checks that each respawned
+5. **Restarts are checked.** After a restart, Claudes checks that each respawned
    session is running again.
-6. **Its own session goes last.** The session running claudes is handled alone,
+6. **Its own session goes last.** The session running Claudes is handled alone,
    after every other session has finished and everything else is printed,
    because stopping it ends the command.
 7. **Agent teams stay intact.** Stopping a session that leads an agent team also
@@ -212,18 +233,21 @@ claudes is built to restart and stop sessions without losing work:
    teammates that stop with it, and a pinged lead can start them again. Check
    the `AGENTS` column of `claudes ls` before you `stop` or `ping` one.
 8. **Ctrl-C is graceful.** The first one lets the sessions in hand finish,
-   starts no more, and lists the rest, untouched. A second one ends claudes at
+   starts no more, and lists the rest, untouched. A second one ends Claudes at
    once. On macOS and Linux, SIGTERM and SIGHUP do the same, so a tool's timeout
    or a closed terminal still gets the report.
 9. **Unfamiliar data stops it.** See
    [Compatibility](reference.md#compatibility).
-10. **One claudes changes sessions at a time.** Commands that stop, start,
-    remove, or pin sessions take a lock, `run.lock` in claudes' state directory,
+10. **One Claudes changes sessions at a time.** Commands that stop, start,
+    remove, or pin sessions take a lock, `run.lock` in Claudes' state directory,
     so two runs cannot stop the same session twice. A second one stops before it
     changes anything; `--dry-run` and the commands that only look never wait.
-    The lock names the claudes that holds it, so one that was suspended, such as
-    on a closed laptop lid, keeps it. A claudes that crashed frees it within 30
+    The lock names the Claudes that holds it, so one that was suspended, such as
+    on a closed laptop lid, keeps it. A Claudes that crashed frees it within 30
     seconds.
+11. **Your sessions stay yours.** Claudes itself goes online only for
+    `claudes upgrade`. What a session holds goes only to your own Claude, when
+    you ask for it with `--handoff`, a ping, or a resume.
 
 ### Interactive sessions
 
@@ -254,9 +278,10 @@ says `yes`, and `--stopped` keeps the rest. They go with every other flag, but
 not with each other. `--wide` adds a `BRANCH` column with the git branch each
 session ran in. `session where --one` fails unless exactly one session matches,
 for scripts. `session resume` refuses a session that is still running, since
-resuming it would start a copy; `--bg` (`-b`) resumes in the background.
-`session search` finds a session by what was said in it; see
-[Searching past sessions](#searching-past-sessions).
+resuming it would start a copy; `--bg` (`-b`) resumes in the background. A
+session whose directory is gone is refused too: copy it to another one first,
+with `claudes session mv NAME DIR`. `session search` finds a session by what was
+said in it; see [Searching past sessions](#searching-past-sessions).
 
 `session ls` shows the space each session takes on disk: its transcript, its
 subagent transcripts and tool results, older copies `session mv` left, and
@@ -271,261 +296,6 @@ subagent and file-history directories whose transcript is gone. `--top 10`
 (`-t 10`) also lists the 10 sessions that take the most space, with the share
 their sidecar directory of tool results and subagent transcripts takes.
 
-`session gc` removes past sessions with everything Claude Code keeps for each:
-transcript, subagent transcripts and tool results, older copies, file history,
-session-env directory, and debug log. They go to the system trash (the macOS
-Trash, the Windows Recycle Bin, or the freedesktop.org trash on Linux), and
-`session restore` puts them back
-([Restoring past sessions](#restoring-past-sessions)). `--purge` deletes them
-for good. Windows deletes an item too big for the Recycle Bin, or on a drive
-without one, for good, without asking. Without flags it removes:
-
-1. Empty sessions, which never got a prompt.
-2. Older copies `session mv` left, keeping the newest.
-3. Leftovers: subagent and file-history directories whose transcript is gone.
-
-`session.gc.kinds` in [Configuration](reference.md#configuration) changes that
-list.
-
-A session is empty only when its transcript holds nothing but records claudes
-knows Claude Code writes about a session, such as its mode and title. A record
-type claudes does not know, a record with a message, or a line that does not
-parse keeps the session, since Claude Code adds and renames record types.
-
-`--empty`, `--copies`, `--leftovers`, `--trivial`, `--headless`, `--gone` (the
-session's directory no longer exists), and `--older-than 90d` pick exactly those
-kinds instead. A trivial session changed no file and made no tool call, and
-either only ran slash commands, such as `/login`, or got one prompt, such as a
-quick health check. A headless session is a one-shot a program ran with
-`claude -p` or the Agent SDK, which nobody opened in a terminal: one prompt, any
-tool calls, and no file changed, such as a tool that runs `git diff` to write a
-commit message. Its answer went to the program that asked, so the transcript
-holds nothing to resume. A session named with `/rename`, one an agent team's
-lead started, and one with file history are never trivial or headless. To tell,
-claudes reads each transcript up to 2 MB in full; a bigger one is neither, and
-neither is one with a record type claudes does not know or a line that does not
-parse. Targets remove exactly the sessions named.
-
-`--junk` takes everything that holds nothing to resume: the three default kinds,
-trivial sessions, and headless ones. It leaves out `--gone`, which also matches
-a disk that is only unplugged, `--older-than`, since age says nothing about
-value, and `--sidecars`, which trims rather than removes. Without flags,
-`session gc` ends its plan with what `--junk` would take besides, so
-`session gc --dry-run` is enough to see everything there is to clean up.
-
-`claude purge [path]` deletes a whole project's data for good: its transcripts,
-tasks, file history, and its entry in `~/.claude.json`. `session gc` works one
-session at a time and moves sessions to the trash, so `session restore` undoes
-it.
-
-A program that runs `claude -p` can leave no session behind at all by passing
-`--no-session-persistence`. `--dry-run` shows the plan and what it frees, and
-`--confirm` asks y/N before it removes anything.
-
-`--sidecars` keeps every session and trims its sidecar directory instead, which
-is often most of a big session (`session du --top 10` shows how much). It takes
-the big command outputs Claude Code saved under `tool-results`. The transcript
-keeps a preview of each, so the session resumes with everything the model saw,
-but cannot read a saved output again. With `--older-than 30d`, it also takes the
-subagent transcripts of sessions idle that long. Such a session still resumes,
-but cannot continue a subagent it ran, and `claudes logs X/TEAMMATE` has nothing
-to show. With `--sidecars`, `--older-than` removes no whole session.
-
-`session gc` never removes a running session, one agent view still lists
-(`claudes gc` removes those from the list first), a parked one, or the session
-running claudes. Without targets, it also leaves alone anything that changed in
-the last day. It checks again which sessions run just before removing, and only
-removes paths under `~/.claude` named by the session's id.
-
-`session triage` sorts past sessions into three groups and changes nothing:
-
-1. **Remove:** what `session gc --junk` takes: the default kinds, and trivial
-   and headless sessions. It prints the `session gc` command that removes them,
-   which names each session when `-i` or `-l` narrows the sort.
-2. **Review:** sessions with one prompt, or only slash commands, that changed no
-   file and made at most 20 tool calls, and that were neither named with
-   `/rename` nor started by an agent team. Whether to keep one takes reading its
-   prompt: a commit message or a quick lookup can go, while findings or a
-   decision should stay. `-o json` gives each one's first and last prompt, and
-   the [agent skill](install.md#agent-skill) tells an agent how to judge them.
-   Remove the ones you pick with `session gc ID...`.
-3. **Keep:** everything else, counted by reason, such as more than one prompt,
-   changed files, or running.
-
-`-i DIR` and `-l 7d` sort only the sessions run in `DIR` or below it, or active
-in the last 7 days, and leave out leftover directories, as `session du` does.
-
-`session mv` (or `move`) copies a session's transcript, with its subagent
-transcripts and tool results, into the project directory Claude Code uses for
-`DIR`, which must already exist. Use it after cloning a repository mid-session,
-or when the work outgrew its directory. It keeps the original and prints the
-command that removes it, then the command that resumes the copy.
-
-It refuses:
-
-1. A running session, except the one running claudes: copy that one, then exit
-   it and run the printed command.
-2. When it cannot tell which sessions run, unless you pass `--force`.
-3. When `DIR` already holds a copy, which may have newer work, or a subagent
-   directory of the session.
-4. When recent sessions live in project directories claudes would not name that
-   way, so it would copy to the wrong one. `--force` goes ahead.
-5. When `claude agents` lists something claudes does not recognize, before it
-   removes a job (see [Compatibility](reference.md#compatibility)). `--force`
-   goes ahead, and also lets `session resume --bg` start one.
-
-It copies into a temporary directory first and renames the copy into place, so a
-copy that fails partway leaves nothing behind, and running `mv` again starts
-over.
-
-`--resume` (`-r`) resumes the copy at once, and `--rm` moves the original to the
-system trash once every file of the copy matches it byte for byte.
-`--rm --purge` deletes it for good. `--rm` refuses the session running claudes,
-which writes to its transcript until it exits.
-
-For a stopped background session, `mv` also removes its job with `claude rm`, as
-`gc` does, and keeps the options Claude Code saved for the job, such as
-`--model` and `--permission-mode`. A job wakes in the directory it started in,
-wherever `claude --bg --resume` runs from, so the old job would resume the
-session in the old directory. The next `session resume --bg` starts a new job in
-`DIR` with the saved options. `mv` keeps the job, and says why, when:
-
-1. The job is not stopped, such as one that started again after claudes listed
-   it.
-2. The session is paused, since `claudes resume` wakes it where it was paused.
-3. claudes cannot read the job's saved options, such as a `state.json` without
-   its `respawnFlags`.
-
-Until such a job is gone, `session resume --bg` refuses the session and prints
-the `claudes gc` command that removes the job. When `claude rm` fails or leaves
-the job listed, `mv` shows claude's output and the same `claudes gc` command.
-
-A copy's transcript still names the old directory until it is first resumed from
-the new one, so claudes records each move in `moves.json`, with the options of
-any job it removed. `session where`, `cd`, and `session resume` then use the new
-directory right away.
-
-`mv` copies rather than moves, so a failure cannot lose the original
-([decision 20](decisions.md#20-past-sessions-come-from-their-transcripts)).
-claudes also reads the `relocated` entry Claude Code writes in a transcript it
-moved itself, so such a session resumes from its new directory.
-
-### Moving sessions between machines
-
-`session export` writes a past session to a zip archive, and `session import`
-unpacks it on another machine, which can run another OS. Nothing in Claude Code
-does this: `--teleport` only pulls web sessions down, and `/export` writes text,
-not a session you can resume.
-
-```sh
-claudes session export api-work --handoff
-claudes session import api-work.claudes.zip --resume
-```
-
-The archive holds the transcript, subagent transcripts, tool results, and file
-history, so `/rewind` still works. `manifest.json` records the session's
-directory, git repository, remote, branch, and `git status`, plus the home
-directory, the OS, and the Claude Code version
-([Session archives](reference.md#session-archives)). The archive holds
-everything the session saw, secrets included, so export warns about that and
-prints where it wrote the file. `--output` (`-o`) names the archive, which must
-end in `.zip`; it defaults to `NAME.claudes.zip` in the current directory. An
-existing file is refused unless you pass `--force`.
-
-`export` refuses a running session, since what it says after the export would
-not travel. The session running claudes is the exception: the archive holds it
-up to the moment of the export.
-
-`--handoff` adds `handoff.md`, which the session writes itself under fixed
-headings: Goal, Where it stands, Next steps, Open questions, and Files in play.
-claudes runs
-`claude -p --resume ID --fork-session --no-session-persistence PROMPT`, so the
-session's own transcript stays as it was and no extra session is saved. It costs
-one model call, so it is opt-in. A failed call writes no archive.
-
-`import` unpacks the session into `--to DIR`, or into the clone of its git
-remote that claudes finds in the current directory or in a directory a past
-session ran in. With neither, or with several clones outside the current
-directory, it refuses and asks for `--to`. It writes into the account claudes
-runs as, or the one `--account` (`-A`) names, through the same staged copy
-`session mv` makes, so a failure leaves nothing behind.
-
-Paths in the session's records are mapped to this machine by these rules:
-
-1. The repository's top directory, or the session's directory outside a
-   repository, to `DIR`.
-2. The old home directory to this one, so a different user name works.
-3. Each `--map OLD=NEW`, for a different drive, a WSL path such as
-   `--map 'C:\=/mnt/c'`, and the like. `OLD` is written as the old machine wrote
-   it.
-
-The rule with the longest matching old path wins, and a tie goes to the rule
-listed first. Separators and drive letters are converted, matching ignores case
-for a session from Windows or macOS, and macOS's `/private/var` matches `/var`.
-claudes maps each record's `cwd`, the `file_path`, `path`, and `notebook_path`
-of each tool call's input, and the files a file-history snapshot tracks. Message
-text, tool output, and saved tool results keep the old paths, and a path no rule
-matches stays as it was. Each import prints the rules and how many paths each
-mapped. `--dry-run` (`-n`) prints the same and writes nothing.
-
-`import` refuses:
-
-1. A session id this machine already has, in any account.
-2. An archive of a format this claudes does not know. A newer format asks you to
-   upgrade claudes.
-3. An archive with an entry that is a link, an absolute path, a path that climbs
-   out with `..`, or a name `export` never writes.
-4. When recent sessions live in project directories claudes would not name that
-   way, as `session mv` does. `--force` goes ahead.
-
-Logins, background jobs, and pins never travel. Without `--resume`, `import`
-prints the resume command and sends nothing. `--resume` (`-r`) resumes the
-session in this terminal, and `--resume --bg` (`-b`) resumes it in the
-background. The first prompt it sends holds facts claudes writes, then
-`handoff.md` when the archive has one. The facts are the old and new
-directories, the OS change, the rules and what they mapped, the git remote and
-branch on both machines, and what did not travel: uncommitted changes when
-`git status` differs, a background job, and a pin. When `claude` cannot take
-that prompt as an argument, as npm's `claude.cmd` shim on Windows cannot take a
-line break, claudes writes it to `arrivals/ID.md` in its state directory and
-asks the session to read that file instead.
-
-### Restoring past sessions
-
-`session restore` puts back what claudes moved to the trash: the sessions
-`session gc` removed, the originals `session mv --rm` removed, and the team
-directories and task lists `gc --teams` removed. Without targets, it lists what
-it can put back: each session's id, when it went to the trash, its size, its
-directory, and its name. `-o json` adds each file, where it went in the trash,
-and the command that moved it. `session restore ID` puts every file of that
-session back where it came from, so the session resumes as before. `--dry-run`
-lists the files it would put back, and `--confirm` asks first.
-
-One session's files come from four places, `projects`, `file-history`,
-`session-env`, and `debug`, and the macOS Trash keeps no record of where a file
-came from. So claudes records each file it moves to the trash, and where it
-went, in `trashed.json`. `--purge` records nothing, since nothing is left to put
-back.
-
-It refuses, and puts nothing back, when:
-
-1. Something is at a file's original path, such as a transcript Claude Code
-   wrote again. claudes never replaces a file.
-2. A file is no longer in the trash, such as after you emptied it. It names the
-   file. Once every file of a session has left the trash, claudes forgets the
-   session.
-
-A file it cannot move back, such as one whose directory is now a file, stays in
-the trash and in `trashed.json`. claudes reports what came back and what did
-not, and running `session restore ID` again tries the rest. A moved session
-comes back with its entry in `moves.json`, so it still resumes from the
-directory it moved to.
-
-On Linux, claudes also removes the `.trashinfo` file of each file it puts back,
-so the file manager stops listing it. Windows does not say where in the Recycle
-Bin a file went, so claudes records nothing there: open the Recycle Bin, select
-the files, and choose Restore, which puts each back where it came from.
-
 ### Searching past sessions
 
 `session search QUERY...` (or `grep`) finds sessions by what was said in them,
@@ -537,8 +307,9 @@ upper-case letter after a lower-case one. Chinese, Japanese, Korean, Thai, and
 the other scripts written without spaces between words start a word at every
 character, so `東京` matches in `私は東京に行きました`. A word that starts with
 punctuation, such as `.go`, matches anywhere. Quote words to match them as a
-phrase. It reads every transcript in full, and looks in four places, which rank
-in this order:
+phrase. It reads every transcript in full, on your computer and with no model
+call, so a search costs no tokens. It looks in four places, which rank in this
+order:
 
 1. The session's name.
 2. The prompts you typed.
@@ -550,14 +321,13 @@ It skips slash commands, what the tools returned, which `--tools` adds, and the
 text Claude Code adds itself, such as reminders and compaction summaries. That
 text repeats across sessions and would match everywhere.
 
-A session ranks by its best record: its name, or one prompt, reply, or tool
-call. A record scores its place's weight times how close the words came in it.
-Each place in the list above weighs twice as much as the next. Holding the words
-next to each other, in order, triples the weight, holding every word doubles it,
-and holding some scales it by the share held. So a prompt about a `lock race`
-outranks a session that says `lock` in one prompt and `race` in another, and a
-prompt that holds both words outranks a reply that holds the phrase. More
+The closer your words are to each other, the higher a session ranks, by its best
+single prompt, reply, or tool call. So one prompt about a `lock race` outranks a
+session that says `lock` in one place and `race` in another. A match in the name
+counts most, then one in your prompts, Claude's replies, and tool calls. More
 matches and recent activity rank a session a little higher.
+[Decision 32](decisions.md#32-session-search-scans-every-transcript-with-no-index)
+has the formula.
 
 Each line shows the best match in context, from the best record, and `-o json`
 gives each session's best records. It shows 20 sessions; `--top N` (`-t`)
@@ -566,15 +336,16 @@ These flags narrow the search:
 
 1. `--who you` or `--who claude` matches QUERY only in your prompts or only in
    Claude's replies.
-2. `--ran TEXT` keeps sessions where the Bash tool ran a command containing
-   TEXT, and `--touched PATH` those where Claude edited or wrote a file whose
-   path contains PATH. Neither needs QUERY.
+2. `--ran TEXT` keeps sessions where Claude's Bash tool ran a command containing
+   TEXT. It misses commands Claude ran with its PowerShell tool on Windows;
+   QUERY finds those. `--touched PATH` keeps sessions where Claude edited or
+   wrote a file whose path contains PATH. Neither needs QUERY.
 3. `-e PATTERN` (`--regexp`) matches a regular expression, alone or as well as
    QUERY, in [Go's RE2 syntax](https://pkg.go.dev/regexp/syntax): Perl's,
    without lookaround or backreferences. It matches anywhere, not only at the
    start of a word, and is case-sensitive unless it starts with `(?i)`.
-4. `--in PATH` (`-i`), `--since AGE` (`-l`), and `--branch NAME` narrow the
-   sessions searched, as in `session ls`.
+4. `--in PATH` (`-i`) and `--since AGE` (`-l`) narrow the sessions searched, as
+   in `session ls`, and `--branch NAME` keeps those that ran on a git branch.
 
 Search masks secrets in what it prints, in text and in `-o json`: the session's
 name and every snippet. Each secret prints as `[redacted]`:
@@ -594,10 +365,284 @@ Matching still reads the text as written, so a word inside a masked value finds
 its session. Masking goes by shape, so a secret of a shape it does not know
 still prints. `--no-redact` prints everything as it was written.
 
+### Moving sessions between machines
+
+`session export` writes a past session to a zip archive, and `session import`
+unpacks it on another machine, which can run another OS. Nothing in Claude Code
+does this: `--teleport` only pulls web sessions down, and `/export` writes text,
+not a session you can resume.
+
+```sh
+claudes session export api-work --handoff
+claudes session import api-work.claudes.zip --resume
+```
+
+The archive is a plain zip. It holds the transcript, subagent transcripts, tool
+results, and file history, so `/rewind` still works, and a `manifest.json` that
+records where the session ran
+([Session archives](reference.md#session-archives)). `--output` (`-o`) names it,
+and the name must end in `.zip`. It defaults to `NAME.claudes.zip` in the
+current directory. An existing file is refused unless you pass `--force`.
+
+It holds everything the session saw, secrets included. Claudes writes the file,
+tells you where it is, which session it holds, and that secrets may be in it,
+and stops there. How it travels, and whether you encrypt it first, is up to you.
+
+These stay behind:
+
+1. **Uncommitted changes, and commits you haven't pushed.** Code travels with
+   git.
+2. **The project's memory,** which Claude Code keeps beside the transcripts.
+3. **Logins, background jobs, and pins.**
+
+`export` refuses a running session, since what it says after the export would
+not travel. The session running Claudes is the exception: the archive holds it
+up to the moment of the export.
+
+`--handoff` adds `handoff.md`, a note your own Claude writes under fixed
+headings: Goal, Where it stands, Next steps, Open questions, and Files in play.
+Claudes runs
+`claude -p --resume ID --fork-session --no-session-persistence PROMPT`, so the
+session's own transcript stays as it was and no extra session is saved. It costs
+one model call, so it is opt-in. A failed call writes no archive, as when the
+session's directory is gone. The note reaches the session only through
+`import --resume`.
+
+On the other computer, run `import` inside your clone of the repository. It
+unpacks the session into the clone of its git remote that Claudes finds in the
+current directory, or in a directory a past session ran in. `--to DIR` names the
+directory instead. You need `--to` when Claudes finds no clone, or several
+outside the current directory, and when the session ran in no git repository or
+its directory was gone at export. The session goes into the account Claudes runs
+as, or the one `--account` (`-A`) names, through the same staged copy
+`session mv` makes, so a failure leaves nothing behind.
+
+Paths in the session's records are mapped to this machine by these rules:
+
+1. The repository's top directory, or the session's directory outside a
+   repository, to `DIR`.
+2. The old home directory to this one, so a different user name works.
+3. Each `--map OLD=NEW`, for a different drive, a WSL path such as
+   `--map 'C:\=/mnt/c'`, and the like. `OLD` is written as the old machine wrote
+   it.
+
+The rule with the longest matching old path wins, and a tie goes to the rule
+listed first. Separators and drive letters are converted, matching ignores case
+for a session from Windows or macOS, and macOS's `/private/var` matches `/var`.
+Claudes maps each record's `cwd`, the `file_path`, `path`, and `notebook_path`
+of each tool call's input, and the files a file-history snapshot tracks. Message
+text, tool output, and saved tool results keep the old paths, and a path no rule
+matches stays as it was. Each import prints the rules and how many paths each
+mapped. `--dry-run` (`-n`) prints the same and writes nothing.
+
+`import` refuses:
+
+1. A session id this machine already has, in any account.
+2. An archive of a format this Claudes does not know. A newer format asks you to
+   upgrade Claudes.
+3. An archive with an entry that is a link, an absolute path, a path that climbs
+   out with `..`, or a name `export` never writes.
+4. When recent sessions live in project directories Claudes would not name that
+   way, as `session mv` does. `--force` goes ahead.
+
+Without `--resume`, `import` prints the resume command and sends nothing.
+`--resume` (`-r`) resumes the session in this terminal, in a directory that must
+exist, and `--resume --bg` (`-b`) resumes it in the background. The first prompt
+it sends holds facts Claudes writes, then `handoff.md` when the archive has one.
+The facts are the old and new directories, the OS change, the rules and what
+they mapped, the git remote and branch on both machines, and what did not
+travel: uncommitted changes when `git status` differs, a background job, and a
+pin. When `claude` cannot take that prompt as an argument, as npm's `claude.cmd`
+shim on Windows cannot take a line break, Claudes writes it to `arrivals/ID.md`
+in its state directory and asks the session to read that file instead.
+
+### Moving a session to another directory
+
+`session mv` (or `move`) copies a session's transcript, with its subagent
+transcripts and tool results, into the project directory Claude Code uses for
+`DIR`, which must already exist. Use it after cloning a repository mid-session,
+or when the work outgrew its directory. It keeps the original and prints the
+command that removes it, then the command that resumes the copy.
+
+The project's memory, which Claude Code keeps beside the transcripts, stays with
+the old directory.
+
+It refuses:
+
+1. A running session, except the one running Claudes: copy that one, then exit
+   it and run the printed command.
+2. When it cannot tell which sessions run, unless you pass `--force`.
+3. When `DIR` already holds a copy, which may have newer work, or a subagent
+   directory of the session.
+4. When recent sessions live in project directories Claudes would not name that
+   way, so it would copy to the wrong one. `--force` goes ahead.
+5. When `claude agents` lists something Claudes does not recognize, before it
+   removes a job (see [Compatibility](reference.md#compatibility)). `--force`
+   goes ahead, and also lets `session resume --bg` start one.
+
+It copies into a temporary directory first and renames the copy into place, so a
+copy that fails partway leaves nothing behind, and running `mv` again starts
+over.
+
+`--resume` (`-r`) resumes the copy at once, and `--rm` moves the original to the
+system trash once every file of the copy matches it byte for byte.
+`--rm --purge` deletes it for good. `--rm` refuses the session running Claudes,
+which writes to its transcript until it exits.
+
+For a stopped background session, `mv` also removes its job with `claude rm`, as
+`gc` does, and keeps the options Claude Code saved for the job, such as
+`--model` and `--permission-mode`. A job wakes in the directory it started in,
+wherever `claude --bg --resume` runs from, so the old job would resume the
+session in the old directory. The next `session resume --bg` starts a new job in
+`DIR` with the saved options. `mv` keeps the job, and says why, when:
+
+1. The job is not stopped, such as one that started again after Claudes listed
+   it.
+2. The session is paused, since `claudes resume` wakes it where it was paused.
+3. Claudes cannot read the job's saved options, such as a `state.json` without
+   its `respawnFlags`.
+
+Until such a job is gone, `session resume --bg` refuses the session and prints
+the `claudes gc` command that removes the job. When `claude rm` fails or leaves
+the job listed, `mv` shows claude's output and the same `claudes gc` command.
+
+A copy's transcript still names the old directory until it is first resumed from
+the new one, so Claudes records each move in `moves.json`, with the options of
+any job it removed. `session where`, `cd`, and `session resume` then use the new
+directory right away.
+
+`mv` copies rather than moves, so a failure cannot lose the original
+([decision 20](decisions.md#20-past-sessions-come-from-their-transcripts)).
+Claudes also reads the `relocated` entry Claude Code writes in a transcript it
+moved itself, so such a session resumes from its new directory.
+
+### Cleaning up past sessions
+
+`session gc` moves past sessions to the system trash: the macOS Trash, the
+Windows Recycle Bin, or the freedesktop.org trash on Linux. Each goes with
+everything Claude Code keeps for it: transcript, subagent transcripts and tool
+results, older copies, file history, session-env directory, and debug log.
+[Restoring past sessions](#restoring-past-sessions) says how to put one back.
+`--purge` deletes them for good, and so does Windows, without asking, for an
+item too big for the Recycle Bin or on a drive without one. `--dry-run` shows
+the plan and what it frees, and `--confirm` asks y/N first.
+
+| Kind               | What it takes                                                                                          | Without flags | With `--junk` |
+| ------------------ | ------------------------------------------------------------------------------------------------------ | ------------- | ------------- |
+| `--empty`          | Sessions that never got a prompt                                                                       | yes           | yes           |
+| `--copies`         | Older copies `session mv` left, keeping the newest                                                     | yes           | yes           |
+| `--leftovers`      | Subagent and file-history directories whose transcript is gone                                         | yes           | yes           |
+| `--trivial`        | Sessions that only ran slash commands, such as `/login`, or got one prompt, and made no tool call      | -             | yes           |
+| `--headless`       | One-shots a program ran with `claude -p` or the Agent SDK: one prompt, any tool calls, no file changed | -             | yes           |
+| `--gone`           | Sessions whose directory no longer exists                                                              | -             | -             |
+| `--older-than 90d` | Sessions last active longer ago than that                                                              | -             | -             |
+
+[`--sidecars`](#trimming-big-sessions) trims sessions instead. A kind flag
+replaces the default kinds for one run, and `session.gc.kinds` in
+[Configuration](reference.md#configuration) changes them for good. Without
+flags, `session gc` ends its plan with what `--junk` would take besides.
+`--junk` leaves out `--gone`, which also matches a disk that is only unplugged,
+and `--older-than`, since age says nothing about value. Targets remove exactly
+the sessions named.
+
+When in doubt, a session stays:
+
+1. `session gc` never removes a running session, one agent view still lists
+   (`claudes gc` removes those from the list first), a parked one, or the
+   session running Claudes.
+2. Without targets, it also leaves alone anything that changed in the last day.
+3. Claude Code adds and renames record types. A transcript with a type Claudes
+   does not know, or a line that does not parse, is never empty, trivial, or
+   headless.
+4. A session named with `/rename`, one an agent team's lead started, one with
+   file history, and one whose transcript is over 2 MB are never trivial or
+   headless.
+5. It checks again which sessions run just before removing, and only removes
+   paths under `~/.claude` named by the session's id.
+
+#### Trimming big sessions
+
+`--sidecars` keeps every session and trims its sidecar directory instead, which
+is often most of a big session (`session du --top 10` shows how much). It takes
+the big command outputs Claude Code saved under `tool-results`. The transcript
+keeps a preview of each, so the session resumes with everything the model saw,
+but cannot read a saved output again. With `--older-than 30d`, it also takes the
+subagent transcripts of sessions idle that long. Such a session still resumes,
+but cannot continue a subagent it ran, and `claudes logs X/TEAMMATE` has nothing
+to show. With `--sidecars`, `--older-than` removes no whole session.
+
+#### What Claude Code offers
+
+Claude Code has two related tools. `claude purge [path]` deletes a whole
+project's data for good: its transcripts, tasks, file history, and its entry in
+`~/.claude.json`. And a program that runs `claude -p` can leave no session
+behind at all by passing `--no-session-persistence`.
+
+### Sorting past sessions
+
+`session triage` sorts past sessions into three groups and changes nothing:
+
+1. **Remove:** what `session gc --junk` takes: the default kinds, and trivial
+   and headless sessions. It prints the `session gc` command that removes them,
+   which names each session when `-i` or `-l` narrows the sort.
+2. **Review:** sessions with one prompt, or only slash commands, that changed no
+   file and made at most 20 tool calls, and that were neither named with
+   `/rename` nor started by an agent team. Whether to keep one takes reading its
+   prompt: a commit message or a quick lookup can go, while findings or a
+   decision should stay. `-o json` gives each one's first and last prompt, and
+   the [agent skill](install.md#agent-skill) tells an agent how to judge them.
+   Remove the ones you pick with `session gc ID...`.
+3. **Keep:** everything else, counted by reason, such as more than one prompt,
+   changed files, or running.
+
+`-i DIR` and `-l 7d` sort only the sessions run in `DIR` or below it, or active
+in the last 7 days, and leave out leftover directories, as `session du` does.
+
+### Restoring past sessions
+
+On macOS and Linux, `session restore` puts back what Claudes moved to the trash:
+the sessions `session gc` removed, the originals `session mv --rm` removed, and
+the team directories and task lists `gc --teams` removed. Without targets, it
+lists what it can put back: each session's id, when it went to the trash, its
+size, its directory, and its name. `-o json` adds each file, where it went in
+the trash, and the command that moved it. `session restore ID` puts every file
+of that session back where it came from, so the session resumes as before.
+`--dry-run` lists the files it would put back, and `--confirm` asks first.
+
+One session's files come from four places, `projects`, `file-history`,
+`session-env`, and `debug`, and the macOS Trash keeps no record of where a file
+came from. So Claudes records each file it moves to the trash, and where it
+went, in `trashed.json`. `--purge` records nothing, since nothing is left to put
+back.
+
+It refuses, and puts nothing back, when:
+
+1. Something is at a file's original path, such as a transcript Claude Code
+   wrote again. Claudes never replaces a file.
+2. A file is no longer in the trash, such as after you emptied it. It names the
+   file. Once every file of a session has left the trash, Claudes forgets the
+   session.
+3. One path went to the trash twice, as after two `session gc --sidecars` runs
+   on one session, since Claudes cannot tell which to put back. It names both,
+   so you can move the one you want by hand.
+
+A file it cannot move back, such as one whose directory is now a file, stays in
+the trash and in `trashed.json`. Claudes reports what came back and what did
+not, and running `session restore ID` again tries the rest. A moved session
+comes back with its entry in `moves.json`, so it still resumes from the
+directory it moved to.
+
+On Linux, Claudes also removes the `.trashinfo` file of each file it puts back,
+so the file manager stops listing it.
+
+Windows does not say where in the Recycle Bin a file went, so Claudes records
+nothing there, and `session restore` has nothing to list. Open the Recycle Bin,
+select the files, and choose Restore, which puts each back where it came from.
+
 ## Agent teams
 
 With Claude Code's agent teams on, a session can lead teammates that work in the
-same process. `claude agents` lists only the lead; claudes shows the rest.
+same process. `claude agents` lists only the lead; Claudes shows the rest.
 `claudes t` and `claudes teams` are short for `claudes team`.
 
 ```console
@@ -643,7 +688,7 @@ issue-tracker       user     off      http   web
    `~/.claude.json`, `local` is that directory's entry there, `project` is a
    `.mcp.json` in the directory or one above it, `plugin` is an enabled plugin,
    and `managed` is an administrator's `managed-mcp.json`. When two scopes
-   define one name, claudes lists the one Claude Code uses: local, then project,
+   define one name, Claudes lists the one Claude Code uses: local, then project,
    then user, then plugin. A `managed-mcp.json` replaces all the others.
 2. `STATE` is `on`, `off` when `/mcp` turned the server off in that directory,
    or `pending` for a project server nobody has approved or rejected yet. Claude
@@ -654,12 +699,12 @@ issue-tracker       user     off      http   web
 4. Servers that are on come first, then pending ones, then those that are off,
    each by name, so what a session loads reads first.
 
-claudes never prints a server's command, arguments, environment, headers, or
+Claudes never prints a server's command, arguments, environment, headers, or
 URL, because they can carry tokens.
 
-The files claudes reads are not a stable Claude Code interface. A field it
+The files Claudes reads are not a stable Claude Code interface. A field it
 cannot read shows `-`, and a file it cannot read gets a warning while the rest
-of the list still prints. claudes does not show claude.ai connectors or servers
+of the list still prints. Claudes does not show claude.ai connectors or servers
 passed with `--mcp-config`, and does not apply the `allowedMcpServers` and
 `deniedMcpServers` settings.
 
@@ -677,7 +722,7 @@ mcp:
 ```
 
 `claudes mcp profiles` lists them, and warns about a name that matches no server
-claudes can find: one of the current directory's, any directory's in
+Claudes can find: one of the current directory's, any directory's in
 `~/.claude.json`, or an installed plugin's. `claudes mcp ls --profile safe` adds
 a `PROFILE` column with each server's state under that profile, next to the
 current one. The `PROFILES` column of `mcp ls` names the profiles that keep each
@@ -694,6 +739,9 @@ and the session keeps running. `--tail N` (`-t N`) starts with the last N
 events, 10 by default with `-f`, or prints them and exits without `-f`. Both
 work for interactive and finished sessions too.
 
+`claudes attach NAME` opens a running background session in this terminal. For a
+stopped one, run `claudes resume NAME` first.
+
 ```console
 $ claudes logs -f api --tail 2
 20:41:45 you    Run the tests.
@@ -704,9 +752,9 @@ $ claudes logs -f api --tail 2
 
 ## Accounts
 
-claudes treats each Claude Code directory as an account. `~/.claude`, or
+Claudes treats each Claude Code directory as an account. `~/.claude`, or
 `$CLAUDE_CONFIG_DIR` when it is set, is always one. People who run several
-Claude accounts side by side have more, and claudes finds them in two places:
+Claude accounts side by side have more, and Claudes finds them in two places:
 
 1. **cswap.** When [claude-swap](https://github.com/realiti4/claude-swap)
    (`cswap`) is on `PATH`, `~/.claude` is an account, and so is each profile
@@ -714,7 +762,7 @@ Claude accounts side by side have more, and claudes finds them in two places:
    A profile counts when its leading number names an account in cswap's
    `sequence.json`, the rest of its name matches that account's email, and it
    holds `.claude.json` or `jobs`. A profile of a removed account, or of a slot
-   cswap gave another email, is skipped. Without `cswap` on `PATH`, claudes
+   cswap gave another email, is skipped. Without `cswap` on `PATH`, Claudes
    reads none of its profiles.
 2. **config.yaml.** `accounts.dirs` names directories by account. A directory
    that is already an account takes the name, and any other becomes an account,
@@ -727,12 +775,15 @@ so it can share a name with that account's profile. An account with no such name
 goes by its directory, such as `~/.claude`.
 
 Every command that lists or acts on sessions covers every account, and
-`--account ACCOUNT` narrows it to one. Bulk commands take every account's
-sessions by default. ACCOUNT is a `config.yaml` name or, as cswap takes them, an
-account number, an alias in any case, or an email, tried in that order. An email
-two cswap accounts share is an error that asks for the number. An account that
-`~/.claude` and a profile both hold selects both directories. `config`,
-`upgrade`, and `doctor` take no `--account`.
+`--account ACCOUNT` narrows it to one. `session restore` is the exception: it
+lists what went to the trash from every account, whatever you pass. Bulk
+commands take every account's sessions by default. ACCOUNT is a `config.yaml`
+name or, as cswap takes them, an account number, an alias in any case, or an
+email, tried in that order. An email two cswap accounts share is an error that
+asks for the number. An account that `~/.claude` and a profile both hold selects
+both directories. An account with no name of its own goes by its directory, as
+`ls` shows it or as an absolute path. `config`, `upgrade`, and `doctor` take no
+`--account`.
 
 With more than one account, `ls` adds an `ACCOUNT` column, `team ls` does too,
 plans name each session's account, and `-o json` adds an `account` key. With one
@@ -758,15 +809,15 @@ MCP settings in its `.claude.json`, so:
 Past sessions belong to no single account: cswap links each profile's `projects`
 to `~/.claude/projects`, so a conversation resumes under any of them. The
 `session` commands read each distinct projects directory once, and list a
-session once. `session resume` resumes under the account claudes runs as, or the
+session once. `session resume` resumes under the account Claudes runs as, or the
 one `--account` names. `session gc` and `session restore` handle a session's
 `file-history` and `session-env` in every account, since each profile keeps its
 own.
 
-`claudes doctor` lists each account and where claudes found it, and checks each
+`claudes doctor` lists each account and where Claudes found it, and checks each
 one's sessions, pins, and teams. With cswap on `PATH`, it runs
-`cswap list --json` and warns when cswap's accounts differ from what claudes
-read in `sequence.json`. It also warns when a profile claudes skips still runs
+`cswap list --json` and warns when cswap's accounts differ from what Claudes
+read in `sequence.json`. It also warns when a profile Claudes skips still runs
 background sessions, and says how to add it under `accounts.dirs`. Everyday
 commands read cswap's files and never run `cswap`, which starts Python and asks
 for each account's usage.
@@ -793,11 +844,11 @@ hop's last argument must name an account, or hop changes nothing, so a forgotten
 account never reads as a session. `--to` moves only named sessions. A session
 already in ACCOUNT is left as it is. `--ping`, `--interactive`,
 `--interactive-bg`, `--parallel`, and `--dry-run` work as in `restart`. The
-session running claudes goes last and stays parked, since it cannot resume
+session running Claudes goes last and stays parked, since it cannot resume
 itself once stopped: `claudes resume` brings it back under ACCOUNT. When ACCOUNT
 names both `~/.claude` and a cswap profile, sessions go to `~/.claude`.
 
-claudes refuses before it stops anything when `claude` under ACCOUNT could not
+Claudes refuses before it stops anything when `claude` under ACCOUNT could not
 resume a session the way it ran: its transcript is missing from ACCOUNT's
 `projects`, as in an account `accounts.dirs` adds that does not share them, or
 ACCOUNT already has a job for it in another directory. It also refuses a job
