@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz>
+	<head>
+		<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Changelog | claudes</title><link rel="canonical" href="https://uvw.github.io/claudes/changelog/"/><link rel="sitemap" href="/claudes/sitemap-index.xml"/><link rel="apple-touch-icon" href="/claudes/assets/apple-touch-icon.png"/><link rel="shortcut icon" href="/claudes/assets/icon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Changelog"/><meta property="og:type" content="article"/><meta property="og:url" content="https://uvw.github.io/claudes/changelog/"/><meta property="og:locale" content="en"/><meta property="og:description" content="What each claudes release changed."/><meta property="og:site_name" content="claudes"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="What each claudes release changed."/><meta property="og:image" content="https://uvw.github.io/claudes/assets/social-preview.png"/><meta property="og:image:width" content="1280"/><meta property="og:image:height" content="640"/><meta property="og:image:alt" content="The word claudes in thin lines, with the words: A pocketknife for your Claude Code sessions. Beside them, a sheet of lines steps up from an old version to a new one, and one line stays behind."/>
+<link rel="preload" href="/claudes/_astro/cell-mono-100.dSlVB9J9.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/claudes/_astro/cell-mono-400.YUBedPCw.woff" as="font" type="font/woff" crossorigin>
+		
+		
+<script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script>
+		<link rel="stylesheet" href="/claudes/_astro/print.C9eyqPGL.css" media="print">
+	<link rel="stylesheet" href="/claudes/_astro/index.C5zZ2voj.css">
+<style>.wordmark[data-astro-cid-qisgtjgl]{overflow:visible}path[data-astro-cid-qisgtjgl]{fill:none;stroke:currentColor;stroke-width:var(--thin,1px)}
+</style><script type="module" src="/claudes/_astro/page.DAczVPFL.js"></script></head>
+	<body data-astro-cid-g5ptsecz>
+		<a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a>
+		<div class="page sl-flex" data-astro-cid-yntsjkba>
+	<header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj>
+	<div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/claudes/" aria-label="claudes, home page" data-astro-cid-ipmp35fu><svg class="wordmark" width="109" height="34" aria-hidden="true" data-astro-cid-qisgtjgl>
+  <path class="straight" d="M12.5 11.5H0.5V33.5H12.5M18.5 0.5V33.5M24.5 11.5H36.5V33.5H24.5V22.5H36.5M42.5 11.5V33.5H54.5V11.5M72.5 0.5V33.5H60.5V11.5H72.5M78.5 22.5H90.5V11.5H78.5V33.5H90.5M108.5 11.5H96.5V22.5H108.5V33.5H96.5" data-astro-cid-qisgtjgl></path>
+</svg></a></div>
+	<div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true">
+	<button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o>
+		<svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg>
+		<span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span>
+		<kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o>
+			<kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd>
+		</kbd>
+	</button>
+
+	<dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o>
+		<div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o>
+			
+			<button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>
+				Cancel
+			</button>
+			<div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div>
+		</div>
+	</dialog>
+</site-search>
+
+
+<script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script>
+
+<script type="module" src="/claudes/_astro/Search.astro_astro_type_script_index_0_lang.yNWQJXl6.js"></script></div>
+	<div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj>
+		<div class="sl-flex social-icons" data-astro-cid-by6fddyj>
+		<a href="https://github.com/uvw/claudes" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq>
+			<span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span>
+			<svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg>
+		</a>
+	</div>
+		<starlight-theme-select data-astro-cid-smhvfpqh="true">
+	
+	<label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb>
+	<span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span>
+	<span class="icon label-icon" data-astro-cid-2z5xp7gb>
+		
+			<svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg>
+			<svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg>
+			<svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg>
+		
+	</span>
+	<select autocomplete="off" data-astro-cid-2z5xp7gb>
+		<option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option>
+	</select>
+	<svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+</label>
+</starlight-theme-select>
+
+
+<script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script>
+
+
+
+<script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script>
+		
+
+<script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script>
+	</div>
+</div></header>
+	<nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba>
+		<button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg>
+	<svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg>
+	<svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg>
+	<span class="sr-only" data-astro-cid-r2osgdlg>Menu</span>
+</button>
+		<script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script>
+		<sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true">
+			<div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="1cwyude" data-astro-cid-ipdry5cl="true">
+	<script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>
+
+	<ul class="top-level" data-astro-cid-rmhv4bp6>
+	<li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/install/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Installing claudes</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/commands/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Commands</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/guide/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Using claudes</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/reference/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Reference</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/security/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Security</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/changelog/" aria-current="page" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Changelog</span>
+				
+			</a>
+	</li>
+</ul>
+
+	<script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script>
+</sl-sidebar-state-persist>
+
+<div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh>
+	<div class="social-icons" data-astro-cid-p4azlveh>
+		<a href="https://github.com/uvw/claudes" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq>
+			<span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span>
+			<svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg>
+		</a>
+	</div>
+	<starlight-theme-select data-astro-cid-smhvfpqh="true">
+	
+	<label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb>
+	<span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span>
+	<span class="icon label-icon" data-astro-cid-2z5xp7gb>
+		
+			<svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg>
+			<svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg>
+			<svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg>
+		
+	</span>
+	<select autocomplete="off" data-astro-cid-2z5xp7gb>
+		<option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option>
+	</select>
+	<svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+</label>
+</starlight-theme-select>
+
+
+<script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script>
+
+
+
+
+	
+
+
+</div></div></div>
+		</sl-sidebar-pane>
+	</nav>
+	<div class="main-frame" data-astro-cid-yntsjkba>
+			
+			<script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script>
+			<div class="lg:sl-flex" data-astro-cid-lrzkfocr>
+	<aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr>
+		<div class="right-sidebar" data-astro-cid-lrzkfocr>
+		<div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true">
+	<nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze>
+		<details id="starlight__mobile-toc" data-astro-cid-66cqc7ze>
+			<summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze>
+				<span class="toggle sl-flex" data-astro-cid-66cqc7ze>
+					On this page
+					<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+				</span>
+				<span class="display-current" data-astro-cid-66cqc7ze></span>
+			</summary>
+			<div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#0130-2026-12-21" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.13.0 (2026-12-21)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#0120-2026-12-20" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.12.0 (2026-12-20)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-1" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#0111-2026-12-18" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.11.1 (2026-12-18)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-1" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#0110-2026-12-18" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.11.0 (2026-12-18)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-2" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-2" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#0101-2026-12-18" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.10.1 (2026-12-18)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-3" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#0100-2026-12-16" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.10.0 (2026-12-16)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-3" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-4" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#091-2026-11-26" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.9.1 (2026-11-26)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#performance" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Performance</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#090-2026-11-26" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.9.0 (2026-11-26)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-4" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#081-2026-11-23" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.8.1 (2026-11-23)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-5" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#080-2026-11-22" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.8.0 (2026-11-22)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#-breaking-changes" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>⚠ BREAKING CHANGES</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-5" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-6" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#070-2026-11-20" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.7.0 (2026-11-20)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-6" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-7" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#060-2026-11-18" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.6.0 (2026-11-18)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-7" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-8" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#050-2026-11-18" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.5.0 (2026-11-18)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-8" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-9" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#040-2026-11-17" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.4.0 (2026-11-17)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-9" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#030-2026-11-16" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.3.0 (2026-11-16)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-10" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-10" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#021-2026-11-16" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.2.1 (2026-11-16)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-11" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-11" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#020-2026-11-16" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.2.0 (2026-11-16)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-12" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-12" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#010-2026-11-15" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.1.0 (2026-11-15)</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-13" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-13" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li>
+</ul></div>
+		</details>
+	</nav>
+</mobile-starlight-toc>
+
+
+
+<script type="module" src="/claudes/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div>
+		<div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx>
+			<div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3">
+	<nav aria-labelledby="starlight__on-this-page">
+		<h2 id="starlight__on-this-page">On this page</h2>
+		<ul style="--depth: 0;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#0130-2026-12-21" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.13.0 (2026-12-21)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#0120-2026-12-20" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.12.0 (2026-12-20)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-1" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#0111-2026-12-18" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.11.1 (2026-12-18)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-1" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#0110-2026-12-18" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.11.0 (2026-12-18)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-2" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-2" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#0101-2026-12-18" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.10.1 (2026-12-18)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-3" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#0100-2026-12-16" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.10.0 (2026-12-16)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-3" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-4" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#091-2026-11-26" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.9.1 (2026-11-26)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#performance" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Performance</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#090-2026-11-26" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.9.0 (2026-11-26)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-4" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#081-2026-11-23" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.8.1 (2026-11-23)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-5" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#080-2026-11-22" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.8.0 (2026-11-22)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#-breaking-changes" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>⚠ BREAKING CHANGES</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-5" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-6" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#070-2026-11-20" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.7.0 (2026-11-20)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-6" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-7" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#060-2026-11-18" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.6.0 (2026-11-18)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-7" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-8" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#050-2026-11-18" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.5.0 (2026-11-18)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-8" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-9" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#040-2026-11-17" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.4.0 (2026-11-17)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-9" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#030-2026-11-16" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.3.0 (2026-11-16)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-10" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-10" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#021-2026-11-16" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.2.1 (2026-11-16)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-11" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-11" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#020-2026-11-16" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.2.0 (2026-11-16)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-12" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-12" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#010-2026-11-15" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>0.1.0 (2026-11-15)</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#features-13" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Features</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#bug-fixes-13" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Bug fixes</span></a>
+		
+	</li>
+</ul>
+	</li>
+</ul>
+	</nav>
+</starlight-toc>
+
+<script type="module" src="/claudes/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div>
+		</div>
+	</div>
+	</aside>
+	<div class="main-pane" data-astro-cid-lrzkfocr>
+				
+				<main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz>
+					
+					
+					
+							<div class="content-panel" data-astro-cid-a7po4psb>
+	<div class="sl-container" data-astro-cid-a7po4psb>
+								<h1 id="_top" data-astro-cid-bebwqqxs>Changelog</h1>
+								</div>
+</div>
+							<div class="content-panel" data-astro-cid-a7po4psb>
+	<div class="sl-container" data-astro-cid-a7po4psb>
+								<div class="sl-markdown-content"><div class="sl-heading-wrapper level-h2"><h2 id="0130-2026-12-21"><a href="https://github.com/uvw/claudes/compare/v0.12.0...v0.13.0">0.13.0</a> (2026-12-21)</h2><a class="sl-anchor-link" href="#0130-2026-12-21"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.13.0 (2026-12-21)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="features">Features</h3><a class="sl-anchor-link" href="#features"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Features”</span></a></div>
+<ul>
+<li><strong>upgrade:</strong> install and upgrade claudes with scoop
+(<a href="https://github.com/uvw/claudes/issues/65">#65</a>)
+(<a href="https://github.com/uvw/claudes/commit/989459693b9480c8902d95a239a5807426b90b36">9894596</a>)</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="bug-fixes">Bug fixes</h3><a class="sl-anchor-link" href="#bug-fixes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Bug fixes”</span></a></div>
+<ul>
+<li><strong>deps:</strong> update the indirect modules claudes ships
+(<a href="https://github.com/uvw/claudes/issues/62">#62</a>)
+(<a href="https://github.com/uvw/claudes/commit/e037f13fcd21631d0df58d329c966c087fe13478">e037f13</a>)</li>
+<li><strong>procs:</strong> let a session save after ctrl-break
+(<a href="https://github.com/uvw/claudes/issues/66">#66</a>)
+(<a href="https://github.com/uvw/claudes/commit/761b09ed496891c4c23c7a5d77c4c74419084546">761b09e</a>)</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="0120-2026-12-20"><a href="https://github.com/uvw/claudes/compare/v0.11.1...v0.12.0">0.12.0</a> (2026-12-20)</h2><a class="sl-anchor-link" href="#0120-2026-12-20"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.12.0 (2026-12-20)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="features-1">Features</h3><a class="sl-anchor-link" href="#features-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Features”</span></a></div>
+<ul>
+<li><strong>cli:</strong> add a global --color flag
+(<a href="https://github.com/uvw/claudes/issues/56">#56</a>)
+(<a href="https://github.com/uvw/claudes/commit/1dfbab56171312bae39588b849eff53c8a30728e">1dfbab5</a>)</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="0111-2026-12-18"><a href="https://github.com/uvw/claudes/compare/v0.11.0...v0.11.1">0.11.1</a> (2026-12-18)</h2><a class="sl-anchor-link" href="#0111-2026-12-18"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.11.1 (2026-12-18)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="bug-fixes-1">Bug fixes</h3><a class="sl-anchor-link" href="#bug-fixes-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Bug fixes”</span></a></div>
+<ul>
+<li><strong>cli:</strong> keep a moved session from stopping to ask about its new account
+(<a href="https://github.com/uvw/claudes/issues/55">#55</a>)
+(<a href="https://github.com/uvw/claudes/commit/40230e56c473088e72f1e2be1c7a9343724cbf6c">40230e5</a>)</li>
+<li><strong>transcripts:</strong> know the data-flow and derived-from records Claude Code now
+writes (<a href="https://github.com/uvw/claudes/issues/51">#51</a>)
+(<a href="https://github.com/uvw/claudes/commit/115b22bbb0b5f212e6dd72ceaae5ec7b936a851a">115b22b</a>)</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="0110-2026-12-18"><a href="https://github.com/uvw/claudes/compare/v0.10.1...v0.11.0">0.11.0</a> (2026-12-18)</h2><a class="sl-anchor-link" href="#0110-2026-12-18"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.11.0 (2026-12-18)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="features-2">Features</h3><a class="sl-anchor-link" href="#features-2"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Features”</span></a></div>
+<ul>
+<li><strong>cli:</strong> export and import past sessions across machines
+(<a href="https://github.com/uvw/claudes/issues/49">#49</a>)
+(<a href="https://github.com/uvw/claudes/commit/a704261d671d5cc0e683a5ec87feb49b135c097b">a704261</a>)</li>
+<li><strong>cli:</strong> list sessions by directory with path targets and --in
+(<a href="https://github.com/uvw/claudes/issues/48">#48</a>)
+(<a href="https://github.com/uvw/claudes/commit/fcdf198b0c641b816e12fedbc9af377597e672d6">fcdf198</a>)</li>
+<li><strong>cli:</strong> move sessions between accounts, and add short flags, aliases, and
+config defaults (<a href="https://github.com/uvw/claudes/issues/45">#45</a>)
+(<a href="https://github.com/uvw/claudes/commit/523b05e1294b1d42478e609b169d889524ccfae5">523b05e</a>)</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="bug-fixes-2">Bug fixes</h3><a class="sl-anchor-link" href="#bug-fixes-2"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Bug fixes”</span></a></div>
+<ul>
+<li><strong>cli:</strong> report a job claude rm left listed, and test against claude code
+2.1.353 (<a href="https://github.com/uvw/claudes/issues/43">#43</a>)
+(<a href="https://github.com/uvw/claudes/commit/2ff6d1dad90ea4c3792f651ac8c514e407911349">2ff6d1d</a>)</li>
+<li><strong>jobs:</strong> count running monitors under SHELLS
+(<a href="https://github.com/uvw/claudes/issues/47">#47</a>)
+(<a href="https://github.com/uvw/claudes/commit/0af9ea9bb334c119f6d0c213dee20067c3722d0b">0af9ea9</a>)</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="0101-2026-12-18"><a href="https://github.com/uvw/claudes/compare/v0.10.0...v0.10.1">0.10.1</a> (2026-12-18)</h2><a class="sl-anchor-link" href="#0101-2026-12-18"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.10.1 (2026-12-18)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="bug-fixes-3">Bug fixes</h3><a class="sl-anchor-link" href="#bug-fixes-3"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Bug fixes”</span></a></div>
+<ul>
+<li><strong>transcripts:</strong> know the api-request-route record Claude Code now writes
+(<a href="https://github.com/uvw/claudes/issues/39">#39</a>)
+(<a href="https://github.com/uvw/claudes/commit/6a943a8247d31c4d74c0555b96918e04b314c96c">6a943a8</a>)</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="0100-2026-12-16"><a href="https://github.com/uvw/claudes/compare/v0.9.1...v0.10.0">0.10.0</a> (2026-12-16)</h2><a class="sl-anchor-link" href="#0100-2026-12-16"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.10.0 (2026-12-16)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="features-3">Features</h3><a class="sl-anchor-link" href="#features-3"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Features”</span></a></div>
+<ul>
+<li><strong>cli:</strong> restart, pause, resume, and ping a few sessions at a time
+(<a href="https://github.com/uvw/claudes/issues/37">#37</a>)
+(<a href="https://github.com/uvw/claudes/commit/ea771dc0d34b24918537db2daefc89da635f9b4a">ea771dc</a>)</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="bug-fixes-4">Bug fixes</h3><a class="sl-anchor-link" href="#bug-fixes-4"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Bug fixes”</span></a></div>
+<ul>
+<li><strong>cli:</strong> check only the session in hand when a command lists again
+(<a href="https://github.com/uvw/claudes/issues/36">#36</a>)
+(<a href="https://github.com/uvw/claudes/commit/9812ad3b4c7981731539304c142e93b43c71f39d">9812ad3</a>)</li>
+<li><strong>deps:</strong> build with go 1.27.5 for four standard library vulnerabilities
+(<a href="https://github.com/uvw/claudes/issues/33">#33</a>)
+(<a href="https://github.com/uvw/claudes/commit/1be529fb505146e8ab054fe0455f6b580feff3ad">1be529f</a>)</li>
+<li><strong>deps:</strong> Bump golang.org/x/sys from 0.50.0 to 0.51.0 in the golang-x group
+(<a href="https://github.com/uvw/claudes/issues/29">#29</a>)
+(<a href="https://github.com/uvw/claudes/commit/81f92d1789ca0778a65c1c37d9b6f8b322e10ce3">81f92d1</a>)</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="091-2026-11-26"><a href="https://github.com/uvw/claudes/compare/v0.9.0...v0.9.1">0.9.1</a> (2026-11-26)</h2><a class="sl-anchor-link" href="#091-2026-11-26"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.9.1 (2026-11-26)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="performance">Performance</h3><a class="sl-anchor-link" href="#performance"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Performance”</span></a></div>
+<ul>
+<li><strong>cli:</strong> list every account at once
+(<a href="https://github.com/uvw/claudes/issues/20">#20</a>)
+(<a href="https://github.com/uvw/claudes/commit/0a52ae25d542185d4486bae899912e9cc81f663e">0a52ae2</a>)</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="090-2026-11-26"><a href="https://github.com/uvw/claudes/compare/v0.8.1...v0.9.0">0.9.0</a> (2026-11-26)</h2><a class="sl-anchor-link" href="#090-2026-11-26"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.9.0 (2026-11-26)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="features-4">Features</h3><a class="sl-anchor-link" href="#features-4"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Features”</span></a></div>
+<ul>
+<li>manage sessions across several claude accounts, including cswap profiles
+(<a href="https://github.com/uvw/claudes/issues/17">#17</a>)
+(<a href="https://github.com/uvw/claudes/commit/9dd3dfa998624c4a954fe24d0b170c8e6ef4a612">9dd3dfa</a>)</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="081-2026-11-23"><a href="https://github.com/uvw/claudes/compare/v0.8.0...v0.8.1">0.8.1</a> (2026-11-23)</h2><a class="sl-anchor-link" href="#081-2026-11-23"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.8.1 (2026-11-23)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="bug-fixes-5">Bug fixes</h3><a class="sl-anchor-link" href="#bug-fixes-5"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Bug fixes”</span></a></div>
+<ul>
+<li><strong>claude:</strong> end claude agents with claudes on Windows, as exec does on Unix
+(<a href="https://github.com/uvw/claudes/issues/13">#13</a>)
+(<a href="https://github.com/uvw/claudes/commit/9b2a87d21d60a486db953370a7da0851e639bc53">9b2a87d</a>)</li>
+<li><strong>procs:</strong> send Ctrl-Break before killing an interactive session on Windows
+(<a href="https://github.com/uvw/claudes/issues/15">#15</a>)
+(<a href="https://github.com/uvw/claudes/commit/1e05ce46a26e5152e2abb2878f32dfd56904c210">1e05ce4</a>)</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="080-2026-11-22">0.8.0 (2026-11-22)</h2><a class="sl-anchor-link" href="#080-2026-11-22"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.8.0 (2026-11-22)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="-breaking-changes">⚠ BREAKING CHANGES</h3><a class="sl-anchor-link" href="#-breaking-changes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “⚠ BREAKING CHANGES”</span></a></div>
+<ul>
+<li><strong>cli:</strong> <code dir="auto">claudes ping TARGET MESSAGE</code> no longer sends MESSAGE. Use
+<code dir="auto">claudes ping TARGET <span class="whole">-m</span> MESSAGE</code>.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="features-5">Features</h3><a class="sl-anchor-link" href="#features-5"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Features”</span></a></div>
+<ul>
+<li><strong>cli:</strong> add session gc --headless and --junk, and say what --junk would add
+(<a href="https://github.com/uvw/claudes/issues/9">#9</a>)
+(<a href="https://github.com/uvw/claudes/commit/e5c3ca27e32d54c251ea3e55e7b87bc169488d48">e5c3ca2</a>)</li>
+<li><strong>cli:</strong> ping several sessions, with the message in -m
+(<a href="https://github.com/uvw/claudes/commit/a1a150a9f4c30eb8ca7efa13ed9f6bd4cbac13c0">a1a150a</a>)</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="bug-fixes-6">Bug fixes</h3><a class="sl-anchor-link" href="#bug-fixes-6"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Bug fixes”</span></a></div>
+<ul>
+<li><strong>deps:</strong> Bump charm.land/lipgloss/v2 from 2.1.0 to 2.1.1 in the gomod group
+(<a href="https://github.com/uvw/claudes/commit/5fbc13eb0761981eb0a4b5fa9f27fb39d9da5e67">5fbc13e</a>)</li>
+<li><strong>hack:</strong> open the token pages on Windows from Git Bash and WSL
+(<a href="https://github.com/uvw/claudes/issues/11">#11</a>)
+(<a href="https://github.com/uvw/claudes/commit/03a1f42db28d6e96b71e31db14e1a985f3d31ee5">03a1f42</a>)</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="070-2026-11-20">0.7.0 (2026-11-20)</h2><a class="sl-anchor-link" href="#070-2026-11-20"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.7.0 (2026-11-20)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="features-6">Features</h3><a class="sl-anchor-link" href="#features-6"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Features”</span></a></div>
+<ul>
+<li><strong>cli:</strong> restore what session gc moved to the trash</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="bug-fixes-7">Bug fixes</h3><a class="sl-anchor-link" href="#bug-fixes-7"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Bug fixes”</span></a></div>
+<ul>
+<li><strong>cli:</strong> forget a moved session's records when session gc removes it</li>
+<li>four bugs fuzzing found in search and printed commands, and weekly fuzz tests</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="060-2026-11-18">0.6.0 (2026-11-18)</h2><a class="sl-anchor-link" href="#060-2026-11-18"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.6.0 (2026-11-18)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="features-7">Features</h3><a class="sl-anchor-link" href="#features-7"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Features”</span></a></div>
+<ul>
+<li><strong>cli:</strong> filter session ls by running state, and take today, yesterday, week,
+and month for durations</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="bug-fixes-8">Bug fixes</h3><a class="sl-anchor-link" href="#bug-fixes-8"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Bug fixes”</span></a></div>
+<ul>
+<li><strong>cli:</strong> cut long branches and fit names to the terminal in every table</li>
+<li><strong>cli:</strong> show session ls's branch column only with --wide</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="050-2026-11-18">0.5.0 (2026-11-18)</h2><a class="sl-anchor-link" href="#050-2026-11-18"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.5.0 (2026-11-18)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="features-8">Features</h3><a class="sl-anchor-link" href="#features-8"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Features”</span></a></div>
+<ul>
+<li><strong>cli:</strong> add short forms for the flags typed most often</li>
+<li><strong>cli:</strong> carry a stopped background job over in session mv</li>
+<li><strong>cli:</strong> list the MCP servers a session or directory has with claudes mcp ls</li>
+<li><strong>cli:</strong> mask secrets in session search and rename --limit to --top</li>
+<li><strong>cli:</strong> search past sessions by what was said in them</li>
+<li><strong>cli:</strong> shorten long directories to fit every text table</li>
+<li><strong>cli:</strong> show running subagents in ls, and more with --wide</li>
+<li><strong>cli:</strong> warn in doctor when Claude Code may write pins without the lock</li>
+<li><strong>procs:</strong> read process start times from /proc on linux</li>
+<li><strong>safefile:</strong> replace open files with posix rename semantics on windows</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="bug-fixes-9">Bug fixes</h3><a class="sl-anchor-link" href="#bug-fixes-9"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Bug fixes”</span></a></div>
+<ul>
+<li><strong>claude:</strong> drop the child-notes and effort variables when starting claude</li>
+<li><strong>cli:</strong> add --confirm to gc and session gc, and lay out cli by command</li>
+<li><strong>cli:</strong> close safety gaps in gc, session mv, pause, and their hints</li>
+<li><strong>cli:</strong> trash what gc --teams and session mv --rm remove, and survive SIGTERM
+and a suspend</li>
+<li><strong>deps:</strong> Bump charm.land/lipgloss/v2 from 2.0.6 to 2.1.0 in the gomod group
+across 1 directory</li>
+<li><strong>hack:</strong> date the names of the release tokens so a renewal can be made</li>
+<li>judge sessions only on records claudes knows, and harden moves and renames</li>
+<li><strong>procs:</strong> bound the start time read from /proc</li>
+<li><strong>procs:</strong> refuse a process that started after its session</li>
+<li><strong>procs:</strong> stop an npm-installed claude code on windows</li>
+<li><strong>style:</strong> follow the clicolors convention, and check Claude Code's formats
+weekly</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="040-2026-11-17">0.4.0 (2026-11-17)</h2><a class="sl-anchor-link" href="#040-2026-11-17"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.4.0 (2026-11-17)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="features-9">Features</h3><a class="sl-anchor-link" href="#features-9"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Features”</span></a></div>
+<ul>
+<li><strong>cli:</strong> give every table the same column order and cut long names</li>
+<li><strong>cli:</strong> list the biggest sessions with session du --top</li>
+<li><strong>cli:</strong> remove sessions that did nothing with session gc --trivial</li>
+<li><strong>cli:</strong> sort past sessions into remove, review, and keep with session triage</li>
+<li><strong>cli:</strong> trim saved outputs and old subagents with session gc --sidecars</li>
+<li>say directory instead of folder everywhere</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="030-2026-11-16">0.3.0 (2026-11-16)</h2><a class="sl-anchor-link" href="#030-2026-11-16"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.3.0 (2026-11-16)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="features-10">Features</h3><a class="sl-anchor-link" href="#features-10"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Features”</span></a></div>
+<ul>
+<li><strong>cli:</strong> take pinned sessions in bulk with --pinned</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="bug-fixes-10">Bug fixes</h3><a class="sl-anchor-link" href="#bug-fixes-10"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Bug fixes”</span></a></div>
+<ul>
+<li><strong>cli:</strong> read a running session's version from the binary it runs</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="021-2026-11-16">0.2.1 (2026-11-16)</h2><a class="sl-anchor-link" href="#021-2026-11-16"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.2.1 (2026-11-16)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="features-11">Features</h3><a class="sl-anchor-link" href="#features-11"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Features”</span></a></div>
+<ul>
+<li><strong>cli:</strong> answer to t and teams for claudes team</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="bug-fixes-11">Bug fixes</h3><a class="sl-anchor-link" href="#bug-fixes-11"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Bug fixes”</span></a></div>
+<ul>
+<li><strong>safefile:</strong> wait for a lock that another process is removing on windows</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="020-2026-11-16">0.2.0 (2026-11-16)</h2><a class="sl-anchor-link" href="#020-2026-11-16"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.2.0 (2026-11-16)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="features-12">Features</h3><a class="sl-anchor-link" href="#features-12"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Features”</span></a></div>
+<ul>
+<li><strong>cli:</strong> add claudes init fish, so claudes cd works in fish</li>
+<li><strong>cli:</strong> answer to s and sessions for claudes session</li>
+<li><strong>cli:</strong> remove empty, copied, and leftover sessions with session gc</li>
+<li><strong>cli:</strong> show how much disk space sessions take</li>
+<li><strong>cli:</strong> upgrade claudes in place with claudes upgrade</li>
+<li><strong>release:</strong> install claudes with one command on macos, linux, and windows</li>
+<li><strong>release:</strong> publish each release to homebrew and winget</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="bug-fixes-12">Bug fixes</h3><a class="sl-anchor-link" href="#bug-fixes-12"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Bug fixes”</span></a></div>
+<ul>
+<li><strong>e2e:</strong> report a failed close of the fake's call log</li>
+<li><strong>release:</strong> find the release pull request when formatting its changelog</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="010-2026-11-15">0.1.0 (2026-11-15)</h2><a class="sl-anchor-link" href="#010-2026-11-15"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “0.1.0 (2026-11-15)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="features-13">Features</h3><a class="sl-anchor-link" href="#features-13"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Features”</span></a></div>
+<ul>
+<li>add paths, atomic files, quoting, process control, and matching</li>
+<li>check Claude Code compatibility, and read transcripts and agent teams</li>
+<li><strong>claude:</strong> reach the claude command line through one client</li>
+<li><strong>cli:</strong> add the claudes commands and the agent skill</li>
+<li>read and write agent view's jobs and pins, the park file, and config.yaml</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="bug-fixes-13">Bug fixes</h3><a class="sl-anchor-link" href="#bug-fixes-13"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Bug fixes”</span></a></div>
+<ul>
+<li><strong>cli:</strong> keep --verbose from passing through, and report refusals and failures
+in full</li>
+<li><strong>cli:</strong> match sessions whose folder was recorded through a link</li>
+</ul>
+</div>
+								<footer class="sl-flex" data-astro-cid-ddtxxk7k>
+	<div class="meta sl-flex" data-astro-cid-ddtxxk7k>
+		
+		
+	</div>
+	<div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3>
+	<a href="/claudes/security/" rel="prev" data-astro-cid-b5raizh3>
+		<svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg>
+		<span data-astro-cid-b5raizh3>
+			Previous
+			<br data-astro-cid-b5raizh3>
+			<span class="link-title" data-astro-cid-b5raizh3>Security</span>
+		</span>
+	</a>
+	
+</div>
+
+	
+</footer>
+<div class="site-footer" data-astro-cid-jf74usjm>
+  <p data-astro-cid-jf74usjm>Unofficial. Not made by or affiliated with Anthropic.</p>
+  <p data-astro-cid-jf74usjm>
+    <a href="https://github.com/uvw/claudes/issues" data-astro-cid-jf74usjm>Report a problem</a>
+    <a href="https://github.com/uvw/claudes/blob/main/LICENSE" data-astro-cid-jf74usjm>MIT license</a>
+    <a href="/claudes/_astro/OFL.DJjGz7Jr.txt" data-astro-cid-jf74usjm>Font license</a>
+  </p>
+</div>
+
+<script type="module">{let e=document.querySelector(`.sl-markdown-content`),t=new Map,n=new ResizeObserver(e=>{for(let{target:n}of e){let e=t.get(n);if(n.removeAttribute(`data-wide`),n.scrollWidth>n.clientWidth){if(n.setAttribute(`tabindex`,`0`),!e)continue;n.setAttribute(`data-wide`,``),n.setAttribute(`role`,`region`),n.setAttribute(`aria-label`,e)}else for(let e of[`tabindex`,`role`,`aria-label`])n.removeAttribute(e)}});for(let t of e?.querySelectorAll(`table`)??[])n.observe(t);for(let[r,i]of[...e?.querySelectorAll(`pre`)??[]].entries())t.set(i,`Code block ${r+1}`),n.observe(i)}</script>
+							</div>
+</div>
+						
+				</main>
+			</div>
+</div>
+		</div>
+</div>
+	</body>
+</html>

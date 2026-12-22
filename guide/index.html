@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz>
+	<head>
+		<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Using claudes | claudes</title><link rel="canonical" href="https://uvw.github.io/claudes/guide/"/><link rel="sitemap" href="/claudes/sitemap-index.xml"/><link rel="apple-touch-icon" href="/claudes/assets/apple-touch-icon.png"/><link rel="shortcut icon" href="/claudes/assets/icon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Using claudes"/><meta property="og:type" content="article"/><meta property="og:url" content="https://uvw.github.io/claudes/guide/"/><meta property="og:locale" content="en"/><meta property="og:description" content="How claudes names and handles Claude Code sessions, what each kind of command does, and how it keeps work from being lost."/><meta property="og:site_name" content="claudes"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="How claudes names and handles Claude Code sessions, what each kind of command does, and how it keeps work from being lost."/><meta property="og:image" content="https://uvw.github.io/claudes/assets/social-preview.png"/><meta property="og:image:width" content="1280"/><meta property="og:image:height" content="640"/><meta property="og:image:alt" content="The word claudes in thin lines, with the words: A pocketknife for your Claude Code sessions. Beside them, a sheet of lines steps up from an old version to a new one, and one line stays behind."/>
+<link rel="preload" href="/claudes/_astro/cell-mono-100.dSlVB9J9.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/claudes/_astro/cell-mono-400.YUBedPCw.woff" as="font" type="font/woff" crossorigin>
+		
+		
+<script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script>
+		<link rel="stylesheet" href="/claudes/_astro/print.C9eyqPGL.css" media="print">
+	<link rel="stylesheet" href="/claudes/_astro/index.C5zZ2voj.css">
+<style>.wordmark[data-astro-cid-qisgtjgl]{overflow:visible}path[data-astro-cid-qisgtjgl]{fill:none;stroke:currentColor;stroke-width:var(--thin,1px)}
+</style><script type="module" src="/claudes/_astro/page.DAczVPFL.js"></script></head>
+	<body data-astro-cid-g5ptsecz>
+		<a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a>
+		<div class="page sl-flex" data-astro-cid-yntsjkba>
+	<header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj>
+	<div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/claudes/" aria-label="claudes, home page" data-astro-cid-ipmp35fu><svg class="wordmark" width="109" height="34" aria-hidden="true" data-astro-cid-qisgtjgl>
+  <path class="straight" d="M12.5 11.5H0.5V33.5H12.5M18.5 0.5V33.5M24.5 11.5H36.5V33.5H24.5V22.5H36.5M42.5 11.5V33.5H54.5V11.5M72.5 0.5V33.5H60.5V11.5H72.5M78.5 22.5H90.5V11.5H78.5V33.5H90.5M108.5 11.5H96.5V22.5H108.5V33.5H96.5" data-astro-cid-qisgtjgl></path>
+</svg></a></div>
+	<div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true">
+	<button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o>
+		<svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg>
+		<span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span>
+		<kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o>
+			<kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd>
+		</kbd>
+	</button>
+
+	<dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o>
+		<div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o>
+			
+			<button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>
+				Cancel
+			</button>
+			<div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div>
+		</div>
+	</dialog>
+</site-search>
+
+
+<script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script>
+
+<script type="module" src="/claudes/_astro/Search.astro_astro_type_script_index_0_lang.yNWQJXl6.js"></script></div>
+	<div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj>
+		<div class="sl-flex social-icons" data-astro-cid-by6fddyj>
+		<a href="https://github.com/uvw/claudes" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq>
+			<span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span>
+			<svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg>
+		</a>
+	</div>
+		<starlight-theme-select data-astro-cid-smhvfpqh="true">
+	
+	<label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb>
+	<span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span>
+	<span class="icon label-icon" data-astro-cid-2z5xp7gb>
+		
+			<svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg>
+			<svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg>
+			<svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg>
+		
+	</span>
+	<select autocomplete="off" data-astro-cid-2z5xp7gb>
+		<option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option>
+	</select>
+	<svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+</label>
+</starlight-theme-select>
+
+
+<script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script>
+
+
+
+<script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script>
+		
+
+<script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script>
+	</div>
+</div></header>
+	<nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba>
+		<button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg>
+	<svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg>
+	<svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg>
+	<span class="sr-only" data-astro-cid-r2osgdlg>Menu</span>
+</button>
+		<script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script>
+		<sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true">
+			<div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="1cwyude" data-astro-cid-ipdry5cl="true">
+	<script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>
+
+	<ul class="top-level" data-astro-cid-rmhv4bp6>
+	<li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/install/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Installing claudes</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/commands/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Commands</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/guide/" aria-current="page" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Using claudes</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/reference/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Reference</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/security/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Security</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/changelog/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Changelog</span>
+				
+			</a>
+	</li>
+</ul>
+
+	<script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script>
+</sl-sidebar-state-persist>
+
+<div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh>
+	<div class="social-icons" data-astro-cid-p4azlveh>
+		<a href="https://github.com/uvw/claudes" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq>
+			<span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span>
+			<svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg>
+		</a>
+	</div>
+	<starlight-theme-select data-astro-cid-smhvfpqh="true">
+	
+	<label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb>
+	<span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span>
+	<span class="icon label-icon" data-astro-cid-2z5xp7gb>
+		
+			<svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg>
+			<svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg>
+			<svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg>
+		
+	</span>
+	<select autocomplete="off" data-astro-cid-2z5xp7gb>
+		<option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option>
+	</select>
+	<svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+</label>
+</starlight-theme-select>
+
+
+<script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script>
+
+
+
+
+	
+
+
+</div></div></div>
+		</sl-sidebar-pane>
+	</nav>
+	<div class="main-frame" data-astro-cid-yntsjkba>
+			
+			<script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script>
+			<div class="lg:sl-flex" data-astro-cid-lrzkfocr>
+	<aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr>
+		<div class="right-sidebar" data-astro-cid-lrzkfocr>
+		<div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true">
+	<nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze>
+		<details id="starlight__mobile-toc" data-astro-cid-66cqc7ze>
+			<summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze>
+				<span class="toggle sl-flex" data-astro-cid-66cqc7ze>
+					On this page
+					<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+				</span>
+				<span class="display-current" data-astro-cid-66cqc7ze></span>
+			</summary>
+			<div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#words-claudes-uses" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Words claudes uses</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#commands" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Commands</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#listing-sessions" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Listing sessions</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#common-flags" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Common flags</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#sessions-at-once" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Sessions at once</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#naming-sessions" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Naming sessions</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#safety" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Safety</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#interactive-sessions" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Interactive sessions</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#past-sessions" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Past sessions</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#moving-sessions-between-machines" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Moving sessions between machines</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#restoring-past-sessions" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Restoring past sessions</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#searching-past-sessions" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Searching past sessions</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#agent-teams" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Agent teams</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#mcp-servers" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>MCP servers</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#mcp-profiles" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>MCP profiles</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#following-a-session" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Following a session</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#accounts" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Accounts</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#moving-sessions" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Moving sessions</span></a>
+		
+	</li>
+</ul>
+	</li>
+</ul></div>
+		</details>
+	</nav>
+</mobile-starlight-toc>
+
+
+
+<script type="module" src="/claudes/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div>
+		<div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx>
+			<div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3">
+	<nav aria-labelledby="starlight__on-this-page">
+		<h2 id="starlight__on-this-page">On this page</h2>
+		<ul style="--depth: 0;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#words-claudes-uses" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Words claudes uses</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#commands" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Commands</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#listing-sessions" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Listing sessions</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#common-flags" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Common flags</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#sessions-at-once" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Sessions at once</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#naming-sessions" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Naming sessions</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#safety" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Safety</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#interactive-sessions" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Interactive sessions</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#past-sessions" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Past sessions</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#moving-sessions-between-machines" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Moving sessions between machines</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#restoring-past-sessions" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Restoring past sessions</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#searching-past-sessions" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Searching past sessions</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#agent-teams" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Agent teams</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#mcp-servers" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>MCP servers</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#mcp-profiles" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>MCP profiles</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#following-a-session" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Following a session</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#accounts" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Accounts</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#moving-sessions" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Moving sessions</span></a>
+		
+	</li>
+</ul>
+	</li>
+</ul>
+	</nav>
+</starlight-toc>
+
+<script type="module" src="/claudes/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div>
+		</div>
+	</div>
+	</aside>
+	<div class="main-pane" data-astro-cid-lrzkfocr>
+				
+				<main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz>
+					
+					
+					
+							<div class="content-panel" data-astro-cid-a7po4psb>
+	<div class="sl-container" data-astro-cid-a7po4psb>
+								<h1 id="_top" data-astro-cid-bebwqqxs>Using claudes</h1>
+								</div>
+</div>
+							<div class="content-panel" data-astro-cid-a7po4psb>
+	<div class="sl-container" data-astro-cid-a7po4psb>
+								<div class="sl-markdown-content"><p>How claudes names and handles sessions, what each kind of command does, and how
+it keeps work from being lost. The <a href="/claudes/commands/">README</a> lists every
+command; <code dir="auto">claudes COMMAND <span class="whole">--help</span></code> describes each one's flags.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="words-claudes-uses">Words claudes uses</h2><a class="sl-anchor-link" href="#words-claudes-uses"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Words claudes uses”</span></a></div>
+<ul>
+<li><strong>Background session (<code dir="auto">bg</code>):</strong> one started with <code dir="auto">claude <span class="whole">--bg</span></code>. It has a job
+id, and agent view can stop, respawn, and remove it.</li>
+<li><strong>Interactive session (<code dir="auto">tty</code>):</strong> Claude Code running in a terminal. claudes
+leaves these alone unless you ask, since stopping one ends that terminal's
+session.</li>
+<li><strong>Mid-turn:</strong> a session that is <code dir="auto">busy</code>, <code dir="auto">waiting</code> on a question, or running a
+<code dir="auto">shell</code> task. Stopping it drops that work, so <code dir="auto"><span class="whole">--ping</span></code> resumes it with a
+prompt instead. <code dir="auto"><span class="whole">--ping</span></code> also prompts a session that leads an agent team with
+teammates at work, so it can start them again.</li>
+<li><strong>Pin:</strong> agent view's Ctrl+T. Bulk commands skip pinned sessions.</li>
+<li><strong>Park:</strong> claudes' record of a session it stopped and means to bring back, in
+<code dir="auto">parked.json</code>. <code dir="auto">claudes resume</code> reads it.</li>
+<li><strong>Target:</strong> how you name a session: its name, job id, session id, or short id
+(the first eight characters of the session id). See
+<a href="#naming-sessions">Naming sessions</a>.</li>
+<li><strong>Account:</strong> a Claude Code directory, such as <code dir="auto">~/.claude</code> or a profile of
+cswap's, with its own login, sessions, and pins. See <a href="#accounts">Accounts</a>.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="commands">Commands</h2><a class="sl-anchor-link" href="#commands"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Commands”</span></a></div>
+<p><code dir="auto">claudes</code> with no command, or with arguments that are not a claudes command,
+runs <code dir="auto">claude agents</code> with those arguments. So a mistyped command, such as
+<code dir="auto">claudes lst</code>, opens agent view rather than failing. <code dir="auto">claudes <span class="whole">--</span> ARGS</code> always
+passes through, even when ARGS starts with a claudes command name, so a script
+stays correct if claudes adds a command of the same name. In PowerShell with
+<code dir="auto">claudes init</code> loaded, quote it as <code dir="auto">claudes <span class="whole">'--'</span> ARGS</code>: a PowerShell function
+never receives a bare <code dir="auto"><span class="whole">--</span></code>. <code dir="auto">claudes COMMAND <span class="whole">--help</span></code> describes each command and
+its flags.</p>
+<p>Some commands answer to a second name: <code dir="auto">list</code> for <code dir="auto">ls</code>, <code dir="auto">respawn</code> for <code dir="auto">restart</code>,
+<code dir="auto">tell</code> for <code dir="auto">ping</code>, <code dir="auto">up</code> for <code dir="auto">resume</code>, <code dir="auto">down</code> for <code dir="auto">pause</code>, <code dir="auto">kill</code> for <code dir="auto">stop</code>,
+<code dir="auto">log</code> for <code dir="auto">logs</code>, <code dir="auto">info</code> for <code dir="auto">session show</code>, and <code dir="auto">teams</code> for <code dir="auto">team</code>. <code dir="auto">team</code>
+alone runs <code dir="auto">team ls</code>. <code dir="auto">restart <span class="whole">--all</span></code> is <code dir="auto">restart <span class="whole">--pinned</span></code>, as in
+<code dir="auto">claude respawn <span class="whole">--all</span></code>.</p>
+<p>A ping cuts off a turn in progress, and each session takes the <code dir="auto"><span class="whole">-m</span></code> message as
+its next prompt. Without <code dir="auto"><span class="whole">-m</span></code>, <code dir="auto">ping</code> sends "Pick up where you left off.". Every
+argument to <code dir="auto">ping</code> is a target. One that names no session stops <code dir="auto">ping</code> before it
+pings any, so a message typed without <code dir="auto"><span class="whole">-m</span></code> pings nothing. A message that starts
+with <code dir="auto"><span class="whole">-</span></code> is refused, since <code dir="auto">claude</code> would read it as an option. <code dir="auto">restart <span class="whole">--ping</span></code>
+and <code dir="auto">resume <span class="whole">--ping</span></code> send "Claude Code was restarted while you were working. Pick
+up where you left off." to the sessions that were mid-turn; <code dir="auto">ping.text</code> in
+<a href="/claudes/reference/#configuration">Configuration</a> or <code dir="auto"><span class="whole">--ping-text</span></code> changes both. <code dir="auto">gc</code>
+removes through <code dir="auto">claude rm</code>, which keeps each conversation, so <code dir="auto">session resume</code>
+still finds it, and deletes the session's worktree only when that is safe. After
+its removals, <code dir="auto">gc</code> lists the sessions again, and reports a job still listed as a
+failure, with what <code dir="auto">claude rm</code> printed, such as the <code dir="auto"><span class="whole">--discard-unpushed</span></code> value
+it asks for.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="listing-sessions">Listing sessions</h3><a class="sl-anchor-link" href="#listing-sessions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Listing sessions”</span></a></div>
+<p><code dir="auto">claudes ls</code> lists the running sessions, and <code dir="auto"><span class="whole">-a</span></code> adds finished background ones.
+Its <code dir="auto">AGENTS</code> column shows the agents a session runs: <code dir="auto">lead+2</code> when it leads an
+agent team with two teammates at work, <code dir="auto">3</code> when three of its subagents run now,
+and <code dir="auto">lead+2, 3</code> for both. <code dir="auto"><span class="whole">-</span></code> means neither. <code dir="auto"><span class="whole">--wide</span></code> adds four columns:</p>
+<ul>
+<li><code dir="auto">SHELLS</code>: the background shells and monitors it runs now.</li>
+<li><code dir="auto">TOKENS</code>: agent view's running total of the tokens the session has used, such
+as <code dir="auto">1.4M</code>. It keeps growing over the session's life, so it is not the size of
+the context.</li>
+<li><code dir="auto">PRS</code>: the pull requests the session opened.</li>
+<li><code dir="auto">DOING</code>: agent view's one-line status of what the session is doing. It comes
+last, after <code dir="auto">NAME</code>, and is cut to fit the terminal, or to 50 characters when
+the output goes elsewhere, so it never wraps.</li>
+</ul>
+<p><code dir="auto">claudes ls .</code> lists the sessions run in the current directory or below it, and
+<code dir="auto"><span class="whole">--in</span> DIR</code> (<code dir="auto"><span class="whole">-i</span></code>) narrows the list to DIR and below it; see
+<a href="#naming-sessions">Naming sessions</a>.</p>
+<p>A long <code dir="auto">DIR</code> or <code dir="auto">NAME</code> is shortened to fit too, as
+<a href="/claudes/reference/#table-widths">Table widths</a> describes, and <code dir="auto">output.dirs</code> picks how
+a directory is shortened.</p>
+<p>The subagent count and the <code dir="auto"><span class="whole">--wide</span></code> columns come from the job's <code dir="auto">state.json</code> in
+<code dir="auto">~/.claude/jobs</code>, which is not a stable Claude Code interface. Interactive
+sessions have no job, so they show <code dir="auto"><span class="whole">-</span></code>, as does a field Claude Code stops
+writing. A session with no process runs no subagents or shells, whatever its
+<code dir="auto">state.json</code> lists.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="common-flags">Common flags</h3><a class="sl-anchor-link" href="#common-flags"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Common flags”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Commands</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto"><span class="whole">-n</span></code>, <code dir="auto"><span class="whole">--dry-run</span></code></td>
+<td><code dir="auto">restart</code>, <code dir="auto">pause</code>, <code dir="auto">resume</code>, <code dir="auto">gc</code>, <code dir="auto">session gc</code></td>
+<td>Show the plan and change nothing</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">-c</span></code>, <code dir="auto"><span class="whole">--confirm</span></code></td>
+<td><code dir="auto">restart</code>, <code dir="auto">pause</code>, <code dir="auto">resume</code>, <code dir="auto">gc</code>, <code dir="auto">session gc</code></td>
+<td>Ask y/N before changing anything</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">-s</span></code>, <code dir="auto"><span class="whole">--skip</span> NAME</code></td>
+<td><code dir="auto">restart</code>, <code dir="auto">pause</code>, <code dir="auto">resume</code></td>
+<td>Leave out a session, matched like a target</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">-w</span></code>, <code dir="auto"><span class="whole">--wait</span></code></td>
+<td><code dir="auto">restart</code>, <code dir="auto">pause</code></td>
+<td>Wait for busy sessions to go idle first</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">--timeout</span> AGE</code></td>
+<td><code dir="auto">restart</code>, <code dir="auto">pause</code></td>
+<td>With <code dir="auto"><span class="whole">--wait</span></code>, give up after this long; 30m by default</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">-p</span></code>, <code dir="auto"><span class="whole">--ping</span></code></td>
+<td><code dir="auto">restart</code>, <code dir="auto">resume</code></td>
+<td>Prompt sessions that were mid-turn so they carry on</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">--ping-text</span> TEXT</code></td>
+<td><code dir="auto">restart</code>, <code dir="auto">resume</code></td>
+<td>The prompt to send; implies <code dir="auto"><span class="whole">--ping</span></code></td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">--interactive</span></code></td>
+<td><code dir="auto">restart</code>, <code dir="auto">pause</code></td>
+<td>Also stop interactive sessions, and print their resume commands</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">--interactive-bg</span></code></td>
+<td><code dir="auto">restart</code>, <code dir="auto">resume</code></td>
+<td>Resume interactive sessions in the background, not print commands</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">-u</span></code>, <code dir="auto"><span class="whole">--outdated</span></code></td>
+<td><code dir="auto">restart</code></td>
+<td>Only sessions on an older Claude Code</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">--pinned</span></code></td>
+<td><code dir="auto">restart</code>, <code dir="auto">pause</code>, <code dir="auto">gc</code></td>
+<td>Without targets, take pinned sessions too</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">--forget</span></code></td>
+<td><code dir="auto">resume</code></td>
+<td>Drop the named sessions from the park list</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">-j</span></code>, <code dir="auto"><span class="whole">--parallel</span> N</code></td>
+<td><code dir="auto">restart</code>, <code dir="auto">pause</code>, <code dir="auto">resume</code>, <code dir="auto">ping</code></td>
+<td>Handle up to N sessions at a time; 4 by default</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">-x</span></code>, <code dir="auto"><span class="whole">--wide</span></code></td>
+<td><code dir="auto">ls</code>, <code dir="auto">session ls</code></td>
+<td>Add columns: see <a href="#listing-sessions">Listing sessions</a></td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">-i</span></code>, <code dir="auto"><span class="whole">--in</span> DIR</code></td>
+<td><code dir="auto">ls</code>, <code dir="auto">where</code>, <code dir="auto">session ls</code>, <code dir="auto">du</code>, <code dir="auto">search</code>, <code dir="auto">triage</code></td>
+<td>Only sessions run in DIR or below it</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">--older-than</span> AGE</code></td>
+<td><code dir="auto">gc</code></td>
+<td>Without targets, only sessions finished over AGE ago; 7d</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">--force</span></code></td>
+<td><code dir="auto">restart</code>, <code dir="auto">pause</code>, <code dir="auto">resume</code>, <code dir="auto">ping</code>, <code dir="auto">stop</code>, <code dir="auto">gc</code>, <code dir="auto">pin</code>, <code dir="auto">unpin</code></td>
+<td>Act although a compatibility check failed</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">-A</span></code>, <code dir="auto"><span class="whole">--account</span> ACCOUNT</code></td>
+<td>every command that lists or acts on sessions</td>
+<td>Only that account's sessions; <code dir="auto"><span class="whole">--as</span></code> too; see <a href="#accounts">Accounts</a></td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">-o</span></code>, <code dir="auto"><span class="whole">--output</span></code></td>
+<td>the commands in <a href="/claudes/reference/#output">Output</a></td>
+<td>Print <code dir="auto">text</code>, <code dir="auto">json</code>, or <code dir="auto">yaml</code></td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">-v</span></code>, <code dir="auto"><span class="whole">--verbose</span></code></td>
+<td>every command</td>
+<td>Log each <code dir="auto">claude</code> call and step to stderr</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">--color</span> WHEN</code></td>
+<td>every command</td>
+<td>Color <code dir="auto">always</code>, <code dir="auto">never</code>, or <code dir="auto">auto</code>: <a href="/claudes/reference/#colors">Colors</a></td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">hop</code> takes the flags of <code dir="auto">restart</code> except <code dir="auto"><span class="whole">--outdated</span></code>, <code dir="auto"><span class="whole">--pinned</span></code>, <code dir="auto"><span class="whole">--all</span></code>, and
+<code dir="auto"><span class="whole">--to</span></code>. <code dir="auto">restart <span class="whole">--to</span> ACCOUNT</code> moves the named sessions to ACCOUNT, as <code dir="auto">hop</code>
+does; see <a href="#moving-sessions">Moving sessions</a>. <code dir="auto">session gc</code> takes <code dir="auto"><span class="whole">--older-than</span></code>
+too, but there it has no default and picks sessions idle that long.
+<code dir="auto">session restore</code> takes <code dir="auto"><span class="whole">--dry-run</span></code> and <code dir="auto"><span class="whole">--confirm</span></code> too, and <code dir="auto">session import</code>
+takes <code dir="auto"><span class="whole">--dry-run</span></code>. <code dir="auto">session mv</code>, <code dir="auto">session export</code>, <code dir="auto">session import</code>, and
+<code dir="auto">session resume <span class="whole">--bg</span></code> take a <code dir="auto"><span class="whole">--force</span></code> of their own, which <code dir="auto"><span class="whole">--help</span></code> describes.
+<code dir="auto"><span class="whole">--older-than</span></code> and <code dir="auto"><span class="whole">--since</span></code> take days, such as <code dir="auto">7d</code>, as well as <code dir="auto">12h</code> or <code dir="auto">30m</code>.
+They also take a calendar word, in any letter case, which stands for the local
+midnight that starts it: <code dir="auto">today</code>, <code dir="auto">yesterday</code>, <code dir="auto">week</code> (the Monday of this week),
+or <code dir="auto">month</code> (the 1st of this month). So <code dir="auto">session ls <span class="whole">-l</span> today</code> lists the sessions
+active since midnight, and <code dir="auto">session gc <span class="whole">--older-than</span> month</code> takes the sessions
+last active before this month began. <code dir="auto"><span class="whole">--since</span> all</code> sets no limit. <code dir="auto"><span class="whole">--timeout</span></code>
+and <code dir="auto">wait.timeout</code> take <code dir="auto">30m</code> or <code dir="auto">1h30m</code>, not days.</p>
+<p><code dir="auto">config.yaml</code> sets the defaults of some flags, such as <code dir="auto">restart.ping</code> for
+<code dir="auto"><span class="whole">--ping</span></code> and <code dir="auto">ls.all</code> for <code dir="auto"><span class="whole">-a</span></code>, and the flag still wins for one run, as in
+<code dir="auto"><span class="whole">--ping=false</span></code> or <code dir="auto"><span class="whole">--since</span> all</code>. <a href="/claudes/reference/#configuration">Configuration</a>
+lists them. Safeguards get no default, and neither do <code dir="auto"><span class="whole">--interactive</span></code> and
+<code dir="auto"><span class="whole">--pinned</span></code>, which widen what a bulk command picks.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="sessions-at-once">Sessions at once</h3><a class="sl-anchor-link" href="#sessions-at-once"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Sessions at once”</span></a></div>
+<p><code dir="auto">restart</code>, <code dir="auto">hop</code>, <code dir="auto">pause</code>, <code dir="auto">resume</code>, and <code dir="auto">ping</code> handle up to four sessions at a
+time. <code dir="auto"><span class="whole">--parallel</span> N</code> changes that for one run, and <code dir="auto">restart.parallel</code> in
+<a href="/claudes/reference/#configuration">Configuration</a> changes the default for all of them.
+<code dir="auto"><span class="whole">--parallel</span> 1</code> handles them one after another. Each restart starts a <code dir="auto">claude</code>
+process and its MCP servers, so four keeps the load bounded.</p>
+<p>Progress lines and the report keep the plan's order, however the sessions
+finish, so a slow session holds back the lines after it. The session running
+claudes goes last, alone, once every other session has finished.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="naming-sessions">Naming sessions</h2><a class="sl-anchor-link" href="#naming-sessions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Naming sessions”</span></a></div>
+<p>A target names a session by its name, job id, session id, or short id.</p>
+<p>Commands that change something need each target to name one session. An exact
+match wins, then the start of a name or id, then part of a name; the last two
+ignore case. The start of an id needs at least four characters. A target that
+matches several sessions in the same step is an error that lists them. A target
+that names a session of the wrong kind or state, such as a stopped one for
+<code dir="auto">stop</code>, is refused with exit 4.</p>
+<p>Commands that only look, <code dir="auto">ls</code> and <code dir="auto">where</code> and their <code dir="auto">session</code> versions, list
+every session a target fits: <code dir="auto">ls plan</code> lists every session with <code dir="auto">plan</code> in its
+name. A target with <code dir="auto">*</code>, <code dir="auto">?</code>, or <code dir="auto">[</code> is a pattern over whole names and ids,
+ignoring case, so <code dir="auto">ls 'plan*'</code> lists only names that start with <code dir="auto">plan</code>. <code dir="auto">ls</code>,
+<code dir="auto">session ls</code>, and <code dir="auto">team ls</code> show what their targets match and exit 0, and note a
+target that matches nothing on stderr, while <code dir="auto">where</code> fails on one with exit 2,
+so <code dir="auto">cd "$(claudes where NAME)"</code> notices a typo.</p>
+<p>A target that starts with <code dir="auto">.</code>, <code dir="auto">~</code>, or <code dir="auto">/</code> is a path, as is one that starts with
+a drive or <code dir="auto">\</code> on Windows. In <code dir="auto">ls</code>, <code dir="auto">where</code>, <code dir="auto">session ls</code>, <code dir="auto">session du</code>, and
+<code dir="auto">session where</code>, a path picks the sessions run in that directory or below it, as
+<code dir="auto"><span class="whole">--in</span></code> does: <code dir="auto">claudes ls .</code> lists those run here, and <code dir="auto">ls ~/src/api</code> those under
+<code dir="auto">~/src/api</code>. A name such as <code dir="auto">api.v2</code> still matches by name. Directories compare
+after resolving <code dir="auto">~</code>, <code dir="auto">.</code>, and links, so a link to a directory lists the sessions
+run in it. Each path and other target adds sessions, and <code dir="auto"><span class="whole">--in</span></code> narrows them
+all: <code dir="auto">ls ./api docs</code> lists both, and <code dir="auto">ls api <span class="whole">-i</span> ~/src</code> only the api sessions
+under <code dir="auto">~/src</code>. A path that matches nothing is noted or fails as any other target
+does. Every other command refuses a path with exit 4, so <code dir="auto">stop .</code> never reaches
+a whole directory tree. List the directory first, and name the sessions it
+shows.</p>
+<p>Sessions reuse names over time, so for <code dir="auto">session show</code>, <code dir="auto">resume</code>, <code dir="auto">mv</code>, and <code dir="auto">cd</code>
+a name picks the newest session that has it.</p>
+<svg class="doc-object" viewBox="-2 -2 124 124" width="124" height="124" aria-hidden="true"><path d="M0 18L2 18L4 18L6 18L8 17.99L10 17.99L12 17.99L14 17.98L16 17.97L18 17.95L20 17.93L22 17.89L24 17.85L26 17.79L28 17.71L30 17.61L32 17.48L34 17.32L36 17.14L38 16.93L40 16.69L42 16.42L44 16.14L46 15.86L48 15.57L50 15.3L52 15.06L54 14.85L56 14.7L58 14.6L60 14.57L62 14.6L64 14.7L66 14.85L68 15.06L70 15.3L72 15.57L74 15.86L76 16.14L78 16.42L80 16.69L82 16.93L84 17.14L86 17.32L88 17.48L90 17.61L92 17.71L94 17.79L96 17.85L98 17.89L100 17.93L102 17.95L104 17.97L106 17.98L108 17.99L110 17.99L112 17.99L114 18L116 18L118 18L120 18M0 24L2 24L4 24L6 24L8 23.99L10 23.99L12 23.98L14 23.97L16 23.96L18 23.93L20 23.9L22 23.86L24 23.8L26 23.72L28 23.61L30 23.48L32 23.31L34 23.11L36 22.86L38 22.58L40 22.27L42 21.92L44 21.55L46 21.17L48 20.79L50 20.44L52 20.11L54 19.84L56 19.64L58 19.51L60 19.47L62 19.51L64 19.64L66 19.84L68 20.11L70 20.44L72 20.79L74 21.17L76 21.55L78 21.92L80 22.27L82 22.58L84 22.86L86 23.11L88 23.31L90 23.48L92 23.61L94 23.72L96 23.8L98 23.86L100 23.9L102 23.93L104 23.96L106 23.97L108 23.98L110 23.99L112 23.99L114 24L116 24L118 24L120 24M0 30L2 30L4 30L6 29.99L8 29.99L10 29.99L12 29.98L14 29.96L16 29.94L18 29.91L20 29.87L22 29.81L24 29.73L26 29.63L28 29.49L30 29.31L32 29.09L34 28.82L36 28.5L38 28.13L40 27.71L42 27.25L44 26.77L46 26.26L48 25.77L50 25.29L52 24.87L54 24.51L56 24.24L58 24.07L60 24.02L62 24.07L64 24.24L66 24.51L68 24.87L70 25.29L72 25.77L74 26.26L76 26.77L78 27.25L80 27.71L82 28.13L84 28.5L86 28.82L88 29.09L90 29.31L92 29.49L94 29.63L96 29.73L98 29.81L100 29.87L102 29.91L104 29.94L106 29.96L108 29.98L110 29.99L112 29.99L114 29.99L116 30L118 30L120 30M0 36L2 36L4 36L6 35.99L8 35.99L10 35.98L12 35.97L14 35.95L16 35.92L18 35.89L20 35.83L22 35.75L24 35.65L26 35.51L28 35.33L30 35.09L32 34.8L34 34.44L36 34.02L38 33.53L40 32.98L42 32.37L44 31.73L46 31.07L48 30.41L50 29.79L52 29.23L54 28.75L56 28.4L58 28.17L60 28.1L62 28.17L64 28.4L66 28.75L68 29.23L70 29.79L72 30.41L74 31.07L76 31.73L78 32.37L80 32.98L82 33.53L84 34.02L86 34.44L88 34.8L90 35.09L92 35.33L94 35.51L96 35.65L98 35.75L100 35.83L102 35.89L104 35.92L106 35.95L108 35.97L110 35.98L112 35.99L114 35.99L116 36L118 36L120 36M0 42L2 42L4 41.99L6 41.99L8 41.98L10 41.97L12 41.96L14 41.94L16 41.9L18 41.85L20 41.78L22 41.68L24 41.54L26 41.35L28 41.11L30 40.8L32 40.41L34 39.94L36 39.39L38 38.74L40 38.01L42 37.21L44 36.36L46 35.49L48 34.62L50 33.8L52 33.06L54 32.43L56 31.96L58 31.67L60 31.57L62 31.67L64 31.96L66 32.43L68 33.06L70 33.8L72 34.62L74 35.49L76 36.36L78 37.21L80 38.01L82 38.74L84 39.39L86 39.94L88 40.41L90 40.8L92 41.11L94 41.35L96 41.54L98 41.68L100 41.78L102 41.85L104 41.9L106 41.94L108 41.96L110 41.97L112 41.98L114 41.99L116 41.99L118 42L120 42M0 48L2 48L4 47.99L6 47.99L8 47.98L10 47.97L12 47.95L14 47.91L16 47.87L18 47.8L20 47.71L22 47.57L24 47.39L26 47.14L28 46.82L30 46.42L32 45.91L34 45.29L36 44.55L38 43.7L40 42.73L42 41.68L44 40.56L46 39.4L48 38.26L50 37.17L52 36.19L54 35.37L56 34.75L58 34.36L60 34.23L62 34.36L64 34.75L66 35.37L68 36.19L70 37.17L72 38.26L74 39.4L76 40.56L78 41.68L80 42.73L82 43.7L84 44.55L86 45.29L88 45.91L90 46.42L92 46.82L94 47.14L96 47.39L98 47.57L100 47.71L102 47.8L104 47.87L106 47.91L108 47.95L110 47.97L112 47.98L114 47.99L116 47.99L118 48L120 48M0 54L2 53.99L4 53.99L6 53.98L8 53.97L10 53.96L12 53.93L14 53.89L16 53.83L18 53.74L20 53.61L22 53.43L24 53.19L26 52.87L28 52.45L30 51.91L32 51.24L34 50.42L36 49.45L38 48.32L40 47.05L42 45.65L44 44.17L46 42.65L48 41.14L50 39.7L52 38.41L54 37.33L56 36.51L58 35.99L60 35.82L62 35.99L64 36.51L66 37.33L68 38.41L70 39.7L72 41.14L74 42.65L76 44.17L78 45.65L80 47.05L82 48.32L84 49.45L86 50.42L88 51.24L90 51.91L92 52.45L94 52.87L96 53.19L98 53.43L100 53.61L102 53.74L104 53.83L106 53.89L108 53.93L110 53.96L112 53.97L114 53.98L116 53.99L118 53.99L120 54M0 66L2 66.01L4 66.01L6 66.02L8 66.03L10 66.04L12 66.07L14 66.11L16 66.17L18 66.26L20 66.39L22 66.57L24 66.81L26 67.13L28 67.55L30 68.09L32 68.76L34 69.58L36 70.55L38 71.68L40 72.95L42 74.35L44 75.83L46 77.35L48 78.86L50 80.3L52 81.59L54 82.67L56 83.49L58 84.01L60 84.18L62 84.01L64 83.49L66 82.67L68 81.59L70 80.3L72 78.86L74 77.35L76 75.83L78 74.35L80 72.95L82 71.68L84 70.55L86 69.58L88 68.76L90 68.09L92 67.55L94 67.13L96 66.81L98 66.57L100 66.39L102 66.26L104 66.17L106 66.11L108 66.07L110 66.04L112 66.03L114 66.02L116 66.01L118 66.01L120 66M0 72L2 72L4 72.01L6 72.01L8 72.02L10 72.03L12 72.05L14 72.09L16 72.13L18 72.2L20 72.29L22 72.43L24 72.61L26 72.86L28 73.18L30 73.58L32 74.09L34 74.71L36 75.45L38 76.3L40 77.27L42 78.32L44 79.44L46 80.6L48 81.74L50 82.83L52 83.81L54 84.63L56 85.25L58 85.64L60 85.77L62 85.64L64 85.25L66 84.63L68 83.81L70 82.83L72 81.74L74 80.6L76 79.44L78 78.32L80 77.27L82 76.3L84 75.45L86 74.71L88 74.09L90 73.58L92 73.18L94 72.86L96 72.61L98 72.43L100 72.29L102 72.2L104 72.13L106 72.09L108 72.05L110 72.03L112 72.02L114 72.01L116 72.01L118 72L120 72M0 78L2 78L4 78.01L6 78.01L8 78.02L10 78.03L12 78.04L14 78.06L16 78.1L18 78.15L20 78.22L22 78.32L24 78.46L26 78.65L28 78.89L30 79.2L32 79.59L34 80.06L36 80.61L38 81.26L40 81.99L42 82.79L44 83.64L46 84.51L48 85.38L50 86.2L52 86.94L54 87.57L56 88.04L58 88.33L60 88.43L62 88.33L64 88.04L66 87.57L68 86.94L70 86.2L72 85.38L74 84.51L76 83.64L78 82.79L80 81.99L82 81.26L84 80.61L86 80.06L88 79.59L90 79.2L92 78.89L94 78.65L96 78.46L98 78.32L100 78.22L102 78.15L104 78.1L106 78.06L108 78.04L110 78.03L112 78.02L114 78.01L116 78.01L118 78L120 78M0 84L2 84L4 84L6 84.01L8 84.01L10 84.02L12 84.03L14 84.05L16 84.08L18 84.11L20 84.17L22 84.25L24 84.35L26 84.49L28 84.67L30 84.91L32 85.2L34 85.56L36 85.98L38 86.47L40 87.02L42 87.63L44 88.27L46 88.93L48 89.59L50 90.21L52 90.77L54 91.25L56 91.6L58 91.83L60 91.9L62 91.83L64 91.6L66 91.25L68 90.77L70 90.21L72 89.59L74 88.93L76 88.27L78 87.63L80 87.02L82 86.47L84 85.98L86 85.56L88 85.2L90 84.91L92 84.67L94 84.49L96 84.35L98 84.25L100 84.17L102 84.11L104 84.08L106 84.05L108 84.03L110 84.02L112 84.01L114 84.01L116 84L118 84L120 84M0 90L2 90L4 90L6 90.01L8 90.01L10 90.01L12 90.02L14 90.04L16 90.06L18 90.09L20 90.13L22 90.19L24 90.27L26 90.37L28 90.51L30 90.69L32 90.91L34 91.18L36 91.5L38 91.87L40 92.29L42 92.75L44 93.23L46 93.74L48 94.23L50 94.71L52 95.13L54 95.49L56 95.76L58 95.93L60 95.98L62 95.93L64 95.76L66 95.49L68 95.13L70 94.71L72 94.23L74 93.74L76 93.23L78 92.75L80 92.29L82 91.87L84 91.5L86 91.18L88 90.91L90 90.69L92 90.51L94 90.37L96 90.27L98 90.19L100 90.13L102 90.09L104 90.06L106 90.04L108 90.02L110 90.01L112 90.01L114 90.01L116 90L118 90L120 90M0 96L2 96L4 96L6 96L8 96.01L10 96.01L12 96.02L14 96.03L16 96.04L18 96.07L20 96.1L22 96.14L24 96.2L26 96.28L28 96.39L30 96.52L32 96.69L34 96.89L36 97.14L38 97.42L40 97.73L42 98.08L44 98.45L46 98.83L48 99.21L50 99.56L52 99.89L54 100.16L56 100.36L58 100.49L60 100.53L62 100.49L64 100.36L66 100.16L68 99.89L70 99.56L72 99.21L74 98.83L76 98.45L78 98.08L80 97.73L82 97.42L84 97.14L86 96.89L88 96.69L90 96.52L92 96.39L94 96.28L96 96.2L98 96.14L100 96.1L102 96.07L104 96.04L106 96.03L108 96.02L110 96.01L112 96.01L114 96L116 96L118 96L120 96M0 102L2 102L4 102L6 102L8 102.01L10 102.01L12 102.01L14 102.02L16 102.03L18 102.05L20 102.07L22 102.11L24 102.15L26 102.21L28 102.29L30 102.39L32 102.52L34 102.68L36 102.86L38 103.07L40 103.31L42 103.58L44 103.86L46 104.14L48 104.43L50 104.7L52 104.94L54 105.15L56 105.3L58 105.4L60 105.43L62 105.4L64 105.3L66 105.15L68 104.94L70 104.7L72 104.43L74 104.14L76 103.86L78 103.58L80 103.31L82 103.07L84 102.86L86 102.68L88 102.52L90 102.39L92 102.29L94 102.21L96 102.15L98 102.11L100 102.07L102 102.05L104 102.03L106 102.02L108 102.01L110 102.01L112 102.01L114 102L116 102L118 102L120 102"/><path class="straight heavy" d="M0 60.5H120"/></svg><div class="sl-heading-wrapper level-h2"><h2 id="safety">Safety</h2><a class="sl-anchor-link" href="#safety"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Safety”</span></a></div>
+<p>claudes is built to restart and stop sessions without losing work:</p>
+<ol>
+<li><strong>Pins protect sessions.</strong> Pins are agent view's own (Ctrl+T, stored in
+<code dir="auto">~/.claude/jobs/pins.json</code>). Bulk <code dir="auto">restart</code>, <code dir="auto">pause</code>, and <code dir="auto">gc</code> skip pinned
+sessions; add <code dir="auto"><span class="whole">--pinned</span></code> to take them all. Named sessions replace the bulk
+selection, so to include one pinned session, name it and every other session
+you want.</li>
+<li><strong>Mid-turn work isn't dropped silently.</strong> A session that is busy, waiting on
+a question, or running a shell task comes back idle after a restart. <code dir="auto"><span class="whole">--ping</span></code>
+stops it and resumes it with a prompt instead, and <code dir="auto"><span class="whole">--wait</span></code> waits for busy
+ones first.</li>
+<li><strong>Nothing is stopped that can't come back.</strong> Before stopping a session it
+will resume, claudes parks it, waits for its process to end, then resumes it.
+If the resume fails, the session stays parked for <code dir="auto">claudes resume</code>. <code dir="auto">pause</code>,
+<code dir="auto">ping</code>, and a restart that resumes a session leave it running when its
+directory is gone, since it could not come back. <code dir="auto">stop</code> stops it anyway.</li>
+<li><strong>A resumed session keeps its settings.</strong> Claude Code wakes a background
+session with the options it started with, such as <code dir="auto"><span class="whole">--model</span></code> and
+<code dir="auto"><span class="whole">--permission-mode</span></code>, so a ping, a restart, or <code dir="auto">resume</code> keeps them.</li>
+<li><strong>Restarts are checked.</strong> After a restart, claudes checks that each respawned
+session is running again.</li>
+<li><strong>Its own session goes last.</strong> The session running claudes is handled alone,
+after every other session has finished and everything else is printed,
+because stopping it ends the command.</li>
+<li><strong>Agent teams stay intact.</strong> Stopping a session that leads an agent team also
+stops its teammates, and in-process teammates cannot be resumed. So bulk
+<code dir="auto">restart</code> and <code dir="auto">pause</code> leave such a lead alone. Named, with every other
+session you want, it goes ahead: the plan, <code dir="auto">stop</code>, and <code dir="auto">ping</code> name the
+teammates that stop with it, and a pinged lead can start them again. Check
+the <code dir="auto">AGENTS</code> column of <code dir="auto">claudes ls</code> before you <code dir="auto">stop</code> or <code dir="auto">ping</code> one.</li>
+<li><strong>Ctrl-C is graceful.</strong> The first one lets the sessions in hand finish,
+starts no more, and lists the rest, untouched. A second one ends claudes at
+once. On macOS and Linux, SIGTERM and SIGHUP do the same, so a tool's timeout
+or a closed terminal still gets the report.</li>
+<li><strong>Unfamiliar data stops it.</strong> See
+<a href="/claudes/reference/#compatibility">Compatibility</a>.</li>
+<li><strong>One claudes changes sessions at a time.</strong> Commands that stop, start,
+remove, or pin sessions take a lock, <code dir="auto">run.lock</code> in claudes' state directory,
+so two runs cannot stop the same session twice. A second one stops before it
+changes anything; <code dir="auto"><span class="whole">--dry-run</span></code> and the commands that only look never wait.
+The lock names the claudes that holds it, so one that was suspended, such as
+on a closed laptop lid, keeps it. A claudes that crashed frees it within 30
+seconds.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="interactive-sessions">Interactive sessions</h3><a class="sl-anchor-link" href="#interactive-sessions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Interactive sessions”</span></a></div>
+<p>Bulk commands leave interactive sessions (Claude Code in a terminal) alone and
+print the command that resumes each one, in POSIX shell syntax on macOS and
+Linux and PowerShell syntax on Windows. <code dir="auto"><span class="whole">--interactive</span></code> stops them, parks them,
+and prints their resume commands, and <code dir="auto"><span class="whole">--interactive-bg</span></code> resumes them in the
+background instead. <code dir="auto">ping</code> and <code dir="auto">pin</code> take background sessions only.</p>
+<p><code dir="auto">stop</code> and <code dir="auto"><span class="whole">--interactive</span></code> end an interactive session with SIGTERM, then SIGKILL
+after ten seconds, and then do the same to any process it started that outlived
+it, such as a shell or an MCP server. Windows has no SIGTERM for console
+programs, so there the session gets Ctrl-Break, which lets Claude Code save its
+state, when nothing but the shell that started it shares its console. Whatever
+is left after five seconds is killed. A parked interactive session stays parked
+until it is seen running, so <code dir="auto">claudes resume</code> prints its command until then;
+<code dir="auto">claudes resume <span class="whole">--forget</span> NAME</code> drops it.</p>
+<svg class="doc-object" viewBox="-2 -2 124 124" width="124" height="124" aria-hidden="true"><path class="straight" d="M0 4.5h4.91M4.8 4.5h4.64M9.6 4.5h4.38M14.4 4.5h4.12M19.2 4.5h3.86M24 4.5h3.6M28.8 4.5h3.34M33.6 4.5h3.09M38.4 4.5h2.84M43.2 4.5h2.59M48 4.5h2.34M52.8 4.5h2.09M57.6 4.5h1.85M62.4 4.5h1.61M67.2 4.5h1.37M72 4.5h1.14M76.8 4.5h0.91M0 13.5h7.55M7.6 13.5h4.49M12.4 13.5h4.23M17.2 13.5h3.97M22 13.5h3.71M26.8 13.5h3.45M31.6 13.5h3.2M36.4 13.5h2.94M41.2 13.5h2.69M46 13.5h2.44M50.8 13.5h2.19M55.6 13.5h1.95M60.4 13.5h1.71M65.2 13.5h1.47M70 13.5h1.23M74.8 13.5h1M0 31.5h8.31M8.4 31.5h4.44M13.2 31.5h4.18M18 31.5h3.92M22.8 31.5h3.67M27.6 31.5h3.41M32.4 31.5h3.15M37.2 31.5h2.9M42 31.5h2.65M46.8 31.5h2.4M51.6 31.5h2.15M56.4 31.5h1.91M61.2 31.5h1.67M66 31.5h1.43M70.8 31.5h1.19M75.6 31.5h0.96M0 40.5h6.42M6.4 40.5h4.55M11.2 40.5h4.29M16 40.5h4.03M20.8 40.5h3.77M25.6 40.5h3.52M30.4 40.5h3.26M35.2 40.5h3.01M40 40.5h2.75M44.8 40.5h2.5M49.6 40.5h2.26M54.4 40.5h2.01M59.2 40.5h1.77M64 40.5h1.53M68.8 40.5h1.29M73.6 40.5h1.06M0 49.5h9.06M9.2 49.5h4.4M14 49.5h4.14M18.8 49.5h3.88M23.6 49.5h3.62M28.4 49.5h3.37M33.2 49.5h3.11M38 49.5h2.86M42.8 49.5h2.61M47.6 49.5h2.36M52.4 49.5h2.11M57.2 49.5h1.87M62 49.5h1.63M66.8 49.5h1.39M71.6 49.5h1.16M76.4 49.5h0.93M0 58.5h7.17M7.2 58.5h4.51M12 58.5h4.25M16.8 58.5h3.99M21.6 58.5h3.73M26.4 58.5h3.47M31.2 58.5h3.22M36 58.5h2.96M40.8 58.5h2.71M45.6 58.5h2.46M50.4 58.5h2.21M55.2 58.5h1.97M60 58.5h1.73M64.8 58.5h1.49M69.6 58.5h1.25M74.4 58.5h1.02M0 67.5h5.28M5.2 67.5h4.62M10 67.5h4.36M14.8 67.5h4.1M19.6 67.5h3.84M24.4 67.5h3.58M29.2 67.5h3.32M34 67.5h3.07M38.8 67.5h2.82M43.6 67.5h2.57M48.4 67.5h2.32M53.2 67.5h2.07M58 67.5h1.83M62.8 67.5h1.59M67.6 67.5h1.35M72.4 67.5h1.12M0 85.5h6.04M6 85.5h4.58M10.8 85.5h4.31M15.6 85.5h4.05M20.4 85.5h3.79M25.2 85.5h3.54M30 85.5h3.28M34.8 85.5h3.03M39.6 85.5h2.77M44.4 85.5h2.52M49.2 85.5h2.28M54 85.5h2.03M58.8 85.5h1.79M63.6 85.5h1.55M68.4 85.5h1.31M73.2 85.5h1.08M0 94.5h8.69M8.8 94.5h4.42M13.6 94.5h4.16M18.4 94.5h3.9M23.2 94.5h3.64M28 94.5h3.39M32.8 94.5h3.13M37.6 94.5h2.88M42.4 94.5h2.63M47.2 94.5h2.38M52 94.5h2.13M56.8 94.5h1.89M61.6 94.5h1.65M66.4 94.5h1.41M71.2 94.5h1.18M76 94.5h0.95M0 103.5h6.8M6.8 103.5h4.53M11.6 103.5h4.27M16.4 103.5h4.01M21.2 103.5h3.75M26 103.5h3.49M30.8 103.5h3.24M35.6 103.5h2.98M40.4 103.5h2.73M45.2 103.5h2.48M50 103.5h2.24M54.8 103.5h1.99M59.6 103.5h1.75M64.4 103.5h1.51M69.2 103.5h1.27M74 103.5h1.04M0 112.5h4.91M4.8 112.5h4.64M9.6 112.5h4.38M14.4 112.5h4.12M19.2 112.5h3.86M24 112.5h3.6M28.8 112.5h3.34M33.6 112.5h3.09M38.4 112.5h2.84M43.2 112.5h2.59M48 112.5h2.34M52.8 112.5h2.09M57.6 112.5h1.85M62.4 112.5h1.61M67.2 112.5h1.37M72 112.5h1.14M76.8 112.5h0.91"/><path class="straight" d="M0 22.5H120M0 76.5H120"/></svg><div class="sl-heading-wrapper level-h2"><h2 id="past-sessions">Past sessions</h2><a class="sl-anchor-link" href="#past-sessions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Past sessions”</span></a></div>
+<p><code dir="auto">claudes session</code> reads the transcripts Claude Code keeps under
+<code dir="auto">~/.claude/projects</code>, so it finds every session, not only those agent view
+lists. <code dir="auto">claudes s</code> and <code dir="auto">claudes sessions</code> are short for it. <code dir="auto">session ls</code> takes
+<code dir="auto"><span class="whole">--in</span> PATH</code> (<code dir="auto"><span class="whole">-i</span></code>), or a path target such as <code dir="auto">.</code>, for sessions run in a
+directory and below it, and <code dir="auto"><span class="whole">--since</span> 7d</code> (<code dir="auto"><span class="whole">-l</span></code>, for "last") for recent ones.
+<code dir="auto"><span class="whole">--running</span></code> keeps only the sessions running now, the rows whose <code dir="auto">RUNNING</code> column
+says <code dir="auto">yes</code>, and <code dir="auto"><span class="whole">--stopped</span></code> keeps the rest. They go with every other flag, but
+not with each other. <code dir="auto"><span class="whole">--wide</span></code> adds a <code dir="auto">BRANCH</code> column with the git branch each
+session ran in. <code dir="auto">session where <span class="whole">--one</span></code> fails unless exactly one session matches,
+for scripts. <code dir="auto">session resume</code> refuses a session that is still running, since
+resuming it would start a copy; <code dir="auto"><span class="whole">--bg</span></code> (<code dir="auto"><span class="whole">-b</span></code>) resumes in the background.
+<code dir="auto">session search</code> finds a session by what was said in it; see
+<a href="#searching-past-sessions">Searching past sessions</a>.</p>
+<p><code dir="auto">session ls</code> shows the space each session takes on disk: its transcript, its
+subagent transcripts and tool results, older copies <code dir="auto">session mv</code> left, and
+Claude Code's backups of the files it edited, under <code dir="auto"><span class="whole">~/.claude/file-history</span></code>.
+Sizes count the bytes in each file, never follow a link, and read the same on
+every platform. <code dir="auto"><span class="whole">--sort</span> size</code> lists the biggest first, and <code dir="auto">session show</code> breaks
+one session's size down. <code dir="auto">session show</code> also reads the whole transcript to count
+the prompts, slash commands, tool calls, and file edits, and says where the name
+came from: <code dir="auto">/rename</code>, agent view, or Claude Code's own title. <code dir="auto">session du</code> (or
+<code dir="auto">df</code>) adds it all up by project directory, biggest first, and counts leftovers:
+subagent and file-history directories whose transcript is gone. <code dir="auto"><span class="whole">--top</span> 10</code>
+(<code dir="auto"><span class="whole">-t</span> 10</code>) also lists the 10 sessions that take the most space, with the share
+their sidecar directory of tool results and subagent transcripts takes.</p>
+<p><code dir="auto">session gc</code> removes past sessions with everything Claude Code keeps for each:
+transcript, subagent transcripts and tool results, older copies, file history,
+session-env directory, and debug log. They go to the system trash (the macOS
+Trash, the Windows Recycle Bin, or the freedesktop.org trash on Linux), and
+<code dir="auto">session restore</code> puts them back
+(<a href="#restoring-past-sessions">Restoring past sessions</a>). <code dir="auto"><span class="whole">--purge</span></code> deletes them
+for good. Windows deletes an item too big for the Recycle Bin, or on a drive
+without one, for good, without asking. Without flags it removes:</p>
+<ol>
+<li>Empty sessions, which never got a prompt.</li>
+<li>Older copies <code dir="auto">session mv</code> left, keeping the newest.</li>
+<li>Leftovers: subagent and file-history directories whose transcript is gone.</li>
+</ol>
+<p><code dir="auto">session.gc.kinds</code> in <a href="/claudes/reference/#configuration">Configuration</a> changes that
+list.</p>
+<p>A session is empty only when its transcript holds nothing but records claudes
+knows Claude Code writes about a session, such as its mode and title. A record
+type claudes does not know, a record with a message, or a line that does not
+parse keeps the session, since Claude Code adds and renames record types.</p>
+<p><code dir="auto"><span class="whole">--empty</span></code>, <code dir="auto"><span class="whole">--copies</span></code>, <code dir="auto"><span class="whole">--leftovers</span></code>, <code dir="auto"><span class="whole">--trivial</span></code>, <code dir="auto"><span class="whole">--headless</span></code>, <code dir="auto"><span class="whole">--gone</span></code> (the
+session's directory no longer exists), and <code dir="auto"><span class="whole">--older-than</span> 90d</code> pick exactly those
+kinds instead. A trivial session changed no file and made no tool call, and
+either only ran slash commands, such as <code dir="auto">/login</code>, or got one prompt, such as a
+quick health check. A headless session is a one-shot a program ran with
+<code dir="auto">claude <span class="whole">-p</span></code> or the Agent SDK, which nobody opened in a terminal: one prompt, any
+tool calls, and no file changed, such as a tool that runs <code dir="auto">git diff</code> to write a
+commit message. Its answer went to the program that asked, so the transcript
+holds nothing to resume. A session named with <code dir="auto">/rename</code>, one an agent team's
+lead started, and one with file history are never trivial or headless. To tell,
+claudes reads each transcript up to 2 MB in full; a bigger one is neither, and
+neither is one with a record type claudes does not know or a line that does not
+parse. Targets remove exactly the sessions named.</p>
+<p><code dir="auto"><span class="whole">--junk</span></code> takes everything that holds nothing to resume: the three default kinds,
+trivial sessions, and headless ones. It leaves out <code dir="auto"><span class="whole">--gone</span></code>, which also matches
+a disk that is only unplugged, <code dir="auto"><span class="whole">--older-than</span></code>, since age says nothing about
+value, and <code dir="auto"><span class="whole">--sidecars</span></code>, which trims rather than removes. Without flags,
+<code dir="auto">session gc</code> ends its plan with what <code dir="auto"><span class="whole">--junk</span></code> would take besides, so
+<code dir="auto">session gc <span class="whole">--dry-run</span></code> is enough to see everything there is to clean up.</p>
+<p><code dir="auto">claude purge [path]</code> deletes a whole project's data for good: its transcripts,
+tasks, file history, and its entry in <code dir="auto">~/.claude.json</code>. <code dir="auto">session gc</code> works one
+session at a time and moves sessions to the trash, so <code dir="auto">session restore</code> undoes
+it.</p>
+<p>A program that runs <code dir="auto">claude <span class="whole">-p</span></code> can leave no session behind at all by passing
+<code dir="auto"><span class="whole">--no-session-persistence</span></code>. <code dir="auto"><span class="whole">--dry-run</span></code> shows the plan and what it frees, and
+<code dir="auto"><span class="whole">--confirm</span></code> asks y/N before it removes anything.</p>
+<p><code dir="auto"><span class="whole">--sidecars</span></code> keeps every session and trims its sidecar directory instead, which
+is often most of a big session (<code dir="auto">session du <span class="whole">--top</span> 10</code> shows how much). It takes
+the big command outputs Claude Code saved under <code dir="auto"><span class="whole">tool-results</span></code>. The transcript
+keeps a preview of each, so the session resumes with everything the model saw,
+but cannot read a saved output again. With <code dir="auto"><span class="whole">--older-than</span> 30d</code>, it also takes the
+subagent transcripts of sessions idle that long. Such a session still resumes,
+but cannot continue a subagent it ran, and <code dir="auto">claudes logs X/TEAMMATE</code> has nothing
+to show. With <code dir="auto"><span class="whole">--sidecars</span></code>, <code dir="auto"><span class="whole">--older-than</span></code> removes no whole session.</p>
+<p><code dir="auto">session gc</code> never removes a running session, one agent view still lists
+(<code dir="auto">claudes gc</code> removes those from the list first), a parked one, or the session
+running claudes. Without targets, it also leaves alone anything that changed in
+the last day. It checks again which sessions run just before removing, and only
+removes paths under <code dir="auto">~/.claude</code> named by the session's id.</p>
+<p><code dir="auto">session triage</code> sorts past sessions into three groups and changes nothing:</p>
+<ol>
+<li><strong>Remove:</strong> what <code dir="auto">session gc <span class="whole">--junk</span></code> takes: the default kinds, and trivial
+and headless sessions. It prints the <code dir="auto">session gc</code> command that removes them,
+which names each session when <code dir="auto"><span class="whole">-i</span></code> or <code dir="auto"><span class="whole">-l</span></code> narrows the sort.</li>
+<li><strong>Review:</strong> sessions with one prompt, or only slash commands, that changed no
+file and made at most 20 tool calls, and that were neither named with
+<code dir="auto">/rename</code> nor started by an agent team. Whether to keep one takes reading its
+prompt: a commit message or a quick lookup can go, while findings or a
+decision should stay. <code dir="auto"><span class="whole">-o</span> json</code> gives each one's first and last prompt, and
+the <a href="/claudes/install/#agent-skill">agent skill</a> tells an agent how to judge them.
+Remove the ones you pick with <code dir="auto">session gc ID...</code>.</li>
+<li><strong>Keep:</strong> everything else, counted by reason, such as more than one prompt,
+changed files, or running.</li>
+</ol>
+<p><code dir="auto"><span class="whole">-i</span> DIR</code> and <code dir="auto"><span class="whole">-l</span> 7d</code> sort only the sessions run in <code dir="auto">DIR</code> or below it, or active
+in the last 7 days, and leave out leftover directories, as <code dir="auto">session du</code> does.</p>
+<p><code dir="auto">session mv</code> (or <code dir="auto">move</code>) copies a session's transcript, with its subagent
+transcripts and tool results, into the project directory Claude Code uses for
+<code dir="auto">DIR</code>, which must already exist. Use it after cloning a repository mid-session,
+or when the work outgrew its directory. It keeps the original and prints the
+command that removes it, then the command that resumes the copy.</p>
+<p>It refuses:</p>
+<ol>
+<li>A running session, except the one running claudes: copy that one, then exit
+it and run the printed command.</li>
+<li>When it cannot tell which sessions run, unless you pass <code dir="auto"><span class="whole">--force</span></code>.</li>
+<li>When <code dir="auto">DIR</code> already holds a copy, which may have newer work, or a subagent
+directory of the session.</li>
+<li>When recent sessions live in project directories claudes would not name that
+way, so it would copy to the wrong one. <code dir="auto"><span class="whole">--force</span></code> goes ahead.</li>
+<li>When <code dir="auto">claude agents</code> lists something claudes does not recognize, before it
+removes a job (see <a href="/claudes/reference/#compatibility">Compatibility</a>). <code dir="auto"><span class="whole">--force</span></code>
+goes ahead, and also lets <code dir="auto">session resume <span class="whole">--bg</span></code> start one.</li>
+</ol>
+<p>It copies into a temporary directory first and renames the copy into place, so a
+copy that fails partway leaves nothing behind, and running <code dir="auto">mv</code> again starts
+over.</p>
+<p><code dir="auto"><span class="whole">--resume</span></code> (<code dir="auto"><span class="whole">-r</span></code>) resumes the copy at once, and <code dir="auto"><span class="whole">--rm</span></code> moves the original to the
+system trash once every file of the copy matches it byte for byte.
+<code dir="auto"><span class="whole">--rm</span> <span class="whole">--purge</span></code> deletes it for good. <code dir="auto"><span class="whole">--rm</span></code> refuses the session running claudes,
+which writes to its transcript until it exits.</p>
+<p>For a stopped background session, <code dir="auto">mv</code> also removes its job with <code dir="auto">claude rm</code>, as
+<code dir="auto">gc</code> does, and keeps the options Claude Code saved for the job, such as
+<code dir="auto"><span class="whole">--model</span></code> and <code dir="auto"><span class="whole">--permission-mode</span></code>. A job wakes in the directory it started in,
+wherever <code dir="auto">claude <span class="whole">--bg</span> <span class="whole">--resume</span></code> runs from, so the old job would resume the
+session in the old directory. The next <code dir="auto">session resume <span class="whole">--bg</span></code> starts a new job in
+<code dir="auto">DIR</code> with the saved options. <code dir="auto">mv</code> keeps the job, and says why, when:</p>
+<ol>
+<li>The job is not stopped, such as one that started again after claudes listed
+it.</li>
+<li>The session is paused, since <code dir="auto">claudes resume</code> wakes it where it was paused.</li>
+<li>claudes cannot read the job's saved options, such as a <code dir="auto">state.json</code> without
+its <code dir="auto">respawnFlags</code>.</li>
+</ol>
+<p>Until such a job is gone, <code dir="auto">session resume <span class="whole">--bg</span></code> refuses the session and prints
+the <code dir="auto">claudes gc</code> command that removes the job. When <code dir="auto">claude rm</code> fails or leaves
+the job listed, <code dir="auto">mv</code> shows claude's output and the same <code dir="auto">claudes gc</code> command.</p>
+<p>A copy's transcript still names the old directory until it is first resumed from
+the new one, so claudes records each move in <code dir="auto">moves.json</code>, with the options of
+any job it removed. <code dir="auto">session where</code>, <code dir="auto">cd</code>, and <code dir="auto">session resume</code> then use the new
+directory right away.</p>
+<p><code dir="auto">mv</code> copies rather than moves, so a failure cannot lose the original
+(<a href="https://github.com/uvw/claudes/blob/main/docs/decisions.md#20-past-sessions-come-from-their-transcripts">decision 20</a>).
+claudes also reads the <code dir="auto">relocated</code> entry Claude Code writes in a transcript it
+moved itself, so such a session resumes from its new directory.</p>
+<svg class="doc-object" viewBox="-2 -2 124 124" width="124" height="124" aria-hidden="true"><path class="straight" d="M0 0.5H86.4M0 6.5H86.4M0 12.5H86.4M0 18.5H86.4M0 24.5H86.4M0 30.5H86.4M0 36.5H86.4M0 42.5H86.4M0 48.5H86.4M0 54.5H86.4M0 60.5H86.4M0 66.5H86.4M0 72.5H86.4M0 78.5H86.4M0 84.5H86.4"/><path d="M36.54 14.18L120 36.54M34.99 19.98L118.45 42.34M33.44 25.77L116.89 48.14M31.89 31.57L115.34 53.93M30.33 37.36L113.79 59.73M28.78 43.16L112.24 65.52M27.23 48.96L110.68 71.32M25.67 54.75L109.13 77.11M24.12 60.55L107.58 82.91M22.57 66.34L106.02 88.7M21.01 72.14L104.47 94.5M19.46 77.93L102.92 100.3M17.91 83.73L101.37 106.09M16.36 89.52L99.81 111.89M14.8 95.32L98.26 117.68"/></svg><div class="sl-heading-wrapper level-h3"><h3 id="moving-sessions-between-machines">Moving sessions between machines</h3><a class="sl-anchor-link" href="#moving-sessions-between-machines"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Moving sessions between machines”</span></a></div>
+<p><code dir="auto">session export</code> writes a past session to a zip archive, and <code dir="auto">session import</code>
+unpacks it on another machine, which can run another OS. Nothing in Claude Code
+does this: <code dir="auto"><span class="whole">--teleport</span></code> only pulls web sessions down, and <code dir="auto">/export</code> writes text,
+not a session you can resume.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/claudes/_astro/ec.ypf76.css"><script type="module" src="/claudes/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">claudes </span><span style="--0:#D8DCDB;--1:#15181A">session</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">export</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">api-work</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">--handoff</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">claudes </span><span style="--0:#D8DCDB;--1:#15181A">session</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">import</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">api-work.claudes.zip</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#D8DCDB;--1:#15181A">--resume</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="claudes session export api-work --handoffclaudes session import api-work.claudes.zip --resume"><div></div></button></div></figure></div>
+<p>The archive holds the transcript, subagent transcripts, tool results, and file
+history, so <code dir="auto">/rewind</code> still works. <code dir="auto">manifest.json</code> records the session's
+directory, git repository, remote, branch, and <code dir="auto">git status</code>, plus the home
+directory, the OS, and the Claude Code version
+(<a href="/claudes/reference/#session-archives">Session archives</a>). The archive holds
+everything the session saw, secrets included, so export warns about that and
+prints where it wrote the file. <code dir="auto"><span class="whole">--output</span></code> (<code dir="auto"><span class="whole">-o</span></code>) names the archive, which must
+end in <code dir="auto">.zip</code>; it defaults to <code dir="auto">NAME.claudes.zip</code> in the current directory. An
+existing file is refused unless you pass <code dir="auto"><span class="whole">--force</span></code>.</p>
+<p><code dir="auto">export</code> refuses a running session, since what it says after the export would
+not travel. The session running claudes is the exception: the archive holds it
+up to the moment of the export.</p>
+<p><code dir="auto"><span class="whole">--handoff</span></code> adds <code dir="auto">handoff.md</code>, which the session writes itself under fixed
+headings: Goal, Where it stands, Next steps, Open questions, and Files in play.
+claudes runs
+<code dir="auto">claude <span class="whole">-p</span> <span class="whole">--resume</span> ID <span class="whole">--fork-session</span> <span class="whole">--no-session-persistence</span> PROMPT</code>, so the
+session's own transcript stays as it was and no extra session is saved. It costs
+one model call, so it is opt-in. A failed call writes no archive.</p>
+<p><code dir="auto">import</code> unpacks the session into <code dir="auto"><span class="whole">--to</span> DIR</code>, or into the clone of its git
+remote that claudes finds in the current directory or in a directory a past
+session ran in. With neither, or with several clones outside the current
+directory, it refuses and asks for <code dir="auto"><span class="whole">--to</span></code>. It writes into the account claudes
+runs as, or the one <code dir="auto"><span class="whole">--account</span></code> (<code dir="auto"><span class="whole">-A</span></code>) names, through the same staged copy
+<code dir="auto">session mv</code> makes, so a failure leaves nothing behind.</p>
+<p>Paths in the session's records are mapped to this machine by these rules:</p>
+<ol>
+<li>The repository's top directory, or the session's directory outside a
+repository, to <code dir="auto">DIR</code>.</li>
+<li>The old home directory to this one, so a different user name works.</li>
+<li>Each <code dir="auto"><span class="whole">--map</span> OLD=NEW</code>, for a different drive, a WSL path such as
+<code dir="auto"><span class="whole">--map</span> 'C:\=/mnt/c'</code>, and the like. <code dir="auto">OLD</code> is written as the old machine wrote
+it.</li>
+</ol>
+<p>The rule with the longest matching old path wins, and a tie goes to the rule
+listed first. Separators and drive letters are converted, matching ignores case
+for a session from Windows or macOS, and macOS's <code dir="auto">/private/var</code> matches <code dir="auto">/var</code>.
+claudes maps each record's <code dir="auto">cwd</code>, the <code dir="auto">file_path</code>, <code dir="auto">path</code>, and <code dir="auto">notebook_path</code>
+of each tool call's input, and the files a file-history snapshot tracks. Message
+text, tool output, and saved tool results keep the old paths, and a path no rule
+matches stays as it was. Each import prints the rules and how many paths each
+mapped. <code dir="auto"><span class="whole">--dry-run</span></code> (<code dir="auto"><span class="whole">-n</span></code>) prints the same and writes nothing.</p>
+<p><code dir="auto">import</code> refuses:</p>
+<ol>
+<li>A session id this machine already has, in any account.</li>
+<li>An archive of a format this claudes does not know. A newer format asks you to
+upgrade claudes.</li>
+<li>An archive with an entry that is a link, an absolute path, a path that climbs
+out with <code dir="auto">..</code>, or a name <code dir="auto">export</code> never writes.</li>
+<li>When recent sessions live in project directories claudes would not name that
+way, as <code dir="auto">session mv</code> does. <code dir="auto"><span class="whole">--force</span></code> goes ahead.</li>
+</ol>
+<p>Logins, background jobs, and pins never travel. Without <code dir="auto"><span class="whole">--resume</span></code>, <code dir="auto">import</code>
+prints the resume command and sends nothing. <code dir="auto"><span class="whole">--resume</span></code> (<code dir="auto"><span class="whole">-r</span></code>) resumes the
+session in this terminal, and <code dir="auto"><span class="whole">--resume</span> <span class="whole">--bg</span></code> (<code dir="auto"><span class="whole">-b</span></code>) resumes it in the
+background. The first prompt it sends holds facts claudes writes, then
+<code dir="auto">handoff.md</code> when the archive has one. The facts are the old and new
+directories, the OS change, the rules and what they mapped, the git remote and
+branch on both machines, and what did not travel: uncommitted changes when
+<code dir="auto">git status</code> differs, a background job, and a pin. When <code dir="auto">claude</code> cannot take
+that prompt as an argument, as npm's <code dir="auto">claude.cmd</code> shim on Windows cannot take a
+line break, claudes writes it to <code dir="auto">arrivals/ID.md</code> in its state directory and
+asks the session to read that file instead.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="restoring-past-sessions">Restoring past sessions</h3><a class="sl-anchor-link" href="#restoring-past-sessions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Restoring past sessions”</span></a></div>
+<p><code dir="auto">session restore</code> puts back what claudes moved to the trash: the sessions
+<code dir="auto">session gc</code> removed, the originals <code dir="auto">session mv <span class="whole">--rm</span></code> removed, and the team
+directories and task lists <code dir="auto">gc <span class="whole">--teams</span></code> removed. Without targets, it lists what
+it can put back: each session's id, when it went to the trash, its size, its
+directory, and its name. <code dir="auto"><span class="whole">-o</span> json</code> adds each file, where it went in the trash,
+and the command that moved it. <code dir="auto">session restore ID</code> puts every file of that
+session back where it came from, so the session resumes as before. <code dir="auto"><span class="whole">--dry-run</span></code>
+lists the files it would put back, and <code dir="auto"><span class="whole">--confirm</span></code> asks first.</p>
+<p>One session's files come from four places, <code dir="auto">projects</code>, <code dir="auto"><span class="whole">file-history</span></code>,
+<code dir="auto"><span class="whole">session-env</span></code>, and <code dir="auto">debug</code>, and the macOS Trash keeps no record of where a file
+came from. So claudes records each file it moves to the trash, and where it
+went, in <code dir="auto">trashed.json</code>. <code dir="auto"><span class="whole">--purge</span></code> records nothing, since nothing is left to put
+back.</p>
+<p>It refuses, and puts nothing back, when:</p>
+<ol>
+<li>Something is at a file's original path, such as a transcript Claude Code
+wrote again. claudes never replaces a file.</li>
+<li>A file is no longer in the trash, such as after you emptied it. It names the
+file. Once every file of a session has left the trash, claudes forgets the
+session.</li>
+</ol>
+<p>A file it cannot move back, such as one whose directory is now a file, stays in
+the trash and in <code dir="auto">trashed.json</code>. claudes reports what came back and what did
+not, and running <code dir="auto">session restore ID</code> again tries the rest. A moved session
+comes back with its entry in <code dir="auto">moves.json</code>, so it still resumes from the
+directory it moved to.</p>
+<p>On Linux, claudes also removes the <code dir="auto">.trashinfo</code> file of each file it puts back,
+so the file manager stops listing it. Windows does not say where in the Recycle
+Bin a file went, so claudes records nothing there: open the Recycle Bin, select
+the files, and choose Restore, which puts each back where it came from.</p>
+<svg class="doc-object" viewBox="-2 -2 124 124" width="124" height="124" aria-hidden="true"><path d="M0 111.43A8.57 8.57 0 0 1 8.57 120M0 102.86A17.14 17.14 0 0 1 17.14 120M0 94.29A25.71 25.71 0 0 1 25.71 120M0 85.71A34.29 34.29 0 0 1 34.29 120M0 77.14A42.86 42.86 0 0 1 42.86 120M0 68.57A51.43 51.43 0 0 1 51.43 120M0 60A60 60 0 0 1 60 120M0 51.43A68.57 68.57 0 0 1 68.57 120M0 42.86A77.14 77.14 0 0 1 77.14 120M0 34.29A85.71 85.71 0 0 1 85.71 120M0 25.71A94.29 94.29 0 0 1 94.29 120M0 17.14A102.86 102.86 0 0 1 102.86 120M0 8.57A111.43 111.43 0 0 1 111.43 120M0 0A120 120 0 0 1 120 120"/><path class="heavy" d="M0 120L101.32 55.7"/></svg><div class="sl-heading-wrapper level-h3"><h3 id="searching-past-sessions">Searching past sessions</h3><a class="sl-anchor-link" href="#searching-past-sessions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Searching past sessions”</span></a></div>
+<p><code dir="auto">session search QUERY...</code> (or <code dir="auto">grep</code>) finds sessions by what was said in them,
+best first. A session must match every word. Each word matches in any case at
+the start of a word, so <code dir="auto">lock</code> matches <code dir="auto">locks</code>, <code dir="auto">locking</code>, <code dir="auto">fileLock</code>, and
+<code dir="auto">/src/lock.go</code>, but not <code dir="auto">block</code>. A word starts after a character that is not a
+letter or a digit, such as a space, a slash, or an underscore, and at an
+upper-case letter after a lower-case one. Chinese, Japanese, Korean, Thai, and
+the other scripts written without spaces between words start a word at every
+character, so <code dir="auto">東京</code> matches in <code dir="auto">私は東京に行きました</code>. A word that starts with
+punctuation, such as <code dir="auto">.go</code>, matches anywhere. Quote words to match them as a
+phrase. It reads every transcript in full, and looks in four places, which rank
+in this order:</p>
+<ol>
+<li>The session's name.</li>
+<li>The prompts you typed.</li>
+<li>Claude's replies.</li>
+<li>Claude's tool calls: the commands it ran, and the paths and patterns it used,
+but not the text it wrote into files.</li>
+</ol>
+<p>It skips slash commands, what the tools returned, which <code dir="auto"><span class="whole">--tools</span></code> adds, and the
+text Claude Code adds itself, such as reminders and compaction summaries. That
+text repeats across sessions and would match everywhere.</p>
+<p>A session ranks by its best record: its name, or one prompt, reply, or tool
+call. A record scores its place's weight times how close the words came in it.
+Each place in the list above weighs twice as much as the next. Holding the words
+next to each other, in order, triples the weight, holding every word doubles it,
+and holding some scales it by the share held. So a prompt about a <code dir="auto">lock race</code>
+outranks a session that says <code dir="auto">lock</code> in one prompt and <code dir="auto">race</code> in another, and a
+prompt that holds both words outranks a reply that holds the phrase. More
+matches and recent activity rank a session a little higher.</p>
+<p>Each line shows the best match in context, from the best record, and <code dir="auto"><span class="whole">-o</span> json</code>
+gives each session's best records. It shows 20 sessions; <code dir="auto"><span class="whole">--top</span> N</code> (<code dir="auto"><span class="whole">-t</span></code>)
+changes that, and <code dir="auto"><span class="whole">--top</span> 0</code> shows them all. Resume one with <code dir="auto">session resume ID</code>.
+These flags narrow the search:</p>
+<ol>
+<li><code dir="auto"><span class="whole">--who</span> you</code> or <code dir="auto"><span class="whole">--who</span> claude</code> matches QUERY only in your prompts or only in
+Claude's replies.</li>
+<li><code dir="auto"><span class="whole">--ran</span> TEXT</code> keeps sessions where the Bash tool ran a command containing
+TEXT, and <code dir="auto"><span class="whole">--touched</span> PATH</code> those where Claude edited or wrote a file whose
+path contains PATH. Neither needs QUERY.</li>
+<li><code dir="auto"><span class="whole">-e</span> PATTERN</code> (<code dir="auto"><span class="whole">--regexp</span></code>) matches a regular expression, alone or as well as
+QUERY, in <a href="https://pkg.go.dev/regexp/syntax">Go's RE2 syntax</a>: Perl's,
+without lookaround or backreferences. It matches anywhere, not only at the
+start of a word, and is case-sensitive unless it starts with <code dir="auto">(?i)</code>.</li>
+<li><code dir="auto"><span class="whole">--in</span> PATH</code> (<code dir="auto"><span class="whole">-i</span></code>), <code dir="auto"><span class="whole">--since</span> AGE</code> (<code dir="auto"><span class="whole">-l</span></code>), and <code dir="auto"><span class="whole">--branch</span> NAME</code> narrow the
+sessions searched, as in <code dir="auto">session ls</code>.</li>
+</ol>
+<p>Search masks secrets in what it prints, in text and in <code dir="auto"><span class="whole">-o</span> json</code>: the session's
+name and every snippet. Each secret prints as <code dir="auto">[redacted]</code>:</p>
+<ol>
+<li>Provider keys, such as <code dir="auto"><span class="whole">sk-…</span></code>, <code dir="auto"><span class="whole">sk-ant-…</span></code>, <code dir="auto">ghp_…</code>, <code dir="auto">gho_…</code>, <code dir="auto">github_pat_…</code>,
+<code dir="auto"><span class="whole">xoxb-…</span></code>, <code dir="auto">AKIA…</code>, <code dir="auto">AIza…</code>, and <code dir="auto"><span class="whole">glpat-…</span></code>.</li>
+<li>The credential after <code dir="auto">Authorization: Bearer</code>, <code dir="auto">Basic</code>, or <code dir="auto">token</code>.</li>
+<li>The value of a name that ends in <code dir="auto">KEY</code>, <code dir="auto">TOKEN</code>, <code dir="auto">SECRET</code>, <code dir="auto">PASSWORD</code>, or
+<code dir="auto">PASSWD</code>, as in <code dir="auto">export GITHUB_TOKEN=…</code>, <code dir="auto"><span class="whole">--password=…</span></code>, or <code dir="auto">"api_key": "…"</code>.
+The name stays, so it prints <code dir="auto">GITHUB_TOKEN=[redacted]</code>. A value shorter than
+six characters stays, and so does one that names a secret, such as
+<code dir="auto">$GITHUB_TOKEN</code> or <code dir="auto">&lt;token&gt;</code>.</li>
+<li>The user and password in a URL, as in <code dir="auto">https://user:pass@host</code>.</li>
+<li>The body of a private key block.</li>
+</ol>
+<p>Matching still reads the text as written, so a word inside a masked value finds
+its session. Masking goes by shape, so a secret of a shape it does not know
+still prints. <code dir="auto"><span class="whole">--no-redact</span></code> prints everything as it was written.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="agent-teams">Agent teams</h2><a class="sl-anchor-link" href="#agent-teams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Agent teams”</span></a></div>
+<p>With Claude Code's agent teams on, a session can lead teammates that work in the
+same process. <code dir="auto">claude agents</code> lists only the lead; claudes shows the rest.
+<code dir="auto">claudes t</code> and <code dir="auto">claudes teams</code> are short for <code dir="auto">claudes team</code>.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="console"><code><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">$ claudes team ls</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">ID        TEAMMATES       TASKS                      DIR       LEAD</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">62d022d3  writer, tester  1/2 done, working: tester  ~/src/rev  teams-lead</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="$ claudes team lsID        TEAMMATES       TASKS                      DIR       LEAD62d022d3  writer, tester  1/2 done, working: tester  ~/src/rev  teams-lead"><div></div></button></div></figure></div>
+<ul>
+<li><code dir="auto">ls</code> marks a lead with its teammate count in the <code dir="auto">AGENTS</code> column, such as
+<code dir="auto">lead+2</code>, and <code dir="auto"><span class="whole">-o</span> json</code> lists them under <code dir="auto">teammates</code>.</li>
+<li><code dir="auto">claudes team ls</code> lists the teams with teammates at work, their task progress,
+and who works on the open tasks. <code dir="auto"><span class="whole">-a</span></code> adds every team Claude Code keeps,
+including those whose lead no longer runs.</li>
+<li><code dir="auto">claudes logs LEAD/NAME</code> prints a teammate's last events from its own
+transcript, and <code dir="auto"><span class="whole">-f</span></code> follows it. In a lead's log, a message from a teammate
+prints as one line, such as <code dir="auto">team  tester: idle: Task #2 is complete</code>.</li>
+<li>Bulk <code dir="auto">restart</code> and <code dir="auto">pause</code> leave a lead with teammates at work alone, since
+its teammates would stop with it and cannot be resumed (see Safety).</li>
+<li><code dir="auto">claudes gc <span class="whole">--teams</span></code> removes the team directories and task lists Claude Code
+leaves behind: those of sessions that no longer run, are not parked or pinned
+(unless <code dir="auto"><span class="whole">--pinned</span></code>), and have not changed for longer than <code dir="auto"><span class="whole">--older-than</span></code>, 7
+days by default. They go to the system trash, and <code dir="auto"><span class="whole">--purge</span></code> deletes them for
+good. <code dir="auto"><span class="whole">--dry-run</span></code> shows them first.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="mcp-servers">MCP servers</h2><a class="sl-anchor-link" href="#mcp-servers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “MCP servers”</span></a></div>
+<p><code dir="auto">claudes mcp ls</code> lists the MCP servers Claude Code gives a session, and whether
+each one is on. Name a session, past or running, to list the servers of its
+directory, or pass <code dir="auto"><span class="whole">--in</span> DIR</code> (<code dir="auto"><span class="whole">-i</span></code>). With neither, it lists the current
+directory's.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="console"><code><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">$ claudes mcp ls api</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">MCP servers in ~/src/api:</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">NAME                SCOPE    STATE    KIND   PROFILES</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">browser             user     on       stdio  safe, web</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">plugin:docs:search  plugin   on       http   safe</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">repo-tool           project  pending  stdio  -</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">issue-tracker       user     off      http   web</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="$ claudes mcp ls apiMCP servers in ~/src/api:NAME                SCOPE    STATE    KIND   PROFILESbrowser             user     on       stdio  safe, webplugin:docs:search  plugin   on       http   saferepo-tool           project  pending  stdio  -issue-tracker       user     off      http   web"><div></div></button></div></figure></div>
+<ol>
+<li><code dir="auto">SCOPE</code> says where the server comes from: <code dir="auto">user</code> is <code dir="auto">mcpServers</code> in
+<code dir="auto">~/.claude.json</code>, <code dir="auto">local</code> is that directory's entry there, <code dir="auto">project</code> is a
+<code dir="auto">.mcp.json</code> in the directory or one above it, <code dir="auto">plugin</code> is an enabled plugin,
+and <code dir="auto">managed</code> is an administrator's <code dir="auto"><span class="whole">managed-mcp.json</span></code>. When two scopes
+define one name, claudes lists the one Claude Code uses: local, then project,
+then user, then plugin. A <code dir="auto"><span class="whole">managed-mcp.json</span></code> replaces all the others.</li>
+<li><code dir="auto">STATE</code> is <code dir="auto">on</code>, <code dir="auto">off</code> when <code dir="auto">/mcp</code> turned the server off in that directory,
+or <code dir="auto">pending</code> for a project server nobody has approved or rejected yet. Claude
+Code saves that answer in <code dir="auto">~/.claude.json</code> or a settings file, as
+<code dir="auto">enableAllProjectMcpServers</code>, <code dir="auto">enabledMcpjsonServers</code>, or
+<code dir="auto">disabledMcpjsonServers</code>. A rejected server is off.</li>
+<li><code dir="auto">KIND</code> is the transport, such as <code dir="auto">stdio</code>, <code dir="auto">http</code>, or <code dir="auto">sse</code>.</li>
+<li>Servers that are on come first, then pending ones, then those that are off,
+each by name, so what a session loads reads first.</li>
+</ol>
+<p>claudes never prints a server's command, arguments, environment, headers, or
+URL, because they can carry tokens.</p>
+<p>The files claudes reads are not a stable Claude Code interface. A field it
+cannot read shows <code dir="auto"><span class="whole">-</span></code>, and a file it cannot read gets a warning while the rest
+of the list still prints. claudes does not show claude.ai connectors or servers
+passed with <code dir="auto"><span class="whole">--mcp-config</span></code>, and does not apply the <code dir="auto">allowedMcpServers</code> and
+<code dir="auto">deniedMcpServers</code> settings.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="mcp-profiles">MCP profiles</h3><a class="sl-anchor-link" href="#mcp-profiles"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “MCP profiles”</span></a></div>
+<p>A profile names the servers that stay on for one kind of work. Profiles live
+under <code dir="auto">mcp.profiles</code> in <a href="/claudes/reference/#configuration">config.yaml</a>, and
+<code dir="auto">claudes config edit</code> changes them.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">mcp</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">profiles</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D8DCDB;--1:#15181A">safe</span><span style="--0:#D8DCDB;--1:#15181A">: [</span><span style="--0:#D8DCDB;--1:#15181A">browser</span><span style="--0:#D8DCDB;--1:#15181A">, </span><span style="--0:#D8DCDB;--1:#15181A">"plugin:docs:search"</span><span style="--0:#D8DCDB;--1:#15181A">]</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D8DCDB;--1:#15181A">web</span><span style="--0:#D8DCDB;--1:#15181A">: [</span><span style="--0:#D8DCDB;--1:#15181A">browser</span><span style="--0:#D8DCDB;--1:#15181A">, </span><span style="--0:#D8DCDB;--1:#15181A">issue-tracker</span><span style="--0:#D8DCDB;--1:#15181A">]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="mcp:  profiles:    safe: [browser, &quot;plugin:docs:search&quot;]    web: [browser, issue-tracker]"><div></div></button></div></figure></div>
+<p><code dir="auto">claudes mcp profiles</code> lists them, and warns about a name that matches no server
+claudes can find: one of the current directory's, any directory's in
+<code dir="auto">~/.claude.json</code>, or an installed plugin's. <code dir="auto">claudes mcp ls <span class="whole">--profile</span> safe</code> adds
+a <code dir="auto">PROFILE</code> column with each server's state under that profile, next to the
+current one. The <code dir="auto">PROFILES</code> column of <code dir="auto">mcp ls</code> names the profiles that keep each
+server on.</p>
+<p><code dir="auto">mcp ls</code> and <code dir="auto">mcp profiles</code> only read.</p>
+<svg class="doc-object" viewBox="-2 -2 124 124" width="124" height="124" aria-hidden="true"><path d="M2 92.69a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M4.96 89.58a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M7.91 85.23a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M10.87 79.83a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M13.83 73.59a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M16.78 66.79a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M19.74 59.7a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M22.7 52.63a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M25.65 45.86a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M28.61 39.69a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M31.57 34.37a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M34.52 30.11a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M37.48 27.11a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M40.43 25.48a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M43.39 25.3a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M46.35 26.57a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M49.3 29.24a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M52.26 33.19a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M55.22 38.27a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M58.17 44.25a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M61.13 50.9a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M64.09 57.92a24 24 0 1 1 48 0a24 24 0 1 1 -48 0M67.04 65.03a24 24 0 1 1 48 0a24 24 0 1 1 -48 0"/><path class="heavy" d="M70 71.93a24 24 0 1 1 48 0a24 24 0 1 1 -48 0"/></svg><div class="sl-heading-wrapper level-h2"><h2 id="following-a-session">Following a session</h2><a class="sl-anchor-link" href="#following-a-session"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Following a session”</span></a></div>
+<p><code dir="auto">claudes logs NAME</code> prints a background session's recent screen, as
+<code dir="auto">claude logs</code> does. <code dir="auto"><span class="whole">-f</span></code> follows the session's transcript instead: each prompt,
+reply, tool call, and turn's end prints as one line as it happens, until Ctrl-C,
+and the session keeps running. <code dir="auto"><span class="whole">--tail</span> N</code> (<code dir="auto"><span class="whole">-t</span> N</code>) starts with the last N
+events, 10 by default with <code dir="auto"><span class="whole">-f</span></code>, or prints them and exits without <code dir="auto"><span class="whole">-f</span></code>. Both
+work for interactive and finished sessions too.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="console"><code><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">$ claudes logs -f api --tail 2</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">20:41:45 you    Run the tests.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">20:41:47 tool   Bash: go test ./...</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">20:41:58 claude All 214 tests pass.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">20:41:59 turn   done in 14s</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="$ claudes logs -f api --tail 220:41:45 you    Run the tests.20:41:47 tool   Bash: go test ./...20:41:58 claude All 214 tests pass.20:41:59 turn   done in 14s"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="accounts">Accounts</h2><a class="sl-anchor-link" href="#accounts"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Accounts”</span></a></div>
+<p>claudes treats each Claude Code directory as an account. <code dir="auto">~/.claude</code>, or
+<code dir="auto">$CLAUDE_CONFIG_DIR</code> when it is set, is always one. People who run several
+Claude accounts side by side have more, and claudes finds them in two places:</p>
+<ol>
+<li><strong>cswap.</strong> When <a href="https://github.com/realiti4/claude-swap">claude-swap</a>
+(<code dir="auto">cswap</code>) is on <code dir="auto">PATH</code>, <code dir="auto">~/.claude</code> is an account, and so is each profile
+<code dir="auto">cswap run</code> starts sessions in, under <code dir="auto">sessions</code> in cswap's backup directory.
+A profile counts when its leading number names an account in cswap's
+<code dir="auto">sequence.json</code>, the rest of its name matches that account's email, and it
+holds <code dir="auto">.claude.json</code> or <code dir="auto">jobs</code>. A profile of a removed account, or of a slot
+cswap gave another email, is skipped. Without <code dir="auto">cswap</code> on <code dir="auto">PATH</code>, claudes
+reads none of its profiles.</li>
+<li><strong>config.yaml.</strong> <code dir="auto">accounts.dirs</code> names directories by account. A directory
+that is already an account takes the name, and any other becomes an account,
+such as one another tool runs <code dir="auto">claude</code> in. <code dir="auto">accounts.cswap: false</code> leaves
+cswap out. See <a href="/claudes/reference/#configuration">Configuration</a>.</li>
+</ol>
+<p>An account's name is its <code dir="auto">config.yaml</code> name, else its cswap alias, else its
+cswap email. <code dir="auto">~/.claude</code> takes the name of the cswap account it is logged in as,
+so it can share a name with that account's profile. An account with no such name
+goes by its directory, such as <code dir="auto">~/.claude</code>.</p>
+<p>Every command that lists or acts on sessions covers every account, and
+<code dir="auto"><span class="whole">--account</span> ACCOUNT</code> narrows it to one. Bulk commands take every account's
+sessions by default. ACCOUNT is a <code dir="auto">config.yaml</code> name or, as cswap takes them, an
+account number, an alias in any case, or an email, tried in that order. An email
+two cswap accounts share is an error that asks for the number. An account that
+<code dir="auto">~/.claude</code> and a profile both hold selects both directories. <code dir="auto">config</code>,
+<code dir="auto">upgrade</code>, and <code dir="auto">doctor</code> take no <code dir="auto"><span class="whole">--account</span></code>.</p>
+<p>With more than one account, <code dir="auto">ls</code> adds an <code dir="auto">ACCOUNT</code> column, <code dir="auto">team ls</code> does too,
+plans name each session's account, and <code dir="auto"><span class="whole">-o</span> json</code> adds an <code dir="auto">account</code> key. With one
+account, the output is the same as without accounts.</p>
+<p>Each account keeps its own background sessions, daemon, pins, agent teams, and
+MCP settings in its <code dir="auto">.claude.json</code>, so:</p>
+<ol>
+<li>Every <code dir="auto">claude</code> call for a session runs with that session's account in
+<code dir="auto">CLAUDE_CONFIG_DIR</code>, so a restart, ping, or resume stays on the session's own
+login and daemon. <code dir="auto">~/.claude</code> runs with the variable unset: Claude Code names
+its keychain entry after the variable's exact value, so spelling out
+<code dir="auto">~/.claude</code> would read as another login.</li>
+<li>A command printed to resume a session of another account sets
+<code dir="auto">CLAUDE_CONFIG_DIR</code> first. In PowerShell it stays set in that terminal.</li>
+<li>Pins protect a session in its own account, and <code dir="auto">pin</code> writes that account's
+<code dir="auto">pins.json</code>.</li>
+<li>The park file records each session's account, so <code dir="auto">resume</code> brings it back
+under the same one.</li>
+<li><code dir="auto">mcp ls</code> lists the servers of each account the command covers, one table
+each.</li>
+</ol>
+<p>Past sessions belong to no single account: cswap links each profile's <code dir="auto">projects</code>
+to <code dir="auto">~/.claude/projects</code>, so a conversation resumes under any of them. The
+<code dir="auto">session</code> commands read each distinct projects directory once, and list a
+session once. <code dir="auto">session resume</code> resumes under the account claudes runs as, or the
+one <code dir="auto"><span class="whole">--account</span></code> names. <code dir="auto">session gc</code> and <code dir="auto">session restore</code> handle a session's
+<code dir="auto"><span class="whole">file-history</span></code> and <code dir="auto"><span class="whole">session-env</span></code> in every account, since each profile keeps its
+own.</p>
+<p><code dir="auto">claudes doctor</code> lists each account and where claudes found it, and checks each
+one's sessions, pins, and teams. With cswap on <code dir="auto">PATH</code>, it runs
+<code dir="auto">cswap list <span class="whole">--json</span></code> and warns when cswap's accounts differ from what claudes
+read in <code dir="auto">sequence.json</code>. It also warns when a profile claudes skips still runs
+background sessions, and says how to add it under <code dir="auto">accounts.dirs</code>. Everyday
+commands read cswap's files and never run <code dir="auto">cswap</code>, which starts Python and asks
+for each account's usage.</p>
+<svg class="doc-object" viewBox="-2 -2 124 124" width="124" height="124" aria-hidden="true"><path d="M115.2 14.8L24.81 115.83M113.82 17.87L16.23 113.61M109.73 20.79L9.84 110.96M103.16 23.4L5.97 108.03M94.42 25.59L4.81 104.95M83.95 27.23L6.41 101.89M72.28 28.25L10.7 98.99M60 28.6L17.47 96.4M47.72 28.25L26.36 94.26M36.05 27.23L36.95 92.66M25.58 25.59L48.68 91.69M16.84 23.4L60.99 91.4M10.27 20.79L73.25 91.8M6.18 17.87L84.84 92.88M4.8 14.8L95.19 94.57M6.18 11.73L103.77 96.79M10.27 8.81L110.16 99.44M16.84 6.2L114.03 102.37M25.58 4.01L115.19 105.45M36.05 2.37L113.59 108.51M47.72 1.35L109.3 111.41M60 1L102.53 114M72.28 1.35L93.64 116.14M83.95 2.37L83.05 117.74M94.42 4.01L71.32 118.71M103.16 6.2L59.01 119M109.73 8.81L46.75 118.6M113.82 11.73L35.16 117.52M4.8 14.8a55.2 13.8 0 1 1 110.4 0a55.2 13.8 0 1 1 -110.4 0M4.8 105.2a55.2 13.8 0 1 1 110.4 0a55.2 13.8 0 1 1 -110.4 0"/></svg><div class="sl-heading-wrapper level-h3"><h3 id="moving-sessions">Moving sessions</h3><a class="sl-anchor-link" href="#moving-sessions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Moving sessions”</span></a></div>
+<p><code dir="auto">claudes hop TARGET... ACCOUNT</code> moves running sessions to another account, as
+<code dir="auto">claudes restart TARGET... <span class="whole">--to</span> ACCOUNT</code> does. Each session is parked and
+stopped under its own account, then resumed under ACCOUNT, as a background job
+when it was one. The new job gets the old job's name and options, such as
+<code dir="auto"><span class="whole">--model</span></code>, and its pin. Once the session runs under ACCOUNT, <code dir="auto">claude rm</code> removes
+the old job, so <code dir="auto">claude <span class="whole">--bg</span> <span class="whole">--resume</span></code> in the old account cannot wake a second
+copy.</p>
+<p>A background session moved away from the account that started it would stop at
+its next prompt to ask whether it may run there, with no one to answer. So the
+new job also gets a <code dir="auto"><span class="whole">--settings</span></code> that turns that question off, merged into the
+session's own <code dir="auto"><span class="whole">--settings</span></code> when it has one. Moved back to the account that
+started it, the session loses that setting again. When its <code dir="auto"><span class="whole">--settings</span></code> names a
+file, or a job under ACCOUNT wakes with options of its own, the plan notes that
+the session may ask. Answer it in <code dir="auto">claudes attach</code>.</p>
+<p>hop's last argument must name an account, or hop changes nothing, so a forgotten
+account never reads as a session. <code dir="auto"><span class="whole">--to</span></code> moves only named sessions. A session
+already in ACCOUNT is left as it is. <code dir="auto"><span class="whole">--ping</span></code>, <code dir="auto"><span class="whole">--interactive</span></code>,
+<code dir="auto"><span class="whole">--interactive-bg</span></code>, <code dir="auto"><span class="whole">--parallel</span></code>, and <code dir="auto"><span class="whole">--dry-run</span></code> work as in <code dir="auto">restart</code>. The
+session running claudes goes last and stays parked, since it cannot resume
+itself once stopped: <code dir="auto">claudes resume</code> brings it back under ACCOUNT. When ACCOUNT
+names both <code dir="auto">~/.claude</code> and a cswap profile, sessions go to <code dir="auto">~/.claude</code>.</p>
+<p>claudes refuses before it stops anything when <code dir="auto">claude</code> under ACCOUNT could not
+resume a session the way it ran: its transcript is missing from ACCOUNT's
+<code dir="auto">projects</code>, as in an account <code dir="auto">accounts.dirs</code> adds that does not share them, or
+ACCOUNT already has a job for it in another directory. It also refuses a job
+whose saved options it cannot read, unless <code dir="auto"><span class="whole">--force</span></code>.</p>
+<p>A move cut short leaves the session parked under ACCOUNT, with its old job in
+place. <code dir="auto">claudes resume</code> finishes it. A stopped session moves with
+<code dir="auto">claudes session resume NAME <span class="whole">--account</span> ACCOUNT</code>.</p>
+</div>
+								<footer class="sl-flex" data-astro-cid-ddtxxk7k>
+	<div class="meta sl-flex" data-astro-cid-ddtxxk7k>
+		
+		
+	</div>
+	<div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3>
+	<a href="/claudes/commands/" rel="prev" data-astro-cid-b5raizh3>
+		<svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg>
+		<span data-astro-cid-b5raizh3>
+			Previous
+			<br data-astro-cid-b5raizh3>
+			<span class="link-title" data-astro-cid-b5raizh3>Commands</span>
+		</span>
+	</a>
+	<a href="/claudes/reference/" rel="next" data-astro-cid-b5raizh3>
+		<svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg>
+		<span data-astro-cid-b5raizh3>
+			Next
+			<br data-astro-cid-b5raizh3>
+			<span class="link-title" data-astro-cid-b5raizh3>Reference</span>
+		</span>
+	</a>
+</div>
+
+	
+</footer>
+<div class="site-footer" data-astro-cid-jf74usjm>
+  <p data-astro-cid-jf74usjm>Unofficial. Not made by or affiliated with Anthropic.</p>
+  <p data-astro-cid-jf74usjm>
+    <a href="https://github.com/uvw/claudes/issues" data-astro-cid-jf74usjm>Report a problem</a>
+    <a href="https://github.com/uvw/claudes/blob/main/LICENSE" data-astro-cid-jf74usjm>MIT license</a>
+    <a href="/claudes/_astro/OFL.DJjGz7Jr.txt" data-astro-cid-jf74usjm>Font license</a>
+  </p>
+</div>
+
+<script type="module">{let e=document.querySelector(`.sl-markdown-content`),t=new Map,n=new ResizeObserver(e=>{for(let{target:n}of e){let e=t.get(n);if(n.removeAttribute(`data-wide`),n.scrollWidth>n.clientWidth){if(n.setAttribute(`tabindex`,`0`),!e)continue;n.setAttribute(`data-wide`,``),n.setAttribute(`role`,`region`),n.setAttribute(`aria-label`,e)}else for(let e of[`tabindex`,`role`,`aria-label`])n.removeAttribute(e)}});for(let t of e?.querySelectorAll(`table`)??[])n.observe(t);for(let[r,i]of[...e?.querySelectorAll(`pre`)??[]].entries())t.set(i,`Code block ${r+1}`),n.observe(i)}</script>
+							</div>
+</div>
+						
+				</main>
+			</div>
+</div>
+		</div>
+</div>
+	</body>
+</html>

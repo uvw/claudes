@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz>
+	<head>
+		<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Reference | claudes</title><link rel="canonical" href="https://uvw.github.io/claudes/reference/"/><link rel="sitemap" href="/claudes/sitemap-index.xml"/><link rel="apple-touch-icon" href="/claudes/assets/apple-touch-icon.png"/><link rel="shortcut icon" href="/claudes/assets/icon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Reference"/><meta property="og:type" content="article"/><meta property="og:url" content="https://uvw.github.io/claudes/reference/"/><meta property="og:locale" content="en"/><meta property="og:description" content="claudes' output formats, exit codes, configuration, compatibility checks, logging, session archives, and files."/><meta property="og:site_name" content="claudes"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="claudes' output formats, exit codes, configuration, compatibility checks, logging, session archives, and files."/><meta property="og:image" content="https://uvw.github.io/claudes/assets/social-preview.png"/><meta property="og:image:width" content="1280"/><meta property="og:image:height" content="640"/><meta property="og:image:alt" content="The word claudes in thin lines, with the words: A pocketknife for your Claude Code sessions. Beside them, a sheet of lines steps up from an old version to a new one, and one line stays behind."/>
+<link rel="preload" href="/claudes/_astro/cell-mono-100.dSlVB9J9.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/claudes/_astro/cell-mono-400.YUBedPCw.woff" as="font" type="font/woff" crossorigin>
+		
+		
+<script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script>
+		<link rel="stylesheet" href="/claudes/_astro/print.C9eyqPGL.css" media="print">
+	<link rel="stylesheet" href="/claudes/_astro/index.C5zZ2voj.css">
+<style>.wordmark[data-astro-cid-qisgtjgl]{overflow:visible}path[data-astro-cid-qisgtjgl]{fill:none;stroke:currentColor;stroke-width:var(--thin,1px)}
+</style><script type="module" src="/claudes/_astro/page.DAczVPFL.js"></script></head>
+	<body data-astro-cid-g5ptsecz>
+		<a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a>
+		<div class="page sl-flex" data-astro-cid-yntsjkba>
+	<header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj>
+	<div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/claudes/" aria-label="claudes, home page" data-astro-cid-ipmp35fu><svg class="wordmark" width="109" height="34" aria-hidden="true" data-astro-cid-qisgtjgl>
+  <path class="straight" d="M12.5 11.5H0.5V33.5H12.5M18.5 0.5V33.5M24.5 11.5H36.5V33.5H24.5V22.5H36.5M42.5 11.5V33.5H54.5V11.5M72.5 0.5V33.5H60.5V11.5H72.5M78.5 22.5H90.5V11.5H78.5V33.5H90.5M108.5 11.5H96.5V22.5H108.5V33.5H96.5" data-astro-cid-qisgtjgl></path>
+</svg></a></div>
+	<div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true">
+	<button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o>
+		<svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg>
+		<span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span>
+		<kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o>
+			<kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd>
+		</kbd>
+	</button>
+
+	<dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o>
+		<div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o>
+			
+			<button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>
+				Cancel
+			</button>
+			<div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div>
+		</div>
+	</dialog>
+</site-search>
+
+
+<script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script>
+
+<script type="module" src="/claudes/_astro/Search.astro_astro_type_script_index_0_lang.yNWQJXl6.js"></script></div>
+	<div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj>
+		<div class="sl-flex social-icons" data-astro-cid-by6fddyj>
+		<a href="https://github.com/uvw/claudes" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq>
+			<span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span>
+			<svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg>
+		</a>
+	</div>
+		<starlight-theme-select data-astro-cid-smhvfpqh="true">
+	
+	<label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb>
+	<span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span>
+	<span class="icon label-icon" data-astro-cid-2z5xp7gb>
+		
+			<svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg>
+			<svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg>
+			<svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg>
+		
+	</span>
+	<select autocomplete="off" data-astro-cid-2z5xp7gb>
+		<option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option>
+	</select>
+	<svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+</label>
+</starlight-theme-select>
+
+
+<script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script>
+
+
+
+<script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script>
+		
+
+<script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script>
+	</div>
+</div></header>
+	<nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba>
+		<button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg>
+	<svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg>
+	<svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg>
+	<span class="sr-only" data-astro-cid-r2osgdlg>Menu</span>
+</button>
+		<script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script>
+		<sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true">
+			<div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="1cwyude" data-astro-cid-ipdry5cl="true">
+	<script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>
+
+	<ul class="top-level" data-astro-cid-rmhv4bp6>
+	<li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/install/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Installing claudes</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/commands/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Commands</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/guide/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Using claudes</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/reference/" aria-current="page" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Reference</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/security/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Security</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/claudes/changelog/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Changelog</span>
+				
+			</a>
+	</li>
+</ul>
+
+	<script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script>
+</sl-sidebar-state-persist>
+
+<div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh>
+	<div class="social-icons" data-astro-cid-p4azlveh>
+		<a href="https://github.com/uvw/claudes" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq>
+			<span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span>
+			<svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg>
+		</a>
+	</div>
+	<starlight-theme-select data-astro-cid-smhvfpqh="true">
+	
+	<label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb>
+	<span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span>
+	<span class="icon label-icon" data-astro-cid-2z5xp7gb>
+		
+			<svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg>
+			<svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg>
+			<svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg>
+		
+	</span>
+	<select autocomplete="off" data-astro-cid-2z5xp7gb>
+		<option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option>
+	</select>
+	<svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+</label>
+</starlight-theme-select>
+
+
+<script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script>
+
+
+
+
+	
+
+
+</div></div></div>
+		</sl-sidebar-pane>
+	</nav>
+	<div class="main-frame" data-astro-cid-yntsjkba>
+			
+			<script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script>
+			<div class="lg:sl-flex" data-astro-cid-lrzkfocr>
+	<aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr>
+		<div class="right-sidebar" data-astro-cid-lrzkfocr>
+		<div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true">
+	<nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze>
+		<details id="starlight__mobile-toc" data-astro-cid-66cqc7ze>
+			<summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze>
+				<span class="toggle sl-flex" data-astro-cid-66cqc7ze>
+					On this page
+					<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+				</span>
+				<span class="display-current" data-astro-cid-66cqc7ze></span>
+			</summary>
+			<div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#output" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Output</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#table-widths" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Table widths</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#fields" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Fields</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#colors" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Colors</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#exit-codes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Exit codes</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#when-something-goes-wrong" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>When something goes wrong</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#configuration" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Configuration</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#compatibility" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Compatibility</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#logging" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Logging</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#session-archives" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Session archives</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#files" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Files</span></a>
+		
+	</li>
+</ul></div>
+		</details>
+	</nav>
+</mobile-starlight-toc>
+
+
+
+<script type="module" src="/claudes/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div>
+		<div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx>
+			<div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3">
+	<nav aria-labelledby="starlight__on-this-page">
+		<h2 id="starlight__on-this-page">On this page</h2>
+		<ul style="--depth: 0;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#output" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Output</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#table-widths" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Table widths</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#fields" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Fields</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#colors" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Colors</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#exit-codes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Exit codes</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#when-something-goes-wrong" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>When something goes wrong</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#configuration" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Configuration</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#compatibility" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Compatibility</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#logging" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Logging</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#session-archives" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Session archives</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#files" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Files</span></a>
+		
+	</li>
+</ul>
+	</nav>
+</starlight-toc>
+
+<script type="module" src="/claudes/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div>
+		</div>
+	</div>
+	</aside>
+	<div class="main-pane" data-astro-cid-lrzkfocr>
+				
+				<main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz>
+					
+					
+					
+							<div class="content-panel" data-astro-cid-a7po4psb>
+	<div class="sl-container" data-astro-cid-a7po4psb>
+								<h1 id="_top" data-astro-cid-bebwqqxs>Reference</h1>
+								</div>
+</div>
+							<div class="content-panel" data-astro-cid-a7po4psb>
+	<div class="sl-container" data-astro-cid-a7po4psb>
+								<div class="sl-markdown-content"><p>Output formats, exit codes, what to do when something goes wrong, configuration,
+compatibility checks, logging, session archives, and the files claudes keeps.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="output">Output</h2><a class="sl-anchor-link" href="#output"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Output”</span></a></div>
+<p>Pick a format with <code dir="auto"><span class="whole">-o</span></code>:</p>
+<table>
+<thead>
+<tr>
+<th>Commands</th>
+<th>Formats</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">ls</code>, <code dir="auto">where</code>, <code dir="auto">team ls</code></td>
+<td>text, json, yaml</td>
+<td><code dir="auto">output.format</code>, or text</td>
+</tr>
+<tr>
+<td><code dir="auto">session ls</code>, <code dir="auto">show</code>, <code dir="auto">where</code>, <code dir="auto">du</code>, <code dir="auto">search</code>, and <code dir="auto">triage</code></td>
+<td>text, json, yaml</td>
+<td><code dir="auto">output.format</code>, or text</td>
+</tr>
+<tr>
+<td><code dir="auto">doctor</code>, <code dir="auto">doctor env</code></td>
+<td>text, json, yaml</td>
+<td><code dir="auto">output.format</code>, or text</td>
+</tr>
+<tr>
+<td><code dir="auto">mcp ls</code>, <code dir="auto">mcp profiles</code></td>
+<td>text, json, yaml</td>
+<td><code dir="auto">output.format</code>, or text</td>
+</tr>
+<tr>
+<td><code dir="auto">restart</code>, <code dir="auto">hop</code>, <code dir="auto">pause</code>, <code dir="auto">resume</code>, <code dir="auto">ping</code>, and <code dir="auto">stop</code></td>
+<td>text, json, yaml</td>
+<td>text</td>
+</tr>
+<tr>
+<td><code dir="auto">gc</code>, <code dir="auto">pin</code>, <code dir="auto">unpin</code>, <code dir="auto">session gc</code>, <code dir="auto">session restore</code></td>
+<td>text, json, yaml</td>
+<td>text</td>
+</tr>
+<tr>
+<td><code dir="auto">logs</code></td>
+<td>text, json</td>
+<td>text</td>
+</tr>
+</tbody>
+</table>
+<p>A few cases differ:</p>
+<ol>
+<li><code dir="auto">ls <span class="whole">--json</span></code> is short for <code dir="auto">ls <span class="whole">-o</span> json</code>.</li>
+<li>When <code dir="auto">where</code> matches one session, text prints only its directory, so
+<code dir="auto">cd "$(claudes where NAME)"</code> works. Add <code dir="auto"><span class="whole">-o</span> text</code> when <code dir="auto">output.format</code> sets
+another format; <code dir="auto">claudes init</code> does that itself. With several, it prints a
+table of id, directory, and name.</li>
+<li><code dir="auto">logs <span class="whole">-o</span> json</code> prints the transcript records themselves, one per line.</li>
+<li><code dir="auto">session restore</code> without targets prints the list in <a href="#restoring">Restoring</a>,
+and with targets a <a href="#reports">report</a>.</li>
+<li><code dir="auto">session export <span class="whole">-o</span> FILE</code> names the archive it writes, not a format.</li>
+</ol>
+<p>Text tables and plans cut a name longer than 40 characters, and
+<code dir="auto">session ls <span class="whole">--wide</span></code> a git branch longer than 24, with <code dir="auto">…</code>. A branch loses its
+middle and keeps its first name, so <code dir="auto">feat/ledger-rounding-for-every-currency</code>
+reads <code dir="auto"><span class="whole">feat/…for-every-currency</span></code>. JSON, YAML, and <code dir="auto">session show</code> keep both
+whole.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="table-widths">Table widths</h3><a class="sl-anchor-link" href="#table-widths"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Table widths”</span></a></div>
+<p>A table shows a directory with <code dir="auto">~</code> for the home directory, and shortens one that
+does not fit its column, so a deep path does not wrap every row. This covers
+every text table and plan, the table <code dir="auto">where</code> prints when several sessions match,
+and the heading of <code dir="auto">mcp ls</code>. JSON, YAML, <code dir="auto">session show</code>, <code dir="auto">doctor env</code>, and the
+bare directory <code dir="auto">where</code> prints for one session keep the whole path, since scripts
+read them.</p>
+<p>On a terminal, a table fits each line to the window. While a line is wider than
+the window, the table cuts these columns in turn, and cuts one only when the one
+before it is down to its floor:</p>
+<ol>
+<li><code dir="auto">DOING</code> in <code dir="auto">ls <span class="whole">--wide</span></code>, <code dir="auto">MATCH</code> in <code dir="auto">session search</code>, or <code dir="auto">FIRST PROMPT</code> in
+<code dir="auto">session triage</code>, which ends the line, down to 10 columns.</li>
+<li>The directory, down to 20.</li>
+<li>The name, down to 12, cut at its end.</li>
+<li>The branch in <code dir="auto">session ls <span class="whole">--wide</span></code>, down to 12, cut in its middle.</li>
+</ol>
+<p>A wide window shows the whole path, and a narrow one shortens it. A line still
+wider than the window once every column is at its floor wraps. Elsewhere, such
+as in a pipe, a directory takes at most 40 columns, <code dir="auto">DOING</code> 50 characters, and
+<code dir="auto">FIRST PROMPT</code> 60, while <code dir="auto">MATCH</code> stays whole, and names and branches keep their
+40 and 24. A path that fits is never shortened.</p>
+<p><code dir="auto">output.dirs</code> in <code dir="auto">config.yaml</code> picks how a directory is shortened. Each example
+fits <code dir="auto">~/code/acme/monorepo/services/billing/internal/ledger/testdata/v2</code> into 30
+columns:</p>
+<ol>
+<li><code dir="auto">middle</code>, the default, gives <code dir="auto">~/code/…/ledger/testdata/v2</code>. It puts <code dir="auto">…</code> in
+place of directories in the middle, and keeps the last one whole.</li>
+<li><code dir="auto">fish</code> gives <code dir="auto">~/c/a/m/s/b/i/l/testdata/v2</code>. It shortens directories to their
+first character, from the left, until the path fits.</li>
+<li><code dir="auto">full</code> never shortens, so the name and then the branch are cut instead.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="fields">Fields</h3><a class="sl-anchor-link" href="#fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Fields”</span></a></div>
+<p>JSON and YAML use the camelCase field names of <code dir="auto">claude agents <span class="whole">--json</span></code>. Every key
+is always present, and an empty list is <code dir="auto">[]</code>, except <code dir="auto">account</code>, which is there
+only when claudes manages more than one <a href="/claudes/guide/#accounts">account</a>.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="running-sessions">Running sessions</h4><a class="sl-anchor-link" href="#running-sessions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Running sessions”</span></a></div>
+<p><code dir="auto">ls</code> and <code dir="auto">where</code> print a list of:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">id</code></td>
+<td>The short job id; empty for an interactive session</td>
+</tr>
+<tr>
+<td><code dir="auto">sessionId</code></td>
+<td>The full session id</td>
+</tr>
+<tr>
+<td><code dir="auto">name</code>, <code dir="auto">cwd</code></td>
+<td>Its name and directory</td>
+</tr>
+<tr>
+<td><code dir="auto">kind</code>, <code dir="auto">state</code>, <code dir="auto">status</code></td>
+<td>As <code dir="auto">claude agents</code> reports them</td>
+</tr>
+<tr>
+<td><code dir="auto">pid</code>, <code dir="auto">startedAt</code></td>
+<td>Its process, and when it started, in Unix milliseconds</td>
+</tr>
+<tr>
+<td><code dir="auto">pinned</code></td>
+<td>Whether it is pinned in agent view</td>
+</tr>
+<tr>
+<td><code dir="auto">version</code></td>
+<td>The Claude Code it runs</td>
+</tr>
+<tr>
+<td><code dir="auto">outdated</code></td>
+<td>Whether that is older than the installed Claude Code</td>
+</tr>
+<tr>
+<td><code dir="auto">teammates</code></td>
+<td>The names of its agent team's members, when it leads one</td>
+</tr>
+<tr>
+<td><code dir="auto">subagents</code>, <code dir="auto">shells</code></td>
+<td>How many subagents, and background shells and monitors, it runs now</td>
+</tr>
+<tr>
+<td><code dir="auto">tokens</code></td>
+<td>Agent view's running total of the tokens it has used</td>
+</tr>
+<tr>
+<td><code dir="auto">prs</code></td>
+<td>How many pull requests it opened</td>
+</tr>
+<tr>
+<td><code dir="auto">doing</code></td>
+<td>Agent view's one-line status of what it is doing</td>
+</tr>
+<tr>
+<td><code dir="auto">account</code></td>
+<td>Its account's name, with more than one account</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">subagents</code>, <code dir="auto">shells</code>, <code dir="auto">tokens</code>, <code dir="auto">prs</code>, and <code dir="auto">doing</code> come from the job's
+<code dir="auto">state.json</code>, and are <code dir="auto">null</code> when claudes cannot tell, as for an interactive
+session. <code dir="auto">subagents</code> leaves out teammates, which <code dir="auto">teammates</code> lists. <code dir="auto">tokens</code>
+keeps growing over the session's life, so it is not the size of the context.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="past-sessions">Past sessions</h4><a class="sl-anchor-link" href="#past-sessions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Past sessions”</span></a></div>
+<p><code dir="auto">session ls</code> and <code dir="auto">session where</code> print a list of these, and <code dir="auto">session show</code>
+prints one:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">id</code>, <code dir="auto">sessionId</code></td>
+<td>The short and the full session id</td>
+</tr>
+<tr>
+<td><code dir="auto">name</code></td>
+<td>Its name, or empty</td>
+</tr>
+<tr>
+<td><code dir="auto">nameSource</code></td>
+<td>Where the name came from: <code dir="auto">custom</code>, <code dir="auto">agent</code>, <code dir="auto">ai</code>, or empty</td>
+</tr>
+<tr>
+<td><code dir="auto">cwd</code>, <code dir="auto">branch</code></td>
+<td>The directory and git branch it ran in</td>
+</tr>
+<tr>
+<td><code dir="auto">started</code>, <code dir="auto">lastActive</code></td>
+<td>When it started, and when its transcript last changed</td>
+</tr>
+<tr>
+<td><code dir="auto">lastPrompt</code></td>
+<td>The last prompt</td>
+</tr>
+<tr>
+<td><code dir="auto">version</code></td>
+<td>The Claude Code that wrote the transcript</td>
+</tr>
+<tr>
+<td><code dir="auto">path</code></td>
+<td>The transcript</td>
+</tr>
+<tr>
+<td><code dir="auto">copies</code></td>
+<td>The older copies <code dir="auto">session mv</code> left</td>
+</tr>
+<tr>
+<td><code dir="auto">size</code></td>
+<td>The transcript's size in bytes</td>
+</tr>
+<tr>
+<td><code dir="auto">empty</code></td>
+<td>Whether it never got a prompt</td>
+</tr>
+<tr>
+<td><code dir="auto">running</code></td>
+<td>Whether it runs now; <code dir="auto"><span class="whole">--running</span></code> and <code dir="auto"><span class="whole">--stopped</span></code> pick by it</td>
+</tr>
+<tr>
+<td><code dir="auto">disk</code></td>
+<td>The bytes it takes on disk, broken down</td>
+</tr>
+<tr>
+<td><code dir="auto">activity</code></td>
+<td>What it did; null in <code dir="auto">session ls</code></td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">nameSource</code> is <code dir="auto">custom</code> for a name set with <code dir="auto">/rename</code>, <code dir="auto">agent</code> for agent view's
+name, and <code dir="auto">ai</code> for Claude Code's own title. <code dir="auto">disk</code> has <code dir="auto">transcript</code>, <code dir="auto">sidecar</code>,
+<code dir="auto">copies</code>, <code dir="auto">fileHistory</code>, and <code dir="auto">total</code>. <code dir="auto">activity</code> comes from reading the whole
+transcript, and has <code dir="auto">prompts</code>, <code dir="auto">commands</code> (slash and <code dir="auto">!</code> commands), <code dir="auto">toolCalls</code>,
+<code dir="auto">edits</code>, <code dir="auto">firstPrompt</code>, <code dir="auto">teammate</code>, which is true when an agent team's lead
+started the session, and <code dir="auto">headless</code>, which is true when a program ran it with
+<code dir="auto">claude <span class="whole">-p</span></code> or the Agent SDK and nobody opened it in a terminal.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="disk-use">Disk use</h4><a class="sl-anchor-link" href="#disk-use"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Disk use”</span></a></div>
+<p><code dir="auto">session du</code> prints one object:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">dirs</code></td>
+<td>The project directories, biggest first</td>
+</tr>
+<tr>
+<td><code dir="auto">top</code></td>
+<td>The biggest sessions, with <code dir="auto"><span class="whole">--top</span></code></td>
+</tr>
+<tr>
+<td><code dir="auto">leftovers</code></td>
+<td>Sidecar and file-history directories whose transcript is gone</td>
+</tr>
+<tr>
+<td><code dir="auto">total</code></td>
+<td>The bytes all of it takes, leftovers included</td>
+</tr>
+</tbody>
+</table>
+<p>Each entry in <code dir="auto">dirs</code> has <code dir="auto">dir</code>, <code dir="auto">project</code>, <code dir="auto">sessions</code>, and <code dir="auto">disk</code>. Each session
+in <code dir="auto">top</code> has <code dir="auto">id</code>, <code dir="auto">sessionId</code>, <code dir="auto">name</code>, <code dir="auto">cwd</code>, <code dir="auto">running</code>, and <code dir="auto">disk</code>. Each
+leftover has <code dir="auto">path</code>, <code dir="auto">sessionId</code>, <code dir="auto">kind</code>, <code dir="auto">size</code>, and <code dir="auto">modified</code>.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="restoring">Restoring</h4><a class="sl-anchor-link" href="#restoring"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Restoring”</span></a></div>
+<p><code dir="auto">session restore</code> without targets prints a list of the sessions it can put back,
+the latest trashed first:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">id</code>, <code dir="auto">sessionId</code></td>
+<td>The short and the full session id</td>
+</tr>
+<tr>
+<td><code dir="auto">name</code>, <code dir="auto">cwd</code></td>
+<td>Its name, and the directory it ran in</td>
+</tr>
+<tr>
+<td><code dir="auto">trashed</code></td>
+<td>When the latest of its files went to the trash</td>
+</tr>
+<tr>
+<td><code dir="auto">size</code></td>
+<td>The bytes its files in the trash hold</td>
+</tr>
+<tr>
+<td><code dir="auto">missing</code></td>
+<td>How many of its files are no longer in the trash</td>
+</tr>
+<tr>
+<td><code dir="auto">files</code></td>
+<td>Each file: <code dir="auto">from</code>, <code dir="auto">to</code>, <code dir="auto">size</code>, <code dir="auto">command</code>, and <code dir="auto">trashed</code></td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">from</code> is where a file was, and <code dir="auto">to</code> where it is in the trash. <code dir="auto">command</code> is the
+command that moved it: <code dir="auto">session gc</code>, <code dir="auto">session mv <span class="whole">--rm</span></code>, or <code dir="auto">gc <span class="whole">--teams</span></code>. Each
+file also has <code dir="auto">inTrash</code>, false once it has left the trash. A team directory
+holds only the short id, so its <code dir="auto">sessionId</code> is the short id unless the session's
+own files went to the trash too.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="search">Search</h4><a class="sl-anchor-link" href="#search"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Search”</span></a></div>
+<p><code dir="auto">session search</code> prints a list of the sessions that match, best first:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">id</code>, <code dir="auto">sessionId</code></td>
+<td>The short and the full session id</td>
+</tr>
+<tr>
+<td><code dir="auto">name</code>, <code dir="auto">cwd</code></td>
+<td>Its name, or empty, and the directory it ran in</td>
+</tr>
+<tr>
+<td><code dir="auto">score</code></td>
+<td>How well it matches; higher is better</td>
+</tr>
+<tr>
+<td><code dir="auto">lastActive</code></td>
+<td>When its transcript last changed</td>
+</tr>
+<tr>
+<td><code dir="auto">matches</code></td>
+<td>The records that matched best, the best first</td>
+</tr>
+</tbody>
+</table>
+<p>Each match has <code dir="auto">where</code>, which is <code dir="auto">name</code>, <code dir="auto">you</code> for your prompts, <code dir="auto">claude</code> for
+Claude's replies, <code dir="auto">tool</code> for its tool calls, or <code dir="auto">output</code> for what the tools
+returned, and <code dir="auto">snippet</code>, the match in context on one line. Each place gives its
+three best records at most. The name and each snippet have their secrets masked
+as <code dir="auto">[redacted]</code>, unless <code dir="auto"><span class="whole">--no-redact</span></code> is given;
+<a href="/claudes/guide/#searching-past-sessions">Searching past sessions</a> lists what is
+masked.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="triage">Triage</h4><a class="sl-anchor-link" href="#triage"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Triage”</span></a></div>
+<p><code dir="auto">session triage</code> prints <code dir="auto">remove</code>, <code dir="auto">review</code>, and <code dir="auto">keep</code>, each a list of:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">id</code>, <code dir="auto">sessionId</code>, <code dir="auto">name</code></td>
+<td>The session</td>
+</tr>
+<tr>
+<td><code dir="auto">nameSource</code>, <code dir="auto">cwd</code></td>
+<td>As for a past session</td>
+</tr>
+<tr>
+<td><code dir="auto">size</code></td>
+<td>The bytes it takes</td>
+</tr>
+<tr>
+<td><code dir="auto">lastActive</code></td>
+<td>When its transcript last changed</td>
+</tr>
+<tr>
+<td><code dir="auto">why</code></td>
+<td>Its <code dir="auto">session gc</code> kind, <code dir="auto">review</code>, or why it is kept</td>
+</tr>
+<tr>
+<td><code dir="auto">lastPrompt</code>, <code dir="auto">activity</code></td>
+<td>As for a past session</td>
+</tr>
+</tbody>
+</table>
+<p>An older copy or a leftover in <code dir="auto">remove</code> fills only <code dir="auto">sessionId</code>, <code dir="auto">name</code>, <code dir="auto">cwd</code>,
+<code dir="auto">size</code>, and <code dir="auto">why</code>, and leaves the other fields empty. Its <code dir="auto">id</code> is empty, since
+<code dir="auto">session gc ID</code> removes the whole session: remove it with <code dir="auto">session gc <span class="whole">--copies</span></code>
+or <code dir="auto"><span class="whole">--leftovers</span></code>. The <code dir="auto">session gc</code> plan shows these, and the saved outputs
+<code dir="auto"><span class="whole">--sidecars</span></code> trims, with no id too.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="teams">Teams</h4><a class="sl-anchor-link" href="#teams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Teams”</span></a></div>
+<p><code dir="auto">team ls</code> prints a list of:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">team</code></td>
+<td>The team's name</td>
+</tr>
+<tr>
+<td><code dir="auto">id</code>, <code dir="auto">sessionId</code></td>
+<td>The lead's short job id and session id</td>
+</tr>
+<tr>
+<td><code dir="auto">lead</code>, <code dir="auto">cwd</code></td>
+<td>The lead's name and directory</td>
+</tr>
+<tr>
+<td><code dir="auto">running</code></td>
+<td>Whether the lead runs</td>
+</tr>
+<tr>
+<td><code dir="auto">teammates</code></td>
+<td>The members' names</td>
+</tr>
+<tr>
+<td><code dir="auto">tasks</code></td>
+<td>The task list</td>
+</tr>
+<tr>
+<td><code dir="auto">account</code></td>
+<td>The account that keeps the team</td>
+</tr>
+</tbody>
+</table>
+<p>Each task has <code dir="auto">id</code>, <code dir="auto">subject</code>, <code dir="auto">status</code>, <code dir="auto">owner</code>, and <code dir="auto">blockedBy</code>.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="mcp-servers">MCP servers</h4><a class="sl-anchor-link" href="#mcp-servers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “MCP servers”</span></a></div>
+<p><code dir="auto">mcp ls</code> prints one object, or with more than one account a list of them, one
+for each account:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">account</code></td>
+<td>The account whose settings it reads</td>
+</tr>
+<tr>
+<td><code dir="auto">dir</code></td>
+<td>The directory whose servers it lists</td>
+</tr>
+<tr>
+<td><code dir="auto">profile</code></td>
+<td>The profile <code dir="auto"><span class="whole">--profile</span></code> named, or empty</td>
+</tr>
+<tr>
+<td><code dir="auto">servers</code></td>
+<td>The servers: on first, then pending, then off, then by name</td>
+</tr>
+</tbody>
+</table>
+<p>Each server has:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">name</code></td>
+<td>Its name; a plugin's server is <code dir="auto">plugin:PLUGIN:SERVER</code></td>
+</tr>
+<tr>
+<td><code dir="auto">scope</code></td>
+<td><code dir="auto">user</code>, <code dir="auto">local</code>, <code dir="auto">project</code>, <code dir="auto">plugin</code>, or <code dir="auto">managed</code></td>
+</tr>
+<tr>
+<td><code dir="auto">state</code></td>
+<td><code dir="auto">on</code>, <code dir="auto">off</code>, or <code dir="auto">pending</code> for a project server not yet approved</td>
+</tr>
+<tr>
+<td><code dir="auto">kind</code></td>
+<td>The transport, such as <code dir="auto">stdio</code>, <code dir="auto">http</code>, or <code dir="auto">sse</code>, or empty</td>
+</tr>
+<tr>
+<td><code dir="auto">profiles</code></td>
+<td>The profiles in <code dir="auto">mcp.profiles</code> that keep it on</td>
+</tr>
+<tr>
+<td><code dir="auto">profileState</code></td>
+<td>Its state under <code dir="auto"><span class="whole">--profile</span></code>: <code dir="auto">on</code> or <code dir="auto">off</code>, or empty without one</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">mcp profiles</code> prints a list of profiles, each with <code dir="auto">name</code>, <code dir="auto">servers</code>, and
+<code dir="auto">unknown</code>: the servers that match none claudes can find.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="checks">Checks</h4><a class="sl-anchor-link" href="#checks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Checks”</span></a></div>
+<p><code dir="auto">doctor</code> prints a list of checks, each with <code dir="auto">name</code>, <code dir="auto">result</code> (<code dir="auto">ok</code>, <code dir="auto">warn</code>, or
+<code dir="auto">fail</code>), and <code dir="auto">detail</code>. <code dir="auto">doctor env</code> prints its sections, <code dir="auto">claude</code>, <code dir="auto">claudes</code>,
+<code dir="auto">environment</code>, and <code dir="auto">files</code>, and <code dir="auto">accounts</code> with more than one account, as keys
+and values.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="reports">Reports</h4><a class="sl-anchor-link" href="#reports"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Reports”</span></a></div>
+<p><code dir="auto">restart</code>, <code dir="auto">hop</code>, <code dir="auto">pause</code>, <code dir="auto">resume</code>, <code dir="auto">ping</code>, <code dir="auto">stop</code>, <code dir="auto">gc</code>, <code dir="auto">pin</code>, <code dir="auto">unpin</code>,
+<code dir="auto">session gc</code>, and <code dir="auto">session restore</code> with targets print one report when they
+finish:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">command</code></td>
+<td>The command, such as <code dir="auto">restart</code> or <code dir="auto">session gc</code></td>
+</tr>
+<tr>
+<td><code dir="auto">dryRun</code></td>
+<td>Whether it was a dry run</td>
+</tr>
+<tr>
+<td><code dir="auto">plan</code></td>
+<td>The sessions it set out to act on</td>
+</tr>
+<tr>
+<td><code dir="auto">results</code></td>
+<td>What happened to each</td>
+</tr>
+<tr>
+<td><code dir="auto">leftOut</code></td>
+<td>The sessions it chose not to act on, and why</td>
+</tr>
+<tr>
+<td><code dir="auto">manual</code></td>
+<td>Commands to run by hand, such as resuming an interactive session</td>
+</tr>
+<tr>
+<td><code dir="auto">failures</code></td>
+<td>The sessions that need attention, and why</td>
+</tr>
+<tr>
+<td><code dir="auto">notReached</code></td>
+<td>The sessions a Ctrl-C left as they were</td>
+</tr>
+<tr>
+<td><code dir="auto">warnings</code></td>
+<td>What it warned about, such as teammates that stop with their lead</td>
+</tr>
+<tr>
+<td><code dir="auto">error</code></td>
+<td>Why it stopped, or empty</td>
+</tr>
+</tbody>
+</table>
+<p>Each session in those lists has <code dir="auto">id</code>, <code dir="auto">name</code>, <code dir="auto">cwd</code>, <code dir="auto">result</code>, <code dir="auto">note</code> (such as
+<code dir="auto">will be pinged</code>), <code dir="auto">command</code> (a resume command to run by hand), and <code dir="auto">error</code>.
+<code dir="auto">result</code> says what happened, such as <code dir="auto">restarted</code> or <code dir="auto">failed</code>, or why the session
+was left out: <code dir="auto">pinned</code>, <code dir="auto">interactive</code>, <code dir="auto">leads a team</code>, <code dir="auto">skipped</code>, or
+<code dir="auto">no job id</code>. <code dir="auto">resume <span class="whole">--forget</span></code> reports each dropped session as <code dir="auto">forgotten</code>. In
+<code dir="auto">session gc</code>'s plan, <code dir="auto">result</code> is the kind, such as <code dir="auto">empty</code> or <code dir="auto">copy</code>, and <code dir="auto">note</code>
+the size; each result is <code dir="auto">trashed</code>, <code dir="auto">deleted</code>, <code dir="auto">skipped</code>, or <code dir="auto">failed</code>. In
+<code dir="auto">session restore</code>'s plan, <code dir="auto">result</code> is when the session went to the trash, such
+as <code dir="auto">2d ago</code>, and <code dir="auto">note</code> the size; each result is <code dir="auto">restored</code> or <code dir="auto">failed</code>.
+Warnings and errors go to stderr as well.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="colors">Colors</h3><a class="sl-anchor-link" href="#colors"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Colors”</span></a></div>
+<p>Text output is colored when it goes to a terminal: session status, pins,
+outdated versions, and directories in the tables, what happened to each session,
+failures and errors, and each <code dir="auto">doctor</code> result. Stdout and stderr are checked
+apart, so a pipe gets plain text. <code dir="auto">json</code>, <code dir="auto">yaml</code>, completions, <code dir="auto">init</code>, and
+<code dir="auto">skill</code> are never colored.</p>
+<p><code dir="auto"><span class="whole">--color</span></code> settles it for text output on every command. <code dir="auto"><span class="whole">--color=always</span></code> colors a
+pipe too, such as <code dir="auto">viddy claudes ls <span class="whole">--color=always</span></code>, and <code dir="auto"><span class="whole">--color=never</span></code> keeps a
+terminal plain. Either one wins over the environment variables below.
+<code dir="auto"><span class="whole">--color=auto</span></code>, the default, leaves the choice to them.</p>
+<p>Environment variables change that for text output, as the
+<a href="https://bixense.com/clicolors/">clicolors convention</a> says. claudes reads these
+variables in this order, and the first that applies wins. An empty variable
+counts as unset.</p>
+<ol>
+<li><code dir="auto">NO_COLOR</code>, set to any value, turns colors off.</li>
+<li><code dir="auto">CLICOLOR_FORCE</code> or <code dir="auto">FORCE_COLOR</code>, set to any value but <code dir="auto">0</code>, turns colors on,
+even for a pipe. Many CI systems and Node tools set <code dir="auto">FORCE_COLOR</code>.</li>
+<li><code dir="auto">CLICOLOR=0</code> turns colors off.</li>
+<li>Otherwise a terminal that shows colors gets them, unlike one with
+<code dir="auto">TERM=dumb</code>, and a pipe doesn't. <code dir="auto">CLICOLOR=1</code>, which many macOS users export
+for <code dir="auto">ls</code>, changes nothing here.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="exit-codes">Exit codes</h2><a class="sl-anchor-link" href="#exit-codes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Exit codes”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Failed, such as a bad flag, a <code dir="auto"><span class="whole">--wait</span></code> that timed out, or a failed <code dir="auto">doctor</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>A target named no session, or several where one was needed</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Some sessions failed; the rest were handled, and the output says which</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Refused before any change: the wrong kind of session, a path where a name belongs, or a failed safety check</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Another claudes was changing sessions, so this one changed nothing</td>
+</tr>
+<tr>
+<td>130</td>
+<td>Ctrl-C, or SIGTERM or SIGHUP on Unix; some sessions may already be stopped</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#when-something-goes-wrong">When something goes wrong</a> says what to do next.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="when-something-goes-wrong">When something goes wrong</h2><a class="sl-anchor-link" href="#when-something-goes-wrong"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “When something goes wrong”</span></a></div>
+<p>The exit code says what happened, and the output names each session:</p>
+<ol>
+<li><strong>Exit 3, some sessions failed.</strong> Each failure says why. A session that
+<code dir="auto">pause</code>, <code dir="auto">ping</code>, or <code dir="auto">restart <span class="whole">--ping</span></code> stopped stays parked: run
+<code dir="auto">claudes resume <span class="whole">--dry-run</span></code> to see them, then <code dir="auto">claudes resume</code> to bring them
+back. A plain restart respawns a session without parking it, so its failure
+prints the <code dir="auto">claudes resume ID</code> that brings it back.</li>
+<li><strong>Exit 4, refused.</strong> Nothing changed. The message names the session and why,
+such as an interactive one for <code dir="auto">ping</code>, or a stopped one for <code dir="auto">stop</code>. A
+compatibility refusal means Claude Code's output changed: run
+<code dir="auto">claudes doctor</code>, and pass <code dir="auto"><span class="whole">--force</span></code> only once you know why.</li>
+<li><strong>Exit 5, another claudes is running.</strong> Wait for it, then run the command
+again.</li>
+<li><strong>Exit 130, Ctrl-C, SIGTERM, or SIGHUP.</strong> The sessions already handled are
+listed. Run <code dir="auto">claudes ls <span class="whole">-a</span></code> and <code dir="auto">claudes resume <span class="whole">--dry-run</span></code> to see where the
+rest are.</li>
+<li><strong>A session didn't come back.</strong> When claudes says Claude Code accepted the
+resume but the session isn't running yet, check <code dir="auto">claudes ls</code> before resuming
+it again: resuming a running session starts a copy.</li>
+</ol>
+<p>Add <code dir="auto"><span class="whole">-v</span></code> to see each <code dir="auto">claude</code> call claudes makes, and attach
+<code dir="auto">claudes doctor env</code> to a bug report.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="configuration">Configuration</h2><a class="sl-anchor-link" href="#configuration"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Configuration”</span></a></div>
+<p><code dir="auto">config.yaml</code> sets defaults that flags would otherwise set. Every key is
+optional, and a flag always wins.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/claudes/_astro/ec.ypf76.css"><script type="module" src="/claudes/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">ping</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">text</span><span style="--0:#D8DCDB;--1:#15181A">: </span><span style="--0:#D8DCDB;--1:#15181A">Carry on where you stopped.</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#8D9496;--1:#575E61"># what --ping and ping without -m send</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">wait</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">timeout</span><span style="--0:#D8DCDB;--1:#15181A">: </span><span style="--0:#D8DCDB;--1:#15181A">45m</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#8D9496;--1:#575E61"># how long --wait waits; 30m by default</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">restart</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">parallel</span><span style="--0:#D8DCDB;--1:#15181A">: 2 </span><span style="--0:#8D9496;--1:#575E61"># how many sessions bulk commands handle at a time; 4 by default</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">ping</span><span style="--0:#D8DCDB;--1:#15181A">: true </span><span style="--0:#8D9496;--1:#575E61"># restart, hop, and resume ping as --ping does</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">output</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">format</span><span style="--0:#D8DCDB;--1:#15181A">: </span><span style="--0:#D8DCDB;--1:#15181A">json</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#8D9496;--1:#575E61"># the default -o of the commands that list or check (see Output)</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">dirs</span><span style="--0:#D8DCDB;--1:#15181A">: </span><span style="--0:#D8DCDB;--1:#15181A">fish</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#8D9496;--1:#575E61"># how text tables shorten a long directory: middle, fish, or full</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">mcp</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">profiles</span><span style="--0:#D8DCDB;--1:#15181A">: </span><span style="--0:#8D9496;--1:#575E61"># each profile, and the MCP servers that stay on in it</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D8DCDB;--1:#15181A">safe</span><span style="--0:#D8DCDB;--1:#15181A">: [</span><span style="--0:#D8DCDB;--1:#15181A">browser</span><span style="--0:#D8DCDB;--1:#15181A">, </span><span style="--0:#D8DCDB;--1:#15181A">"plugin:docs:search"</span><span style="--0:#D8DCDB;--1:#15181A">]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">accounts</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">cswap</span><span style="--0:#D8DCDB;--1:#15181A">: false </span><span style="--0:#8D9496;--1:#575E61"># leave cswap's profiles out; on by default</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">dirs</span><span style="--0:#D8DCDB;--1:#15181A">: </span><span style="--0:#8D9496;--1:#575E61"># more Claude Code directories, each an account</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D8DCDB;--1:#15181A">work</span><span style="--0:#D8DCDB;--1:#15181A">: </span><span style="--0:#D8DCDB;--1:#15181A">~/.claude-work</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">ls</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">all</span><span style="--0:#D8DCDB;--1:#15181A">: true </span><span style="--0:#8D9496;--1:#575E61"># ls -a</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">wide</span><span style="--0:#D8DCDB;--1:#15181A">: true </span><span style="--0:#8D9496;--1:#575E61"># ls --wide</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">logs</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">tail</span><span style="--0:#D8DCDB;--1:#15181A">: 20 </span><span style="--0:#8D9496;--1:#575E61"># logs -f starts with the last 20 events</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D8DCDB;--1:#15181A">session</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">resume</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D8DCDB;--1:#15181A">bg</span><span style="--0:#D8DCDB;--1:#15181A">: true </span><span style="--0:#8D9496;--1:#575E61"># session resume --bg</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">ls</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D8DCDB;--1:#15181A">wide</span><span style="--0:#D8DCDB;--1:#15181A">: true </span><span style="--0:#8D9496;--1:#575E61"># session ls --wide</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D8DCDB;--1:#15181A">since</span><span style="--0:#D8DCDB;--1:#15181A">: </span><span style="--0:#D8DCDB;--1:#15181A">week</span><span style="--0:#D8DCDB;--1:#15181A"> </span><span style="--0:#8D9496;--1:#575E61"># session ls -l week</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D8DCDB;--1:#15181A">gc</span><span style="--0:#D8DCDB;--1:#15181A">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D8DCDB;--1:#15181A">kinds</span><span style="--0:#D8DCDB;--1:#15181A">: [</span><span style="--0:#D8DCDB;--1:#15181A">empty</span><span style="--0:#D8DCDB;--1:#15181A">, </span><span style="--0:#D8DCDB;--1:#15181A">copies</span><span style="--0:#D8DCDB;--1:#15181A">, </span><span style="--0:#D8DCDB;--1:#15181A">leftovers</span><span style="--0:#D8DCDB;--1:#15181A">, </span><span style="--0:#D8DCDB;--1:#15181A">trivial</span><span style="--0:#D8DCDB;--1:#15181A">] </span><span style="--0:#8D9496;--1:#575E61"># what a bare session gc removes</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="ping:  text: Carry on where you stopped. # what --ping and ping without -m sendwait:  timeout: 45m # how long --wait waits; 30m by defaultrestart:  parallel: 2 # how many sessions bulk commands handle at a time; 4 by default  ping: true # restart, hop, and resume ping as --ping doesoutput:  format: json # the default -o of the commands that list or check (see Output)  dirs: fish # how text tables shorten a long directory: middle, fish, or fullmcp:  profiles: # each profile, and the MCP servers that stay on in it    safe: [browser, &quot;plugin:docs:search&quot;]accounts:  cswap: false # leave cswap&#x27;s profiles out; on by default  dirs: # more Claude Code directories, each an account    work: ~/.claude-workls:  all: true # ls -a  wide: true # ls --widelogs:  tail: 20 # logs -f starts with the last 20 eventssession:  resume:    bg: true # session resume --bg  ls:    wide: true # session ls --wide    since: week # session ls -l week  gc:    kinds: [empty, copies, leftovers, trivial] # what a bare session gc removes"><div></div></button></div></figure></div>
+<p><code dir="auto">restart.parallel</code> takes a whole number, 1 or more, and sets the default of
+<code dir="auto"><span class="whole">--parallel</span></code> for <code dir="auto">restart</code>, <code dir="auto">hop</code>, <code dir="auto">pause</code>, <code dir="auto">resume</code>, and <code dir="auto">ping</code>
+(<a href="/claudes/guide/#sessions-at-once">Sessions at once</a>).</p>
+<p><code dir="auto">restart.ping</code>, <code dir="auto">ls.all</code>, <code dir="auto">ls.wide</code>, <code dir="auto">session.resume.bg</code>, and <code dir="auto">session.ls.wide</code>
+take <code dir="auto">true</code> or <code dir="auto">false</code>, and a flag such as <code dir="auto"><span class="whole">--ping=false</span></code> overrides one for a
+run. <code dir="auto">logs.tail</code> takes a whole number, 1 or more: how many events <code dir="auto">logs <span class="whole">-f</span></code>
+starts with, 10 unless set. <code dir="auto"><span class="whole">-t</span> N</code> overrides it, and <code dir="auto">logs</code> without <code dir="auto"><span class="whole">-f</span></code> is
+unchanged. <code dir="auto">session.ls.since</code> takes what <code dir="auto"><span class="whole">--since</span></code> takes, and <code dir="auto"><span class="whole">--since</span> all</code>
+overrides it. <code dir="auto">session.gc.kinds</code> lists the kinds a <code dir="auto">session gc</code> without flags or
+targets removes, from <code dir="auto">empty</code>, <code dir="auto">copies</code>, <code dir="auto">leftovers</code>, <code dir="auto">trivial</code>, <code dir="auto">headless</code>, and
+<code dir="auto">junk</code>, as a list or one string split by commas. It refuses <code dir="auto">gone</code>, which also
+matches a disk that is only unplugged. A kind flag replaces the list for one
+run. Unset, a bare <code dir="auto">session gc</code> removes empty sessions, copies, and leftovers.</p>
+<p><code dir="auto">claudes config get</code> lists every key with its value, and shows <code dir="auto">mcp.profiles</code> as
+one line of JSON. <code dir="auto">claudes config set KEY VALUE</code> changes one and keeps the
+file's comments, except <code dir="auto">mcp.profiles</code>, which takes <code dir="auto">claudes config edit</code>. A
+profile's name is letters, digits, <code dir="auto"><span class="whole">-</span></code>, and <code dir="auto">_</code>, and each server name is a
+string; quote one that YAML would read as a number or <code dir="auto">true</code>. <code dir="auto">output.dirs</code>
+takes <code dir="auto">middle</code>, the default, <code dir="auto">fish</code>, or <code dir="auto">full</code> (<a href="#table-widths">Table widths</a>).
+<code dir="auto">accounts.dirs</code> maps an account's name to a Claude Code directory, an absolute
+path or one under <code dir="auto">~</code>, and takes <code dir="auto">claudes config edit</code>. A name is letters,
+digits, <code dir="auto"><span class="whole">-</span></code>, and <code dir="auto">_</code>, not all digits, since <code dir="auto"><span class="whole">--account</span></code> reads digits as a cswap
+account number. A directory that is already an account, such as a cswap profile,
+takes the name; any other becomes an account. Write it the way the tool that
+starts its sessions sets <code dir="auto">CLAUDE_CONFIG_DIR</code>, since Claude Code names its
+keychain entry after that exact value. A directory that is not there is left out
+with a warning. <code dir="auto">accounts.cswap: false</code> stops claudes reading cswap's profiles.
+See <a href="/claudes/guide/#accounts">Accounts</a>. <code dir="auto">claudes config edit</code> opens the file in
+<code dir="auto">$VISUAL</code> or <code dir="auto">$EDITOR</code>, and <code dir="auto">claudes config path</code> prints where it is. claudes
+refuses a file with an unknown key or a value it cannot use. Until it is fixed,
+only <code dir="auto">config</code>, <code dir="auto">doctor</code>, <code dir="auto">init</code>, <code dir="auto">completion</code>, <code dir="auto">skill</code>, <code dir="auto"><span class="whole">--version</span></code>, help, and
+what passes through to <code dir="auto">claude agents</code> run.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="compatibility">Compatibility</h2><a class="sl-anchor-link" href="#compatibility"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Compatibility”</span></a></div>
+<p>claudes reads <code dir="auto">claude agents <span class="whole">--json</span></code>, files under <code dir="auto">~/.claude/jobs</code>, and the
+transcripts under <code dir="auto">~/.claude/projects</code>, and none of them is a stable Claude Code
+interface. So before a command changes anything, claudes checks what it read:</p>
+<ul>
+<li>A session kind, status, job id, or session id it doesn't recognize, or an
+entry in <code dir="auto">pins.json</code> that isn't a job id, stops the command before it acts.
+<code dir="auto"><span class="whole">--force</span></code> goes ahead anyway, with a warning. A command that lists sessions
+again partway through checks only the session it is about to act on, since a
+session it has just restarted can show no status for a moment.</li>
+<li>A Claude Code outside the range claudes was tested with gets a warning, once
+per run. The installed version is cached for six hours.</li>
+</ul>
+<p><code dir="auto">claudes mcp</code> reads Claude Code's MCP configuration, which is not a stable
+interface either, and changes nothing. A field it cannot read shows <code dir="auto"><span class="whole">-</span></code>, and a
+file it cannot read gets a warning, so it never fails on them.</p>
+<p><code dir="auto">claudes doctor</code> runs every check and says what failed. It also warns when a
+flag in Claude Code's own settings file, <code dir="auto">~/.claude.json</code>, says Claude Code may
+write <code dir="auto">pins.json</code> without the lock claudes takes. Pinning from agent view and
+from claudes at the same moment could then lose one of the pins. <code dir="auto"><span class="whole">--cli-only</span></code>
+checks only the version and that <code dir="auto">claude <span class="whole">--help</span></code> and <code dir="auto">claude agents <span class="whole">--help</span></code>
+still list every command and flag claudes calls, and <code dir="auto"><span class="whole">--strict</span></code> fails on
+warnings too. <code dir="auto">claudes doctor env</code> prints the versions, file locations, and
+environment variables for a bug report.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="logging">Logging</h2><a class="sl-anchor-link" href="#logging"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Logging”</span></a></div>
+<p>claudes logs nothing by default. <code dir="auto"><span class="whole">-v</span></code> (<code dir="auto"><span class="whole">--verbose</span></code>) prints a debug log to
+stderr: each <code dir="auto">claude</code> call with its arguments, directory, time, and result, and
+the steps a command takes, such as the run lock and each wait.
+<code dir="auto">CLAUDES_LOG=debug</code> does the same without the flag, and <code dir="auto">info</code>, <code dir="auto">warn</code>, or
+<code dir="auto">error</code> log less. What a command reports to you still goes to stdout and stderr
+as usual. <code dir="auto"><span class="whole">--version</span></code> prints the version.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="session-archives">Session archives</h2><a class="sl-anchor-link" href="#session-archives"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Session archives”</span></a></div>
+<p><code dir="auto">session export</code> writes a zip archive, and <code dir="auto">session import</code> reads one. Entry
+names are relative, with <code dir="auto">/</code> between their parts:</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">manifest.json</code></td>
+<td>What claudes knew about the session and its machine, below</td>
+</tr>
+<tr>
+<td><code dir="auto">transcript.jsonl</code></td>
+<td>The transcript, up to its last whole line</td>
+</tr>
+<tr>
+<td><code dir="auto">sidecar/...</code></td>
+<td>The directory beside the transcript: subagents and tool results</td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">file-history/...</span></code></td>
+<td>Claude Code's backups of the files the session edited, for <code dir="auto">/rewind</code></td>
+</tr>
+<tr>
+<td><code dir="auto">handoff.md</code></td>
+<td>The handoff note <code dir="auto"><span class="whole">--handoff</span></code> asked the session for, when there is one</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">manifest.json</code> holds:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">format</code></td>
+<td>The archive format, 1. <code dir="auto">import</code> refuses any other</td>
+</tr>
+<tr>
+<td><code dir="auto">sessionId</code></td>
+<td>The session id, which <code dir="auto">import</code> keeps</td>
+</tr>
+<tr>
+<td><code dir="auto">name</code></td>
+<td>Its name</td>
+</tr>
+<tr>
+<td><code dir="auto">cwd</code></td>
+<td>The directory it ran in</td>
+</tr>
+<tr>
+<td><code dir="auto">repoDir</code></td>
+<td>The top directory of the git repository <code dir="auto">cwd</code> is in</td>
+</tr>
+<tr>
+<td><code dir="auto">remote</code></td>
+<td>The repository's <code dir="auto">origin</code> URL, which <code dir="auto">import</code> finds a clone by</td>
+</tr>
+<tr>
+<td><code dir="auto">branch</code></td>
+<td>The branch checked out at export</td>
+</tr>
+<tr>
+<td><code dir="auto">gitStatus</code></td>
+<td>What <code dir="auto">git status <span class="whole">--porcelain</span></code> printed, one line each</td>
+</tr>
+<tr>
+<td><code dir="auto">home</code></td>
+<td>The home directory, which <code dir="auto">import</code> maps to its own</td>
+</tr>
+<tr>
+<td><code dir="auto">os</code></td>
+<td>The OS, as Go names it: <code dir="auto">darwin</code>, <code dir="auto">linux</code>, or <code dir="auto">windows</code></td>
+</tr>
+<tr>
+<td><code dir="auto">claudeVersion</code></td>
+<td>The Claude Code that wrote the transcript</td>
+</tr>
+<tr>
+<td><code dir="auto">claudesVersion</code></td>
+<td>The claudes that wrote the archive</td>
+</tr>
+<tr>
+<td><code dir="auto">exportedAt</code></td>
+<td>When it was written</td>
+</tr>
+<tr>
+<td><code dir="auto">backgroundJob</code></td>
+<td>Whether agent view had a job for it, which does not travel</td>
+</tr>
+<tr>
+<td><code dir="auto">pinned</code></td>
+<td>Whether that job was pinned, which does not travel</td>
+</tr>
+</tbody>
+</table>
+<p>Every field but <code dir="auto">format</code>, <code dir="auto">sessionId</code>, <code dir="auto">cwd</code>, <code dir="auto">home</code>, <code dir="auto">os</code>, and <code dir="auto">exportedAt</code> is
+left out when it is empty or false.</p>
+<p>The archive is written with mode 0600, into a temporary file beside it that is
+renamed into place. <code dir="auto">import</code> refuses an archive with any other entry, a link, an
+absolute name, a name with <code dir="auto">..</code>, <code dir="auto">\</code>, or <code dir="auto">:</code> in it, or the same name twice. It
+records the imported copy in <code dir="auto">moves.json</code>, as <code dir="auto">session mv</code> does.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="files">Files</h2><a class="sl-anchor-link" href="#files"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Files”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Linux and macOS</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">config.yaml</code></td>
+<td><code dir="auto">$XDG_CONFIG_HOME/claudes</code>, or <code dir="auto">~/.config/claudes</code></td>
+<td><code dir="auto">%APPDATA%\claudes</code></td>
+</tr>
+<tr>
+<td><code dir="auto">parked.json</code></td>
+<td><code dir="auto">$XDG_STATE_HOME/claudes</code>, or <code dir="auto">~/.local/state/claudes</code></td>
+<td><code dir="auto">%LOCALAPPDATA%\claudes\state</code></td>
+</tr>
+<tr>
+<td><code dir="auto">moves.json</code></td>
+<td><code dir="auto">$XDG_STATE_HOME/claudes</code>, or <code dir="auto">~/.local/state/claudes</code></td>
+<td><code dir="auto">%LOCALAPPDATA%\claudes\state</code></td>
+</tr>
+<tr>
+<td><code dir="auto">trashed.json</code></td>
+<td><code dir="auto">$XDG_STATE_HOME/claudes</code>, or <code dir="auto">~/.local/state/claudes</code></td>
+<td><code dir="auto">%LOCALAPPDATA%\claudes\state</code></td>
+</tr>
+<tr>
+<td><code dir="auto">run.lock</code></td>
+<td><code dir="auto">$XDG_STATE_HOME/claudes</code>, or <code dir="auto">~/.local/state/claudes</code></td>
+<td><code dir="auto">%LOCALAPPDATA%\claudes\state</code></td>
+</tr>
+<tr>
+<td><code dir="auto">arrivals/ID.md</code></td>
+<td><code dir="auto">$XDG_STATE_HOME/claudes</code>, or <code dir="auto">~/.local/state/claudes</code></td>
+<td><code dir="auto">%LOCALAPPDATA%\claudes\state</code></td>
+</tr>
+<tr>
+<td><code dir="auto"><span class="whole">claude-version.json</span></code></td>
+<td><code dir="auto">$XDG_CACHE_HOME/claudes</code>, or <code dir="auto">~/.cache/claudes</code></td>
+<td><code dir="auto">%LOCALAPPDATA%\claudes\cache</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code dir="auto">parked.json</code> lists paused sessions, and is deleted when it's empty. An entry
+for a session on its way to another account holds a <code dir="auto">move</code> object: the
+directory of the account it left, and its old job's name, options, and pin,
+which <code dir="auto">resume</code> needs to finish the move. On Windows, claudes also reads one in
+<code dir="auto">~/.local/state/claudes</code>, and moves it under <code dir="auto">%LOCALAPPDATA%</code> the first time
+it changes the list.</li>
+<li><code dir="auto">moves.json</code> maps each copy <code dir="auto">session mv</code> made to the directory it belongs to.
+When <code dir="auto">session mv</code> removed the session's stopped background job, the entry is
+an object, <code dir="auto">{"dir": DIR, "options": [...]}</code>, with the options Claude Code had
+saved for the job. <code dir="auto">session resume <span class="whole">--bg</span></code> passes them to the new job.
+<code dir="auto">session gc</code> drops a copy's entry once it removes that copy, alone or with its
+whole session, and <code dir="auto">session restore</code> puts the entry back with the copy.</li>
+<li><code dir="auto">trashed.json</code> records each file <code dir="auto">session gc</code>, <code dir="auto">session mv <span class="whole">--rm</span></code>, and
+<code dir="auto">gc <span class="whole">--teams</span></code> moved to the trash: where it was, where it went, its size, and
+the session it belongs to, grouped by the run that moved it. <code dir="auto">session restore</code>
+reads it. claudes writes it atomically under a <code dir="auto">trashed.json.lock</code> directory,
+drops a session once every file of it has left the trash, and deletes the file
+when nothing is left. Windows does not say where the Recycle Bin put a file,
+so nothing is recorded there.</li>
+<li><code dir="auto">arrivals/ID.md</code> holds the first prompt of a session <code dir="auto">session import <span class="whole">--resume</span></code>
+resumed, when <code dir="auto">claude</code> could not take it as an argument. claudes never reads
+it back or removes it.</li>
+<li><code dir="auto">run.lock</code> is a directory that exists only while a command changes sessions.
+Its <code dir="auto">owner</code> file holds the PID and start time of the claudes that holds it. A
+lock that has not been refreshed for 30 seconds is broken only once that
+process has ended, or when it has no <code dir="auto">owner</code> file.</li>
+<li>An <code dir="auto">XDG_</code> variable that holds an absolute path moves its directory on every
+platform, Windows included. <code dir="auto">CLAUDES_CONFIG</code> names another <code dir="auto">config.yaml</code>, and
+must be an absolute path.</li>
+<li><code dir="auto">CLAUDE_CONFIG_DIR</code> moves <code dir="auto">~/.claude</code>, as it does for Claude Code, and must be
+an absolute path. When background sessions run but an account's <code dir="auto">jobs</code>
+directory is missing, commands that change sessions stop rather than read pins
+from the wrong place.</li>
+<li>With <code dir="auto">cswap</code> on <code dir="auto">PATH</code>, claudes reads cswap's backup directory:
+<code dir="auto"><span class="whole">~/.claude-swap-backup</span></code> on macOS and Windows, and
+<code dir="auto">$XDG_DATA_HOME/claude-swap</code>, or <code dir="auto">~/.local/share/claude-swap</code>, on Linux. It
+reads <code dir="auto">sequence.json</code>, for each account's number, email, and alias and the
+account <code dir="auto">~/.claude</code> is logged in as, and lists the profiles under <code dir="auto">sessions</code>.
+claudes never writes there. Each profile is an account, and claudes reads its
+<code dir="auto">jobs</code>, <code dir="auto">teams</code>, <code dir="auto">tasks</code>, <code dir="auto">.claude.json</code>, <code dir="auto">projects</code>, <code dir="auto"><span class="whole">file-history</span></code>, and
+<code dir="auto"><span class="whole">session-env</span></code> as it does those of <code dir="auto">~/.claude</code>.</li>
+<li>claudes itself writes under <code dir="auto">~/.claude</code>, and each other account's directory,
+only for these: pinning and unpinning, as agent view does; <code dir="auto">session mv</code>, which
+adds a copy, and its <code dir="auto"><span class="whole">--rm</span></code>, which moves the original to the system trash;
+<code dir="auto">session import</code>, which adds a session and its file history; <code dir="auto">session gc</code>,
+which moves past sessions there; <code dir="auto">gc <span class="whole">--teams</span></code>, which moves leftover team and
+task directories there; <code dir="auto">session restore</code>, which moves them back; and
+<code dir="auto">skill <span class="whole">--install</span></code>. Unpinning also deletes the job's <code dir="auto">order</code> file, as agent
+view does. Everything else it changes goes through the <code dir="auto">claude</code> command.</li>
+</ul>
+</div>
+								<footer class="sl-flex" data-astro-cid-ddtxxk7k>
+	<div class="meta sl-flex" data-astro-cid-ddtxxk7k>
+		
+		
+	</div>
+	<div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3>
+	<a href="/claudes/guide/" rel="prev" data-astro-cid-b5raizh3>
+		<svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg>
+		<span data-astro-cid-b5raizh3>
+			Previous
+			<br data-astro-cid-b5raizh3>
+			<span class="link-title" data-astro-cid-b5raizh3>Using claudes</span>
+		</span>
+	</a>
+	<a href="/claudes/security/" rel="next" data-astro-cid-b5raizh3>
+		<svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg>
+		<span data-astro-cid-b5raizh3>
+			Next
+			<br data-astro-cid-b5raizh3>
+			<span class="link-title" data-astro-cid-b5raizh3>Security</span>
+		</span>
+	</a>
+</div>
+
+	
+</footer>
+<div class="site-footer" data-astro-cid-jf74usjm>
+  <p data-astro-cid-jf74usjm>Unofficial. Not made by or affiliated with Anthropic.</p>
+  <p data-astro-cid-jf74usjm>
+    <a href="https://github.com/uvw/claudes/issues" data-astro-cid-jf74usjm>Report a problem</a>
+    <a href="https://github.com/uvw/claudes/blob/main/LICENSE" data-astro-cid-jf74usjm>MIT license</a>
+    <a href="/claudes/_astro/OFL.DJjGz7Jr.txt" data-astro-cid-jf74usjm>Font license</a>
+  </p>
+</div>
+
+<script type="module">{let e=document.querySelector(`.sl-markdown-content`),t=new Map,n=new ResizeObserver(e=>{for(let{target:n}of e){let e=t.get(n);if(n.removeAttribute(`data-wide`),n.scrollWidth>n.clientWidth){if(n.setAttribute(`tabindex`,`0`),!e)continue;n.setAttribute(`data-wide`,``),n.setAttribute(`role`,`region`),n.setAttribute(`aria-label`,e)}else for(let e of[`tabindex`,`role`,`aria-label`])n.removeAttribute(e)}});for(let t of e?.querySelectorAll(`table`)??[])n.observe(t);for(let[r,i]of[...e?.querySelectorAll(`pre`)??[]].entries())t.set(i,`Code block ${r+1}`),n.observe(i)}</script>
+							</div>
+</div>
+						
+				</main>
+			</div>
+</div>
+		</div>
+</div>
+	</body>
+</html>

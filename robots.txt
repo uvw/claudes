@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://uvw.github.io/claudes/sitemap-index.xml
