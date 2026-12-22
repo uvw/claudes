@@ -17,17 +17,18 @@ func (app *App) sessionRestoreCommand() *cobra.Command {
 	var out render.Format
 	cmd := &cobra.Command{
 		Use:   "restore [TARGET...]",
-		Short: "Put back sessions claudes moved to the trash",
-		Long: `Put back the files claudes moved to the system trash for each session named,
-each to where it came from. That covers what session gc, session mv --rm, and
-gc --teams moved there. Without targets, list the sessions it can put back.
+		Short: "Put back sessions Claudes moved to the trash",
+		Long: `On macOS and Linux, put back the files Claudes moved to the system trash for
+each session named, each to where it came from. That covers what session gc,
+session mv --rm, and gc --teams moved there. Without targets, list the sessions
+it can put back.
 
 It refuses, and puts nothing back, when a file's original path is taken, since
-it never replaces a file, or when a file is no longer in the trash, such as
-after the trash was emptied. A file it cannot move stays in the trash, and
-running restore again tries it again.
+it never replaces a file, when a file is no longer in the trash, such as after
+the trash was emptied, or when one path went to the trash twice. A file it
+cannot move stays in the trash, and running restore again tries it again.
 
-claudes records where each file went in trashed.json, in its state directory.
+Claudes records where each file went in trashed.json, in its state directory.
 --purge records nothing. Windows does not say where in the Recycle Bin a file
 went, so there, put it back from the Recycle Bin itself.`,
 		ValidArgsFunction: func(cmd *cobra.Command, _ []string, _ string) ([]cobra.Completion, cobra.ShellCompDirective) {

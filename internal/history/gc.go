@@ -96,7 +96,7 @@ func Keep(list []Session, listed []claude.Session, parked []string, isHost func(
 	}
 	for _, p := range list {
 		if isHost(p.SessionID) {
-			keep[p.SessionID] = "is the session running claudes"
+			keep[p.SessionID] = "is the session running Claudes"
 		}
 	}
 	return keep

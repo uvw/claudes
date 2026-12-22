@@ -254,10 +254,10 @@ func TestSessionMvLeavesAJobThatIsNotStoppedOrIsPaused(t *testing.T) {
 				t.Fatal(err)
 			}
 		}},
-		{"unreadable", "claudes cannot read the options", func(h *harness, s *claude.Session) {
+		{"unreadable", "Claudes cannot read the options", func(h *harness, s *claude.Session) {
 			writeFile(t, filepath.Join(h.app.Accounts[0].Jobs.Dir, s.JobID, "state.json"), "{")
 		}},
-		{"no respawnFlags", "claudes cannot read the options", func(h *harness, s *claude.Session) {
+		{"no respawnFlags", "Claudes cannot read the options", func(h *harness, s *claude.Session) {
 			writeFile(t, filepath.Join(h.app.Accounts[0].Jobs.Dir, s.JobID, "state.json"), fmt.Sprintf(`{"sessionId":%q,"cwd":%q}`, s.SessionID, s.Cwd))
 		}},
 	} {

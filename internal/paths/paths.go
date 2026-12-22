@@ -34,7 +34,7 @@ func dir(variable string, platformDefault func() (string, error)) (string, error
 	}
 	d, err := platformDefault()
 	if err != nil {
-		return "", fmt.Errorf("cannot find a directory for claudes' files: %w", err)
+		return "", fmt.Errorf("cannot find a directory for Claudes' files: %w", err)
 	}
 	return d, nil
 }

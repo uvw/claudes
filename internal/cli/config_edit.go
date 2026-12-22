@@ -24,7 +24,7 @@ func (app *App) configEditCommand() *cobra.Command {
 				return err
 			}
 			if _, err := config.Load(app.ConfigPath); err != nil {
-				return fmt.Errorf("the file was saved, but claudes cannot use it: %w", err)
+				return fmt.Errorf("the file was saved, but Claudes cannot use it: %w", err)
 			}
 			return nil
 		},

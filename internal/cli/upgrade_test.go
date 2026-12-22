@@ -85,7 +85,7 @@ func TestUpgradeInstallsANewerRelease(t *testing.T) {
 	if data, _ := os.ReadFile(exe); string(data) != "new binary" {
 		t.Fatalf("binary %q", data)
 	}
-	for _, want := range []string{"Checksum matches", "provenance checked", "Upgraded claudes 0.1.0 to 0.2.0"} {
+	for _, want := range []string{"Checksum matches", "provenance checked", "Upgraded Claudes 0.1.0 to 0.2.0"} {
 		if !strings.Contains(h.out.String(), want) {
 			t.Fatalf("no %q in:\n%s", want, h.out)
 		}

@@ -244,7 +244,7 @@ func (a *Archive) Close() error { return a.zr.Close() }
 
 func (a *Archive) read() error {
 	refuse := func(entry, why string) error {
-		return fmt.Errorf("%s holds %q, %s, so claudes imports nothing from it: %w", a.Path, entry, why, ErrArchive)
+		return fmt.Errorf("%s holds %q, %s, so Claudes imports nothing from it: %w", a.Path, entry, why, ErrArchive)
 	}
 	seen := map[string]bool{}
 	var manifest *zip.File
@@ -292,14 +292,14 @@ func (a *Archive) read() error {
 		return err
 	}
 	if err := json.Unmarshal(data, &a.Manifest); err != nil {
-		return fmt.Errorf("%s has a %s claudes cannot read (%w): %w", a.Path, manifestEntry, err, ErrArchive)
+		return fmt.Errorf("%s has a %s Claudes cannot read (%w): %w", a.Path, manifestEntry, err, ErrArchive)
 	}
 	m := a.Manifest
 	switch {
 	case m.Format > FormatVersion:
-		return fmt.Errorf("%s has format %d, newer than the %d this claudes reads. Upgrade claudes to import it: %w", a.Path, m.Format, FormatVersion, ErrArchive)
+		return fmt.Errorf("%s has format %d, newer than the %d this Claudes reads. Upgrade Claudes to import it: %w", a.Path, m.Format, FormatVersion, ErrArchive)
 	case m.Format != FormatVersion:
-		return fmt.Errorf("%s has format %d, which no claudes writes: %w", a.Path, m.Format, ErrArchive)
+		return fmt.Errorf("%s has format %d, which no Claudes writes: %w", a.Path, m.Format, ErrArchive)
 	case !claude.ValidSessionID(m.SessionID):
 		return fmt.Errorf("%s names session %q, which is not a session id: %w", a.Path, m.SessionID, ErrArchive)
 	case m.Cwd == "":
@@ -326,7 +326,7 @@ func safeEntry(name string) bool {
 
 func readSmall(f *zip.File) ([]byte, error) {
 	if f.UncompressedSize64 > maxSmallEntry {
-		return nil, fmt.Errorf("%s is %d bytes, more than claudes reads: %w", f.Name, f.UncompressedSize64, ErrArchive)
+		return nil, fmt.Errorf("%s is %d bytes, more than Claudes reads: %w", f.Name, f.UncompressedSize64, ErrArchive)
 	}
 	rc, err := f.Open()
 	if err != nil {
@@ -386,7 +386,7 @@ func (st Store) Import(a *Archive, cwd string, m *Mapper) (string, error) {
 	}
 	name := Folder(cwd)
 	if len(name) > maxFolder {
-		return "", fmt.Errorf("%s is too long: Claude Code shortens the names of such directories in a way claudes cannot match, so it would not find the session", cwd)
+		return "", fmt.Errorf("%s is too long: Claude Code shortens the names of such directories in a way Claudes cannot match, so it would not find the session", cwd)
 	}
 	dest := filepath.Join(st.Dir, name)
 	if err := os.MkdirAll(dest, 0o755); err != nil {
@@ -426,7 +426,7 @@ func (st Store) Import(a *Archive, cwd string, m *Mapper) (string, error) {
 		os.RemoveAll(sidecar)
 		os.Remove(target)
 		undoHistory()
-		return "", fmt.Errorf("removed the session again, since claudes cannot record where it belongs: %w", err)
+		return "", fmt.Errorf("removed the session again, since Claudes cannot record where it belongs: %w", err)
 	}
 	return target, nil
 }

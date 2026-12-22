@@ -31,7 +31,7 @@ linux_intel=$(sha linux_amd64)
 formula=$(
   cat <<EOF
 class Claudes < Formula
-  desc "Manage Claude Code sessions: list, pin, restart, pause, and resume"
+  desc "Pocketknife for Claude Code sessions: move, find, restart, and clean up"
   homepage "https://github.com/uvw/claudes"
   version "$version"
   license "MIT"

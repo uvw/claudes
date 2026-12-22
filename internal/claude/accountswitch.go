@@ -41,7 +41,7 @@ func DisallowAccountSwitch(options []string) []string {
 
 // errSettingsFile is a --settings that names a file, which claudes does not
 // edit.
-var errSettingsFile = errors.New("its --settings names a file, so claudes cannot add the setting there")
+var errSettingsFile = errors.New("its --settings names a file, so Claudes cannot add the setting there")
 
 func editSettings(options []string, edit func(env map[string]json.RawMessage)) ([]string, error) {
 	at, value, inline := -1, "", false

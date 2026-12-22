@@ -116,7 +116,7 @@ func TestKeepSaysWhySessionGcLeavesEachAlone(t *testing.T) {
 		id("2"): "is still in agent view's list (claudes gc removes it from the list)",
 		id("3"): "is running",
 		id("4"): "is parked",
-		id("5"): "is the session running claudes",
+		id("5"): "is the session running Claudes",
 	}
 	if len(keep) != len(want) {
 		t.Fatalf("keep %v", keep)

@@ -32,7 +32,7 @@ manifest=$(
   cat <<EOF
 {
     "version": "$version",
-    "description": "Manage Claude Code sessions: list, pin, restart, pause, and resume",
+    "description": "Pocketknife for Claude Code sessions: move, find, restart, and clean up",
     "homepage": "https://github.com/uvw/claudes",
     "license": "MIT",
     "architecture": {

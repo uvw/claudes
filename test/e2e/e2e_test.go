@@ -398,7 +398,7 @@ func TestClaudesOwnFlagsDoNotPassThrough(t *testing.T) {
 	if r := w.ok("--version"); !strings.HasPrefix(r.stdout, "claudes version ") {
 		t.Fatalf("--version printed %q", r.stdout)
 	}
-	if r := w.ok("--help"); !strings.Contains(r.stdout, "claudes lists, pins, restarts") {
+	if r := w.ok("--help"); !strings.Contains(r.stdout, "Claudes closes gaps in Claude Code") {
 		t.Fatalf("--help printed %q", r.stdout)
 	}
 	if len(w.calls()) != 0 {
@@ -439,7 +439,7 @@ func TestSkillPrintsAndInstalls(t *testing.T) {
 
 	r := w.ok("skill", "--install")
 	path := filepath.Join(w.claudeDir, "skills", "claudes", "SKILL.md")
-	assertContains(t, r.stdout, "Installed the claudes skill at "+path)
+	assertContains(t, r.stdout, "Installed the Claudes skill at "+path)
 	if got, _ := os.ReadFile(path); string(got) != string(want) {
 		t.Fatalf("installed skill differs")
 	}
@@ -601,7 +601,7 @@ func TestDoctorCLIOnlyChecksTheRealCommandLine(t *testing.T) {
 
 	r := w.ok("doctor", "--cli-only", "--strict")
 
-	assertContains(t, r.stdout, "every command and flag claudes calls is there")
+	assertContains(t, r.stdout, "every command and flag Claudes looks for is there")
 	if got := argsOf(w.calls()); len(got) != 3 {
 		t.Fatalf("calls %q, want --version, --help, and agents --help", got)
 	}

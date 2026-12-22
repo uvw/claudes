@@ -37,7 +37,7 @@ func (app *App) protectedPins(sessions []claude.Session) (map[string]bool, error
 		}
 		if !a.Jobs.Exists() && slices.ContainsFunc(sessions, func(s claude.Session) bool { return s.JobID != "" && app.accountOf(s) == a }) {
 			missing := fmt.Sprintf("the jobs directory %s does not exist, though claude agents lists background sessions, "+
-				"so claudes cannot see which are pinned. CLAUDE_CONFIG_DIR may point to the wrong directory", a.Jobs.Dir)
+				"so Claudes cannot see which are pinned. CLAUDE_CONFIG_DIR may point to the wrong directory", a.Jobs.Dir)
 			if !app.force {
 				return nil, refusal(errors.New(missing + ". Pass --force to go ahead anyway"))
 			}
@@ -69,7 +69,7 @@ func (app *App) refuse(source string, problems []string) error {
 		app.warn("claudes: going ahead with --force, although %s looks unfamiliar:%s", source, list)
 		return nil
 	}
-	return refusal(fmt.Errorf("%s holds something claudes does not recognize, so it changed nothing:%s\n"+
+	return refusal(fmt.Errorf("%s holds something Claudes does not recognize, so it changed nothing:%s\n"+
 		"Claude Code may have changed. Run claudes doctor, or pass --force to go ahead anyway", source, list))
 }
 

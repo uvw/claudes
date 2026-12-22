@@ -1,10 +1,10 @@
-# Installing claudes
+# Installing Claudes
 
-Every way to install claudes, set up your shell, and add the agent skill. The
+Every way to install Claudes, set up your shell, and add the agent skill. The
 [README](../README.md#install) has the short version.
 
-claudes needs Claude Code with `claude agents` on `PATH`. `claudes doctor` names
-the Claude Code versions claudes was tested with, and says whether yours works.
+Claudes needs Claude Code with `claude agents` on `PATH`. `claudes doctor` names
+the Claude Code versions Claudes was tested with, and says whether yours works.
 
 ## The install script
 
@@ -68,14 +68,8 @@ scoop bucket add uvw https://github.com/uvw/scoop-bucket
 scoop install uvw/claudes
 ```
 
-With winget, on Windows:
-
-```powershell
-winget install uvw.claudes
-```
-
-winget does not list claudes yet, since Microsoft reviews a package's first
-version by hand. Until it does, use Scoop or the install script.
+winget does not list Claudes yet, since Microsoft reviews a package's first
+version by hand. Once it does, `winget install uvw.claudes` works too.
 
 ## With Go
 
@@ -93,7 +87,7 @@ To upgrade a release you installed, run `claudes upgrade`. It downloads the
 latest release for your computer, checks it as the install script does, and puts
 it in place of the running binary. `claudes upgrade --check` only says whether a
 newer release is out, and `--to v0.1.0` installs a given release, older ones
-included. A claudes installed with Homebrew, winget, Scoop, or `go install`
+included. A Claudes installed with Homebrew, winget, Scoop, or `go install`
 prints the command that upgrades it instead.
 
 Then run `claudes doctor`.
@@ -133,7 +127,7 @@ alias claudes='noglob claudes'
 ```
 
 Keep the alias after the `init` line. It stops zsh from expanding a pattern such
-as `plan*` against the files in the current directory before claudes sees it.
+as `plan*` against the files in the current directory before Claudes sees it.
 
 bash, in `~/.bashrc`. Completion needs the bash-completion package; on macOS's
 bash 3.2, use `eval "$(claudes completion bash)"` instead of `source`:
@@ -161,9 +155,10 @@ if (Get-Command claudes -ErrorAction SilentlyContinue) {
 
 ## Agent skill
 
-A skill teaches a coding agent to use claudes, so you can ask it to "pin the
-docs session" or "restart my agents after the update". It carries the install
-steps too, so an agent can set claudes up itself.
+A skill teaches a coding agent to use Claudes, so you can ask it to "find the
+session where I fixed the lock race", "take this session to my other computer",
+or "restart my agents after the update". It carries the install steps too, so an
+agent can set Claudes up itself.
 
 ```bash
 claudes skill --install           # install or update it for Claude Code

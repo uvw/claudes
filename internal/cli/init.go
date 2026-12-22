@@ -20,7 +20,7 @@ to a session's directory. Load it from your shell's profile:
   fish:  claudes init fish | source
   pwsh:  claudes init pwsh | Out-String | Invoke-Expression
 
-Every other command runs claudes as before.`,
+Every other command runs Claudes as before.`,
 		Args:      cobra.ExactArgs(1),
 		ValidArgs: []string{"bash", "zsh", "fish", "pwsh"},
 		RunE: func(_ *cobra.Command, args []string) error {

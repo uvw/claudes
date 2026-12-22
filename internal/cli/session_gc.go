@@ -38,13 +38,13 @@ func (app *App) sessionGcCommand() *cobra.Command {
 	f := gcFlags{olderThan: app.daysFlag(0)}
 	cmd := &cobra.Command{
 		Use:   "gc [TARGET...]",
-		Short: "Remove past sessions that are empty, gone, old, or left over",
+		Short: "Move empty, copied, and leftover past sessions to the trash",
 		Long: `Remove past sessions from ~/.claude, with everything Claude Code keeps for each:
 its transcript, subagent transcripts and tool results, older copies, file
 history, session-env directory, and debug log. They go to the system trash, and
-claudes session restore puts them back; --purge deletes them for good. Windows
-deletes an item too big for the Recycle Bin, or on a drive without one, for
-good.
+--purge deletes them for good. claudes session restore puts them back; on
+Windows, restore them from the Recycle Bin. Windows deletes an item too big for
+it, or on a drive without one, for good.
 
 Without flags or targets, removes:
 
@@ -77,7 +77,7 @@ session resumes as before; it only cannot read a saved output again, or continue
 a subagent it ran.
 
 It never removes a running session, one agent view still lists (claudes gc
-removes those from the list), a parked one, or the session running claudes.
+removes those from the list), a parked one, or the session running Claudes.
 Without targets, it also leaves alone anything that changed in the last day.
 Targets remove exactly those sessions, whatever kind they are.`,
 		ValidArgsFunction: app.completePast(false),

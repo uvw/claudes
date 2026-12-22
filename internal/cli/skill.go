@@ -15,11 +15,11 @@ func (app *App) skillCommand() *cobra.Command {
 	var dir string
 	cmd := &cobra.Command{
 		Use:   "skill",
-		Short: "Print the agent skill for claudes, or install it for Claude Code",
-		Long: `Print the agent skill that teaches a coding agent to use claudes. --install
+		Short: "Print the agent skill for Claudes, or install it for Claude Code",
+		Long: `Print the agent skill that teaches a coding agent to use Claudes. --install
 writes it to ~/.claude/skills/claudes/SKILL.md, or under $CLAUDE_CONFIG_DIR, so
 Claude Code loads it. --dir writes it under another skills directory instead.
-Running it again updates the skill to this version of claudes.`,
+Running it again updates the skill to this version of Claudes.`,
 		Args: cobra.NoArgs,
 		RunE: func(_ *cobra.Command, _ []string) error {
 			if !doInstall && dir == "" {
@@ -37,7 +37,7 @@ Running it again updates the skill to this version of claudes.`,
 			if err != nil {
 				return err
 			}
-			app.say("Installed the claudes skill at %s", path)
+			app.say("Installed the Claudes skill at %s", path)
 			return nil
 		},
 	}

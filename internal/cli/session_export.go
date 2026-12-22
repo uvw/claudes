@@ -44,20 +44,22 @@ subagent transcripts, tool results, and file history, so /rewind still works,
 plus manifest.json, which records the session's directory, git repository,
 home directory, and OS.
 
-The archive holds everything the session saw, secrets included. Share it only
-as you would share those secrets.
+The archive is a plain zip and holds everything the session saw, secrets
+included. Claudes writes it and stops there: how it travels is up to you.
+Uncommitted and unpushed changes, and the project's memory, stay behind.
 
 --output (-o) names the archive, which must end in .zip. It defaults to
 NAME.claudes.zip in the current directory, after the session's name or short id.
 An existing file is refused unless you pass --force.
 
 --handoff also asks the session for handoff.md, a note on its goal, where it
-stands, next steps, open questions, and the files in play. claudes runs
+stands, next steps, open questions, and the files in play. Claudes runs
 claude -p in a fork of the session that is never saved, so the session's own
-transcript stays as it was. It costs one model call.
+transcript stays as it was. It costs one model call. Only import --resume gives
+the session the note.
 
 A running session is refused, since what it says after the export would not
-travel. The session running claudes is the exception: the archive holds it up
+travel. The session running Claudes is the exception: the archive holds it up
 to now.`,
 		Args:              cobra.ExactArgs(1),
 		ValidArgsFunction: app.completePast(true),
@@ -67,7 +69,7 @@ to now.`,
 	}
 	cmd.Flags().StringVarP(&out, "output", "o", "", "the archive to write, ending in .zip (default NAME.claudes.zip)")
 	cmd.Flags().BoolVar(&handoff, "handoff", false, "add handoff.md, which the session writes in an unsaved fork")
-	app.addForce(cmd, "replace an existing archive, or export although claudes cannot tell whether the session runs")
+	app.addForce(cmd, "replace an existing archive, or export although Claudes cannot tell whether the session runs")
 	return cmd
 }
 
@@ -116,7 +118,7 @@ func (app *App) exportSession(ctx context.Context, token, out string, handoff bo
 	app.warn("claudes: the archive holds everything the session saw, secrets included. Share it only as you would share those secrets.")
 	app.say("\nOn the other machine, import it with:\n  claudes session import %s", shell.Arg(filepath.Base(dest)))
 	if host {
-		app.say("\nThis is the session running claudes. What it says from here on is not in the archive.")
+		app.say("\nThis is the session running Claudes. What it says from here on is not in the archive.")
 	}
 	return nil
 }

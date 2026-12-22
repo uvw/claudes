@@ -33,8 +33,10 @@ Next, in order:
    - **What:** `internal/trash/freedesktop.go` writes `files/` and `info/` under
      `$XDG_DATA_HOME/Trash`. Tests check the layout on macOS; no file manager
      has restored from it yet.
-   - **Verify:** as in the Windows item, make a leftover directory, run
-     `claudes session gc --leftovers`, then open the trash in the desktop's file
-     manager: it lists the directory with its original location, and restoring
-     puts it back.
+   - **Verify:** make a leftover: a directory named with a new UUID, inside any
+     directory of `~/.claude/projects`, with a file in it, last changed over a
+     day ago. Run `claudes session gc --leftovers --dry-run` to see that the
+     plan holds only that directory, then run it without `--dry-run`. Open the
+     trash in the desktop's file manager: it lists the directory with its
+     original location, and restoring puts it back.
    - **Added:** 2026-11-16, macOS session.

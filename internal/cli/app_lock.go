@@ -36,7 +36,7 @@ func (app *App) lock(cmd *cobra.Command) error {
 	release, err := files.RunLock{Path: app.LockPath, Started: app.Started, Alive: app.Alive}.Acquire()
 	if errors.Is(err, files.ErrHeld) {
 		return fmt.Errorf("%w, so this one changed nothing. Try again once it ends; "+
-			"a claudes that crashed frees %s within %s", errBusy, app.LockPath, files.RunLockStale)
+			"a Claudes that crashed frees %s within %s", errBusy, app.LockPath, files.RunLockStale)
 	}
 	if err != nil {
 		return fmt.Errorf("cannot take the run lock %s: %w", app.LockPath, err)

@@ -36,28 +36,22 @@ calls: the commands it ran, and the paths and patterns it used. It skips slash
 commands, what the tools returned, and the text Claude Code adds, such as
 reminders and compaction summaries.
 
-A session ranks by its best record: its name, or one prompt, reply, or tool
-call. Each of those places weighs twice as much as the next. A record that holds
-the words next to each other, in order, scores three times its place's weight,
-one that holds every word twice, and one that holds some only their share. So a
-prompt about a lock race outranks a session that says lock in one prompt and
-race in another, and a prompt that holds both words outranks a reply that holds
-the phrase. More matches and recent activity rank a session a little higher.
+It reads every transcript on this computer, with no model call, so a search
+costs no tokens. The closer the words are to each other, the higher a session
+ranks.
 
 -e takes a regular expression in Go's RE2 syntax: Perl's, without lookaround or
 backreferences. It matches anywhere, and is case-sensitive unless it starts with
-(?i). --ran matches part of the commands of the Bash tool, and --touched part of
-the paths of the files Claude edited or wrote. -e, --ran, and --touched each
-work without QUERY.
+(?i). --ran matches part of the commands Claude's Bash tool ran, not those of
+its PowerShell tool, and --touched part of the paths of the files Claude edited
+or wrote. -e, --ran, and --touched each work without QUERY.
 
 Each line shows the best match, from the closest record, and -o json gives each
 session's matches. Resume one with claudes session resume ID.
 
-What it prints has secrets masked: provider keys such as sk-... and ghp_...,
-Authorization credentials, the values of names that end in KEY, TOKEN, SECRET,
-PASSWORD, or PASSWD, passwords in URLs, and private keys. So GITHUB_TOKEN=...
-prints as GITHUB_TOKEN=[redacted]. QUERY still matches the text as written.
---no-redact prints it as is.`,
+What it prints has secrets masked as [redacted], such as provider keys, tokens,
+and passwords, as far as it knows their shape. QUERY still matches the text as
+written, and --no-redact prints it as is.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			hits, more, err := app.search(args, f)
 			if err != nil {
@@ -91,7 +85,7 @@ prints as GITHUB_TOKEN=[redacted]. QUERY still matches the text as written.
 	cmd.RegisterFlagCompletionFunc("who", cobra.FixedCompletions(f.who.of, cobra.ShellCompDirectiveNoFileComp))
 	cmd.Flags().BoolVar(&f.tools, "tools", false, "also search what the tools returned")
 	cmd.MarkFlagsMutuallyExclusive("who", "tools")
-	cmd.Flags().StringVar(&f.ran, "ran", "", "only sessions where Claude ran a shell command containing this")
+	cmd.Flags().StringVar(&f.ran, "ran", "", "only sessions where Claude's Bash tool ran a command containing this")
 	cmd.Flags().StringVar(&f.touched, "touched", "", "only sessions where Claude edited or wrote a file whose path contains this")
 	cmd.Flags().StringVar(&f.branch, "branch", "", "only sessions on this git branch")
 	cmd.Flags().StringVarP(&f.in, "in", "i", "", "only sessions run in this directory or below it")

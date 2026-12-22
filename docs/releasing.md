@@ -1,4 +1,4 @@
-# Releasing claudes
+# Releasing Claudes
 
 Releases are automated. Two steps are yours: merging the release pull request,
 and approving the release once its archives pass their tests.
@@ -407,10 +407,10 @@ moving or recreating the repository.
      --jq '.branch_policies[] | .type + " " + .name'
    ```
 
-7. **Pages:** the website is off until you turn it on. Until then,
-   `.github/workflows/pages.yaml` builds it on `main` and prints a notice. To
-   publish it, set the repository variable, run the workflow once, and point
-   Pages at the branch it pushes:
+7. **Pages:** the website is on. The repository variable `PAGES_ENABLED` is
+   `true`, so `.github/workflows/pages.yaml` pushes each build to the `gh-pages`
+   branch, which Pages serves. To set it up again, set the variable, run the
+   workflow once, and point Pages at the branch:
 
    ```bash
    gh variable set PAGES_ENABLED --body true -R uvw/claudes
@@ -420,8 +420,8 @@ moving or recreating the repository.
      -f 'source[branch]=gh-pages' -f 'source[path]=/'
    ```
 
-   Each push to `main` that touches the site or the docs then publishes it. The
-   docs there follow `main`, so they can describe a change, and the changelog a
+   Each push to `main` that touches the site or the docs publishes it. The docs
+   there follow `main`, so they can describe a change, and the changelog a
    version, that is not released yet. `gh variable delete PAGES_ENABLED` stops
    further updates, and `gh api -X DELETE repos/uvw/claudes/pages` takes the
    site down.

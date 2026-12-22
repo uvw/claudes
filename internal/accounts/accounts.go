@@ -95,7 +95,7 @@ func Find(o Options) Found {
 	for _, name := range slices.Sorted(maps.Keys(o.Dirs)) {
 		dir := o.Dirs[name]
 		if !paths.IsDir(dir) {
-			f.Problems = append(f.Problems, fmt.Errorf("accounts.dirs.%s: %s is not a directory, so claudes leaves it out", name, dir))
+			f.Problems = append(f.Problems, fmt.Errorf("accounts.dirs.%s: %s is not a directory, so Claudes leaves it out", name, dir))
 			continue
 		}
 		a := Account{Dir: dir, ConfigFile: filepath.Join(dir, ".claude.json"), ConfigDir: claude.ConfigDir{Path: dir}, From: []string{FromConfig}, configName: name}
@@ -118,7 +118,7 @@ func (f *Found) readCswap(dir, home, userHome string) {
 		return
 	}
 	if err != nil {
-		f.Problems = append(f.Problems, fmt.Errorf("cannot read cswap's accounts, so claudes leaves its profiles out: %w", err))
+		f.Problems = append(f.Problems, fmt.Errorf("cannot read cswap's accounts, so Claudes leaves its profiles out: %w", err))
 		return
 	}
 	f.Sequence, f.Cswap = seq, true
@@ -129,7 +129,7 @@ func (f *Found) readCswap(dir, home, userHome string) {
 	f.add(a)
 	profiles, err := cswap.Profiles(dir, seq)
 	if err != nil {
-		f.Problems = append(f.Problems, fmt.Errorf("cannot list cswap's profiles, so claudes leaves them out: %w", err))
+		f.Problems = append(f.Problems, fmt.Errorf("cannot list cswap's profiles, so Claudes leaves them out: %w", err))
 		return
 	}
 	for _, p := range profiles {
@@ -196,7 +196,7 @@ func (f Found) Resolve(token string) ([]Account, error) {
 			n := found[0].Number
 			out := slices.DeleteFunc(slices.Clone(f.Accounts), func(a Account) bool { return a.Cswap == nil || a.Cswap.Number != n })
 			if len(out) == 0 {
-				return nil, fmt.Errorf("cswap account %s (%s) has no profile claudes reads, and ~/.claude is not logged in as it: see claudes doctor", n, found[0].Email)
+				return nil, fmt.Errorf("cswap account %s (%s) has no profile Claudes reads, and ~/.claude is not logged in as it: see claudes doctor", n, found[0].Email)
 			}
 			return out, nil
 		}

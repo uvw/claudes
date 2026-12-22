@@ -197,7 +197,7 @@ func TestResolveFollowsCswapsOrderAfterConfigNames(t *testing.T) {
 	}
 	for token, want := range map[string]string{
 		"you@work.example": "name one by its number",
-		"4":                "cswap account 4 (lab@example.com) has no profile claudes reads",
+		"4":                "cswap account 4 (lab@example.com) has no profile Claudes reads",
 		"nobody":           `no account "nobody". Accounts: personal, work, side`,
 	} {
 		if _, err := f.Resolve(token); err == nil || !strings.Contains(err.Error(), want) {

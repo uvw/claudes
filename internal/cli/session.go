@@ -6,9 +6,9 @@ func (app *App) sessionCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:     "session",
 		Aliases: []string{"s", "sessions"},
-		Short:   "Find, resume, and move past sessions, from their transcripts",
+		Short:   "Find, resume, move, and clean up sessions, past and running",
 		Long: `Commands for every Claude Code session on this computer, past and running, read
-from the transcripts under ~/.claude/projects. claudes only reads them, except
+from the transcripts under ~/.claude/projects. Claudes only reads them, except
 for session mv, which copies one, session import, which unpacks one session
 export wrote, session gc, which removes them, and session restore, which puts
 back what they moved to the trash.`,
