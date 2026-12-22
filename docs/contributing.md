@@ -256,12 +256,16 @@ npm run preview --prefix site           # serves site/dist
    so a change there can fail the site's build. `site/src/landing/` holds that,
    and the script that draws the sessions' lines.
 3. **The build checks itself.** It fails on a broken link or anchor, in the site
-   or into the repository, and on a character the site's font lacks.
+   or into the repository, on a character the site's font lacks, and on a code
+   block without a language. Use `console` for a session, with `$` and a space
+   before each command, so the Copy button takes the commands and leaves the
+   output.
 4. **The font is built by hand.** `site/src/fonts/` holds Cell Mono, a subset of
    Iosevka Term with redrawn box-drawing characters, and its license.
    `site/hack/fonts.py` says how to add a character and build it again.
 5. **The accent color means one thing:** a session on an old version. Use it for
-   nothing else.
+   nothing else. `site/src/code/` holds the colors of code, and the grammars
+   that mark commands and flags.
 6. **The social preview** is `site/public/assets/social-preview.png`, a
    screenshot of a page only `npm run dev` serves.
    `site/src/social/SocialPreview.astro` says how to take it.

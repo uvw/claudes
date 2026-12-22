@@ -48,7 +48,8 @@ export function siteLink(url: string, fromFile: string): string {
 
 /**
  * Prepares the published docs for the site. Starlight shows the page title, so
- * this drops each file's top heading, and it rewrites links with siteLink.
+ * this drops each file's top heading, and it rewrites links with siteLink. A
+ * code block without a language, which would show uncolored, fails the build.
  * Other Markdown passes through untouched.
  */
 export const docsForSite: MdastPluginEntry = ({ fileURL }) => {
@@ -63,6 +64,11 @@ export const docsForSite: MdastPluginEntry = ({ fileURL }) => {
       if (node.depth !== 1 || titleDropped) return;
       titleDropped = true;
       ctx.removeNode(node);
+    },
+    code(node) {
+      if (node.lang) return;
+      const start = node.value.split("\n", 1)[0];
+      throw new Error(`${file} has a code block without a language, starting "${start}"`);
     },
     link(node, ctx) {
       ctx.setField(node, "url", siteLink(node.url, file));
