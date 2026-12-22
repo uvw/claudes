@@ -1,0 +1,25 @@
+{
+  "name": "claudes-site",
+  "private": true,
+  "description": "The claudes website: the landing page and the user docs, built with Astro Starlight",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "0.5.0",
+    "@astrojs/starlight": "0.43.4",
+    "astro": "7.5.2",
+    "satteri": "0.12.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
+  }
+}

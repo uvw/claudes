@@ -21,7 +21,7 @@ indent_style = tab
 indent_size = 4
 
 # Config and the files Prettier formats at 100 columns.
-[*.{json,yml,yaml,toml,html}]
+[*.{json,yml,yaml,toml,html,astro,css,mjs,ts}]
 max_line_length = 100
 
 # Markdown. Prettier wraps prose at this width (proseWrap in .prettierrc.yaml)

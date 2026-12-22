@@ -1,0 +1,39 @@
+---
+import Head from "../components/Head.astro";
+import Wordmark from "../components/Wordmark.astro";
+import { lineObject } from "../figures/objects.ts";
+import { BASE } from "../pages.ts";
+import "../styles/landing.css";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title="Page not found | claudes" hidden />
+  </head>
+  <body>
+    <main class="missing">
+      <a href={BASE} aria-label="claudes"><Wordmark x={10} y={25} /></a>
+      {/* The search object without its answer. */}
+      <Fragment set:html={lineObject("question", 300, 22, "object")} />
+      <h1 class="big">Nothing answers here</h1>
+      <p>This page isn’t here. The link may be old, or the address may have a typo.</p>
+      <p><a href={BASE}>Go to the home page</a> or <a href={`${BASE}guide/`}>read the docs</a>.</p>
+    </main>
+  </body>
+</html>
+
+<style>
+  .missing {
+    padding: 25px var(--margin) 100px;
+  }
+
+  .missing > :global(.object) {
+    margin: 75px 0 50px;
+  }
+
+  .missing p {
+    max-width: 600px;
+    margin-top: 25px;
+  }
+</style>

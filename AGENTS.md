@@ -72,6 +72,9 @@ adds what an agent needs on top of them.
 | Developer tools, such as the notices file       | `hack/`                                                   |
 | Homebrew, winget, Scoop, and their tokens       | `docs/releasing.md`, "Package managers"                   |
 | The README's demo GIF                           | `docs/demo/`, rendered by `hack/demo.sh`                  |
+| The website, and which docs it publishes        | `docs/contributing.md`, "Website", `site/src/pages.ts`    |
+| The landing page and its lines                  | `site/src/pages/index.astro`, `site/src/landing/`         |
+| The website's line figures                      | `site/src/figures/`                                       |
 
 ## Package layout
 

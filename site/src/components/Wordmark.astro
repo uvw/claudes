@@ -1,0 +1,31 @@
+---
+import { wordmark } from "../figures/wordmark.ts";
+
+interface Props {
+  /** One step of a letter, in pixels: a letter is two steps wide and two or three high. */
+  x: number;
+  y: number;
+  /** Runs the last letter's top stroke on, this many pixels. */
+  tail?: number;
+  class?: string;
+}
+
+const { x, y, tail, class: className } = Astro.props;
+const { width, height, d } = wordmark(x, y, tail);
+---
+
+<svg class:list={["wordmark", className]} width={width} height={height} aria-hidden="true">
+  <path class="straight" d={d}></path>
+</svg>
+
+<style>
+  .wordmark {
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--thin, 1px);
+  }
+</style>

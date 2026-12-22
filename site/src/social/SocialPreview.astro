@@ -1,0 +1,74 @@
+---
+// The picture a link to the site shows, public/assets/social-preview.png. This page exists only in
+// `npm run dev`: open /claudes/social-preview/ in a 1280x640 window, and save a screenshot there.
+import Wordmark from "../components/Wordmark.astro";
+import { sheet } from "../figures/sheet.ts";
+import { paths } from "../figures/svg.ts";
+import "../styles/landing.css";
+
+const card = sheet({
+  count: 16,
+  pinned: [6],
+  y: 600,
+  rise: 240,
+  left: 0,
+  right: 1280,
+  update: 330,
+  restart: 690,
+  batchGap: 14,
+});
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Social preview</title>
+  </head>
+  <body>
+    <svg class="sheet" width="1280" height="640"><Fragment set:html={paths(card)} /></svg>
+    <Wordmark x={35} y={85} tail={1280} class="name" />
+    <p>A pocketknife for your<br />Claude Code sessions.</p>
+  </body>
+</html>
+
+<style is:global>
+  html {
+    background:
+      var(--grain) 0 0 / 192px 192px,
+      var(--paper);
+  }
+
+  body {
+    width: 1280px;
+    height: 640px;
+    overflow: hidden;
+  }
+
+  .sheet {
+    left: 0;
+  }
+
+  .sheet path {
+    stroke-width: 2px;
+  }
+
+  .name {
+    position: absolute;
+    top: 35px;
+    left: 60px;
+    --thin: 3px;
+  }
+
+  p {
+    position: absolute;
+    top: 325px;
+    left: 60px;
+    font-size: 40px;
+    line-height: 50px;
+  }
+
+  astro-dev-toolbar {
+    display: none;
+  }
+</style>

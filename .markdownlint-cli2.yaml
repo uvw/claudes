@@ -15,5 +15,9 @@ ignores:
   - docs/local
   # The Markdown tools' npm packages: vendored.
   - tools/node_modules
+  # The website's npm packages, vendored, and its build output, generated. The
+  # site has no Markdown of its own: it publishes the docs in docs/.
+  - site/node_modules
+  - site/dist
   # Copilot CLI's npm packages, for the release notes: vendored.
   - .github/release-notes/node_modules

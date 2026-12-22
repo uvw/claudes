@@ -1,0 +1,5 @@
+# Local browser screenshots of the site.
+.preview/
+
+# Astro's generated types.
+.astro/

@@ -34,9 +34,10 @@ and approving the release once its archives pass their tests.
       `main`. Every later job builds the commit the tag named here, and publish
       checks that the tag still names it, so moving the tag mid-run fails the
       release.
-   2. **CI:** every job of `ci.yaml` on that commit, with none skipped and no
-      cache read or written. The push to `main` that starts the release skips
-      the slow jobs, so they run once per release.
+   2. **CI:** every job of `ci.yaml` on that commit but the website's, which no
+      archive contains, with none skipped and no cache read or written. The push
+      to `main` that starts the release skips the slow jobs, so they run once
+      per release.
    3. **Build:** goreleaser builds every archive, `checksums.txt`, and one SBOM
       per archive, but publishes nothing.
    4. **Smoke:** all six archives, each on a runner of its own OS and
@@ -406,8 +407,27 @@ moving or recreating the repository.
      --jq '.branch_policies[] | .type + " " + .name'
    ```
 
-7. **Releases:** immutable releases are on
+7. **Pages:** the website is off until you turn it on. Until then,
+   `.github/workflows/pages.yaml` builds it on `main` and prints a notice. To
+   publish it, set the repository variable, run the workflow once, and point
+   Pages at the branch it pushes:
+
+   ```bash
+   gh variable set PAGES_ENABLED --body true -R uvw/claudes
+   gh workflow run pages.yaml -R uvw/claudes
+   gh run watch -R uvw/claudes   # wait for the Deploy job
+   gh api -X POST repos/uvw/claudes/pages \
+     -f 'source[branch]=gh-pages' -f 'source[path]=/'
+   ```
+
+   Each push to `main` that touches the site or the docs then publishes it. The
+   docs there follow `main`, so they can describe a change, and the changelog a
+   version, that is not released yet. `gh variable delete PAGES_ENABLED` stops
+   further updates, and `gh api -X DELETE repos/uvw/claudes/pages` takes the
+   site down.
+
+8. **Releases:** immutable releases are on
    (`gh api -X PUT repos/uvw/claudes/immutable-releases`).
-8. **Security:** private vulnerability reporting, Dependabot alerts and security
+9. **Security:** private vulnerability reporting, Dependabot alerts and security
    updates, secret scanning, and push protection are on. Code scanning's default
    setup stays off, since `security.yaml` runs CodeQL itself.

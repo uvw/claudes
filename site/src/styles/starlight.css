@@ -1,0 +1,291 @@
+/* The docs: Starlight's layout with the site's font, colors, and one-pixel lines. Reading comes
+   first here, so the type is larger and heavier than on the landing page. */
+@import "./tokens.css";
+
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  --sl-font: var(--mono);
+  --sl-font-mono: var(--mono);
+
+  --sl-color-white: var(--ink);
+  --sl-color-gray-1: var(--ink);
+  --sl-color-gray-2: var(--ink);
+  --sl-color-gray-3: var(--dim);
+  --sl-color-gray-4: var(--dim);
+  --sl-color-gray-5: var(--line);
+  --sl-color-gray-6: var(--line);
+  --sl-color-gray-7: var(--paper);
+  --sl-color-black: var(--paper);
+
+  --sl-color-accent-low: var(--line);
+  --sl-color-accent: var(--ink);
+  --sl-color-accent-high: var(--ink);
+  --sl-color-text: var(--ink);
+  --sl-color-text-accent: var(--ink);
+  --sl-color-text-invert: var(--paper);
+  --sl-color-bg: var(--paper);
+  --sl-color-bg-nav: var(--paper);
+  --sl-color-bg-sidebar: var(--paper);
+  --sl-color-bg-inline-code: transparent;
+  --sl-color-bg-accent: var(--ink);
+  --sl-color-hairline-light: var(--line);
+  --sl-color-hairline: var(--line);
+  --sl-color-hairline-shade: var(--line);
+
+  --sl-color-backdrop-overlay: color-mix(in srgb, var(--paper) 75%, transparent);
+
+  --sl-shadow-sm: none;
+  --sl-shadow-md: none;
+  --sl-shadow-lg: none;
+
+  /* Cell Mono is narrow, so it needs a larger size than most fonts. */
+  --sl-text-2xs: 0.9375rem;
+  --sl-text-xs: 1rem;
+  --sl-text-sm: 1.0625rem;
+  --sl-text-base: 1.1875rem;
+  --sl-text-lg: 1.25rem;
+  --sl-text-code: 1.0625rem;
+  --sl-text-code-sm: 1rem;
+  --sl-text-h1: 3.75rem;
+  --sl-text-h2: 2.25rem;
+  --sl-text-h3: 1.625rem;
+  --sl-text-h4: 1.25rem;
+  --sl-line-height: 1.6;
+
+  /* The text gets the room. The side panels keep a fixed width, however wide the window is. */
+  --sl-sidebar-width: 15rem;
+  --sl-content-width: 66rem;
+  --toc-width: 16rem;
+  /* The width "On this page" takes now: none until 88rem, where it stops being a drop-down. */
+  --toc-space: 0rem;
+}
+
+/* The text column is centered between the panels, and the search box starts where it starts. */
+@media (min-width: 50rem) {
+  header.header > .header {
+    --column: calc(100% + 2 * var(--sl-nav-pad-x) - var(--sl-sidebar-width) - var(--toc-space));
+
+    grid-template-columns:
+      calc(
+        var(--sl-sidebar-width) - var(--sl-nav-pad-x) - 1rem +
+          max(var(--sl-content-pad-x), (var(--column) - var(--sl-content-width)) / 2)
+      )
+      1fr auto;
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 72rem) {
+  :root,
+  :root[data-theme] {
+    --sl-content-pad-x: clamp(2rem, 4vw, 5rem);
+  }
+
+  .content-panel .sl-container {
+    margin-inline: auto;
+  }
+
+  .right-sidebar-container,
+  .right-sidebar {
+    width: var(--toc-width);
+  }
+
+  [data-has-sidebar][data-has-toc] .main-pane {
+    width: calc(100% - var(--toc-space));
+  }
+
+  .right-sidebar-panel .sl-container {
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Starlight shows the panel from 72rem, which leaves the text too narrow. Keep the drop-down. */
+@media (min-width: 72rem) and (max-width: 87.99rem) {
+  html[data-has-toc] {
+    --sl-mobile-toc-height: 3rem;
+
+    scroll-padding-top: calc(1.5rem + var(--sl-nav-height) + var(--sl-mobile-toc-height));
+  }
+
+  .right-sidebar-container,
+  .right-sidebar {
+    width: 0;
+    border-inline-start: 0;
+  }
+
+  .right-sidebar-panel {
+    display: none;
+  }
+
+  .right-sidebar .lg\:sl-hidden {
+    display: block;
+  }
+}
+
+@media (min-width: 88rem) {
+  html[data-has-toc][data-theme] {
+    --toc-space: var(--toc-width);
+  }
+}
+
+/* Starlight's styles sit in cascade layers, so any rule here wins. */
+*,
+*::before,
+*::after {
+  border-radius: 0;
+}
+
+.content-panel h1 {
+  font-weight: 100;
+  line-height: 1.15;
+}
+
+.sl-markdown-content {
+  font-size: var(--sl-text-base);
+}
+
+.sl-markdown-content :is(h2, h3) {
+  font-weight: 300;
+}
+
+.sl-markdown-content :is(h4, strong) {
+  font-weight: 700;
+}
+
+.sl-markdown-content h2 {
+  margin-top: 4rem;
+}
+
+.sl-markdown-content a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.sl-markdown-content a:hover {
+  text-decoration-style: dashed;
+}
+
+/* The whole page is set in one mono font, so a tint tells code from words. */
+.sl-markdown-content :not(pre) > code {
+  margin: 0;
+  padding: 0.1em 0.15em;
+  background: color-mix(in srgb, var(--line) 45%, transparent);
+  font-size: 1em;
+}
+
+/* Code blocks keep room for their Copy button after every line, which makes a block scroll though
+   its text fits. Only a block that scrolls anyway needs it, to clear its last words. */
+:root .expressive-code .frame .ec-line .code {
+  padding-inline-end: 1.25rem;
+}
+
+:root .expressive-code .frame pre[data-wide] .ec-line .code {
+  padding-inline-end: 3.5rem;
+}
+
+/* Tables: a line under each row, and none between columns. */
+.sl-markdown-content table {
+  font-size: var(--sl-text-sm);
+  line-height: 1.5;
+}
+
+.sl-markdown-content :is(th, td) {
+  padding: 0.5rem 1.25rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sl-markdown-content th {
+  color: var(--dim);
+  font-weight: 400;
+}
+
+.sl-markdown-content td:first-child code {
+  padding-inline: 0;
+  background: none;
+}
+
+/* On a phone a table scrolls sideways before its last column gets too narrow to read. */
+.sl-markdown-content td:last-child {
+  min-width: 10rem;
+}
+
+/* Wide enough that no table scrolls, so their lines can run the width of the text. */
+@media (min-width: 72rem) {
+  .sl-markdown-content table {
+    display: table;
+    width: 100%;
+  }
+}
+
+.whole {
+  white-space: nowrap;
+}
+
+/* The sidebar: a one-pixel box around the current page. */
+.sidebar-content a {
+  border: 1px solid transparent;
+  font-weight: 400;
+}
+
+.sidebar-content [aria-current="page"],
+.sidebar-content [aria-current="page"]:is(:hover, :focus) {
+  border-color: var(--ink);
+  background: none;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+/* The menu button on a narrow screen, in both themes. */
+[popovertarget="starlight__sidebar"] {
+  background: none;
+  color: var(--ink);
+}
+
+/* A screen reader names the button Search, so a visible "Ctrl K" would not match its name. The
+   shortcut still works. */
+site-search button[data-open-modal] > kbd {
+  display: none !important;
+}
+
+site-search dialog {
+  background: var(--paper);
+  border-color: var(--ink);
+}
+
+/* Line objects, beside the headings of the sections they stand for. */
+.doc-object {
+  display: none;
+}
+
+.doc-object path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1px;
+}
+
+.doc-object path.old {
+  stroke: var(--old);
+}
+
+.doc-object path.heavy {
+  stroke-width: 2px;
+}
+
+@media (min-width: 50rem) {
+  .sl-markdown-content td:first-child code {
+    white-space: nowrap;
+  }
+
+  .doc-object {
+    display: block;
+    float: right;
+    margin: 3.5rem 0 1rem 2rem;
+  }
+}
+
+:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
