@@ -14,6 +14,8 @@ export interface Sheet {
   restart: number;
   pause?: number;
   resume?: number;
+  /** The distance between two restarts, on top of the depth. */
+  step?: number;
   /** The extra distance between two batches of restarts. */
   batchGap: number;
 }
@@ -44,7 +46,7 @@ export function sheet(o: Sheet): Line[] {
       old += o.right;
       continue;
     }
-    const x = o.restart + shift + i * 2 + Math.floor(i / PARALLEL) * o.batchGap + 0.5;
+    const x = o.restart + shift + i * (o.step ?? 2) + Math.floor(i / PARALLEL) * o.batchGap + 0.5;
     const top = y - o.rise;
     const middle = Math.round((y + top) / 2);
     old += `${x}V${middle + BREAK / 2}`;
@@ -58,4 +60,24 @@ export function sheet(o: Sheet): Line[] {
     { d: old, old: true, straight: true },
     { d: current, straight: true },
   ];
+}
+
+/** The hero's sheet for a page this wide. Past 1440 pixels its events spread out with the page. */
+export function heroSheet(width: number): Required<Sheet> {
+  const wide = Math.max(1, width / 1440);
+  const at = (x: number) => Math.round(x * wide);
+  return {
+    count: 28,
+    pinned: [9, 18],
+    y: 825,
+    rise: 325,
+    left: -80,
+    right: 5200,
+    update: at(240),
+    restart: at(560),
+    pause: at(920),
+    resume: at(1100),
+    step: at(2 * wide),
+    batchGap: at(8 * wide),
+  };
 }

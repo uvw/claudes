@@ -1,3 +1,4 @@
+import { heroSheet, sheet } from "../figures/sheet.ts";
 import { type Hole, holeAt, ripples, weightAt } from "../figures/fields.ts";
 import { Pixels, round } from "./pixels.ts";
 
@@ -45,8 +46,29 @@ function sharpen(pixels: Pixels) {
   }
 }
 
+/** Spreads the hero's sheet over a wide window. */
+function spread(width: number) {
+  const hero = heroSheet(width);
+  const figure = one<SVGElement>(".sheet.wide");
+  const lines = sheet(hero);
+  figure.querySelectorAll("path").forEach((path, i) => {
+    path.dataset.d = lines[i]?.d ?? "";
+    path.setAttribute("d", path.dataset.d);
+  });
+  for (const label of figure.querySelectorAll<SVGTextElement>("text")) {
+    const event = label.dataset.event as "update" | "restart" | "pause" | "resume";
+    label.setAttribute("x", String(hero[event]));
+  }
+}
+
 function draw() {
   const width = document.documentElement.clientWidth;
+  spread(width);
+  // Past 1440 pixels the figures grow with the page, up to about a screen's height.
+  const grow = Math.max(1, width / 1440);
+  const cells = (height: number) => `${Math.round((height * Math.min(grow, 1.4)) / 50) * 50}px`;
+  one(".field").style.height = grow > 1 ? cells(850) : "";
+  one(".waves").style.height = grow > 1 ? cells(750) : "";
   const wide = width >= 1400;
   const pixels = new Pixels();
   const snap = pixels.snap.bind(pixels);
@@ -69,7 +91,10 @@ function draw() {
 
   const pitch = wide ? 50 : 10;
   const radius = pitch;
-  const last = Math.min(Math.floor((width - pitch) / 10) * 10 - 4.5, 1385.5);
+  const last = Math.min(
+    Math.floor((width - pitch) / 10) * 10 - 4.5,
+    Math.round(139 * grow) * 10 - 4.5,
+  );
   const column = (i: number) => snap(last - (ORDER.length - 1 - i) * pitch);
 
   const paths: SVGPathElement[] = [];
@@ -87,7 +112,7 @@ function draw() {
   // The reboot: every line stops at the edge of one circle, and carries on below it.
   const field = boxOf(one(".field"));
   const hole: Hole = {
-    x: wide ? 560.5 : width / 2,
+    x: wide ? Math.round(56 * grow) * 10 + 0.5 : width / 2,
     y: field.top + field.height / 2,
     radius: Math.min(field.height * 0.4, width * 0.38),
   };
