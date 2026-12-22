@@ -2,6 +2,8 @@
 
 **A pocketknife for your Claude Code sessions.**
 
+[Website and docs](https://uvw.github.io/claudes/)
+
 You run Claude Code in three terminals and a dozen background sessions. Claude
 Code updates, and every one of them stays on yesterday's version. You reboot,
 and they all die mid-thought. claudes restarts or parks them in one command,
@@ -265,6 +267,7 @@ Setup and diagnostics:
 
 | Document                                                                                     | What it covers                                                                |
 | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| [Website](https://uvw.github.io/claudes/)                                                    | The user docs as pages, with search                                           |
 | [Installing claudes](https://github.com/uvw/claudes/blob/main/docs/install.md)               | Every way to install, shell setup, the agent skill, and uninstalling          |
 | [Using claudes](https://github.com/uvw/claudes/blob/main/docs/guide.md)                      | Naming sessions, flags, safety, past sessions, teams, logs, MCP, and accounts |
 | [Reference](https://github.com/uvw/claudes/blob/main/docs/reference.md)                      | Output, exit codes, troubleshooting, configuration, and files                 |
