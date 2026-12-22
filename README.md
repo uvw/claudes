@@ -67,9 +67,10 @@ Then the session opens there, and picks up where it stopped.
 - **It gets its bearings.** With `--handoff`, your own Claude writes a note
   before the session leaves: the goal, where things stand, and what's next.
   `--resume` hands it over on arrival.
-- **It stays yours.** Claudes writes a file and stops there. It never sends your
-  sessions anywhere. The file holds everything the session saw, secrets
-  included. Encrypt it, copy it, or hand it to a script: the next step is yours.
+- **It stays yours.** Claudes writes a file, tells you where it is and what's in
+  it, and stops there. It never sends your sessions anywhere. The file holds
+  everything the session saw, secrets included. Encrypt it, copy it, or hand it
+  to a script: the next step is yours.
 
 ### Find an old session
 

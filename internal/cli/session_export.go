@@ -45,8 +45,9 @@ plus manifest.json, which records the session's directory, git repository,
 home directory, and OS.
 
 The archive is a plain zip and holds everything the session saw, secrets
-included. Claudes writes it and stops there: how it travels is up to you.
-Uncommitted and unpushed changes, and the project's memory, stay behind.
+included. Claudes writes it, says where it is and what it holds, and stops
+there: how it travels is up to you. Uncommitted and unpushed changes, and the
+project's memory, stay behind.
 
 --output (-o) names the archive, which must end in .zip. It defaults to
 NAME.claudes.zip in the current directory, after the session's name or short id.

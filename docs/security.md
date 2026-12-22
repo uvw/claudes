@@ -44,9 +44,10 @@ it:
 2. **To Claude:** what a session holds goes only to your own Claude, and only
    when you ask: a ping, a resume, a move to another account of yours, or the
    note `session export --handoff` has the session write.
-3. **To a file:** `session export` writes an archive with mode 0600 and stops
-   there. The archive is a plain zip and holds everything the session saw,
-   secrets included. Whether to encrypt it, and how it travels, is your call.
+3. **To a file:** `session export` writes an archive with mode 0600, says where
+   it is and that it holds everything the session saw, secrets included, and
+   stops there. The archive is a plain zip. Whether to encrypt it, and how it
+   travels, is your call.
 
 It reads Claude Code's own files: transcripts, jobs, pins, teams, task lists,
 settings, and MCP configuration. It also reads cswap's list of accounts, when
