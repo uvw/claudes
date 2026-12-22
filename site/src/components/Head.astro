@@ -1,0 +1,44 @@
+---
+import { landingFonts } from "../fonts.ts";
+import FontPreloads from "./FontPreloads.astro";
+import ThemeScript from "./ThemeScript.astro";
+import { BASE, CARD, CARD_ALT, DESCRIPTION, SITE, TITLE } from "../pages.ts";
+
+interface Props {
+  title?: string;
+  /** Keeps the page out of search results, and leaves out its address and its card. */
+  hidden?: boolean;
+}
+
+const { title = TITLE, hidden = false } = Astro.props;
+const canonical = `${SITE}${BASE}`;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+{hidden && <meta name="robots" content="noindex" />}
+{
+  !hidden && (
+    <>
+      <meta name="description" content={DESCRIPTION} />
+      <link rel="canonical" href={canonical} />
+      <link rel="sitemap" href={`${BASE}sitemap-index.xml`} />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:site_name" content="claudes" />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={DESCRIPTION} />
+      <meta property="og:image" content={CARD} />
+      <meta property="og:image:width" content="1280" />
+      <meta property="og:image:height" content="640" />
+      <meta property="og:image:alt" content={CARD_ALT} />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>
+  )
+}
+<link rel="icon" href={`${BASE}assets/icon.svg`} type="image/svg+xml" />
+<link rel="icon" href={`${BASE}assets/favicon-32.png`} type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href={`${BASE}assets/apple-touch-icon.png`} />
+<FontPreloads fonts={landingFonts} />
+<ThemeScript />

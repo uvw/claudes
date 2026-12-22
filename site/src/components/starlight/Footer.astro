@@ -1,0 +1,50 @@
+---
+import Default from "@astrojs/starlight/components/Footer.astro";
+import { fontLicense } from "../../fonts.ts";
+import { REPO } from "../../pages.ts";
+---
+
+<Default />
+<div class="site-footer">
+  <p>Unofficial. Not made by or affiliated with Anthropic.</p>
+  <p>
+    <a href={`${REPO}/issues`}>Report a problem</a>
+    <a href={`${REPO}/blob/main/LICENSE`}>MIT license</a>
+    <a href={fontLicense}>Font license</a>
+  </p>
+</div>
+
+<script>
+  import { start } from "../../scrollers.ts";
+
+  start();
+</script>
+
+<style>
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: 3rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--dim);
+    font-size: var(--sl-text-sm);
+  }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  a:hover {
+    color: var(--ink);
+  }
+</style>

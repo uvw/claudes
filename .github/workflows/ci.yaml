@@ -35,15 +35,17 @@ env:
   GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
 
 jobs:
-  # Decides whether the slow jobs run (hack/changes.sh). They run on any answer
-  # but false. A release always runs them, and asks nothing of its commit, which
-  # can be older than the script.
+  # Decides whether the slow jobs and the website's run (hack/changes.sh). Each
+  # runs on any answer but false. A release asks nothing of its commit, which can
+  # be older than the script: it always runs the slow jobs, and never the
+  # website's, since no archive contains the site.
   changes:
     name: Changed files
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     outputs:
       code: ${{ inputs.revision != '' && 'true' || steps.filter.outputs.code }}
+      site: ${{ inputs.revision != '' && 'false' || steps.filter.outputs.site }}
     steps:
       - if: inputs.revision == ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -244,6 +246,28 @@ jobs:
         if: hashFiles('.github/workflows/hack/changes.sh') != ''
         run: bash .github/workflows/hack/changes.sh test
 
+  # pages.yaml builds the site again on main, to publish it. This job is what
+  # keeps a broken one from merging.
+  site:
+    name: Website
+    needs: changes
+    if: needs.changes.outputs.site != 'false'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: tools/.nvmrc
+          package-manager-cache: false
+      - run: npm ci --prefix site --ignore-scripts
+      - run: npm run check --prefix site
+      # Fails on a broken internal link and on a character the font lacks.
+      - run: npm run build --prefix site
+
   # zizmor and gitleaks fail this workflow on a finding, so a finding blocks
   # the merge. The weekly Security workflow also sends zizmor's findings to
   # code scanning.
@@ -291,12 +315,12 @@ jobs:
         run: gitleaks git --redact .
 
   # The check the main ruleset requires of this workflow. GitHub counts a
-  # skipped job as passing, so this fails on one, except the slow jobs when the
-  # changed files need none of them.
+  # skipped job as passing, so this fails on one, except the slow jobs or the
+  # website's when the changed files don't need them.
   all-green:
     name: CI (all green)
     if: always()
-    needs: [changes, go, smoke, lint, docs, zizmor, gitleaks]
+    needs: [changes, go, smoke, lint, docs, site, zizmor, gitleaks]
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
@@ -304,6 +328,8 @@ jobs:
         env:
           NEEDS: ${{ toJSON(needs) }}
         run: |
-          echo "$NEEDS" | jq -e '(.changes.outputs.code == "false") as $skip
+          echo "$NEEDS" | jq -e '.changes.outputs as $needed
+            | {go: "code", smoke: "code", lint: "code", site: "site"} as $optional
             | to_entries | all(.value.result == "success"
-              or ($skip and .value.result == "skipped" and (.key | IN("go", "smoke", "lint"))))'
+              or (.value.result == "skipped" and $optional[.key] != null
+                and $needed[$optional[.key]] == "false"))'

@@ -5,3 +5,7 @@ go.sum
 # Agent worktrees and local-only docs
 .claude/worktrees
 docs/local
+
+# The website's lockfile, which npm writes, and Astro's generated types
+site/package-lock.json
+site/.astro

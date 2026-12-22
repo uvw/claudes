@@ -1,0 +1,118 @@
+name: Pages
+
+# Builds the website from site/ and the docs it publishes, and pushes the result
+# to the gh-pages branch, which GitHub Pages serves, once the repository variable
+# PAGES_ENABLED is true (docs/releasing.md, "Repository settings"). Nobody edits
+# gh-pages by hand: each run replaces its whole tree. ci.yaml's Website job
+# builds the site for pull requests.
+on:
+  push:
+    branches: [main]
+    # site/src/pages.ts lists the docs the site publishes. The rest of docs/ is
+    # here because their links into it are checked.
+    paths:
+      - "site/**"
+      - "docs/**"
+      - "README.md"
+      - "tools/.nvmrc"
+      - ".github/workflows/pages.yaml"
+  workflow_dispatch:
+
+permissions: {}
+
+# One run at a time, and a running one finishes rather than being cut off. A run
+# by hand on another branch builds without deploying, so it gets its own group.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the website
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # No npm cache: the deploy job pushes what this job builds.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: tools/.nvmrc
+          package-manager-cache: false
+      - run: npm ci --prefix site --ignore-scripts
+      - run: npm run check --prefix site
+      # Fails on a broken internal link and on a character the font lacks.
+      - run: npm run build --prefix site
+      - if: github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: site/dist
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  # A job of its own, so nothing gets a token that can write until the site is
+  # meant to go public.
+  not-enabled:
+    name: Deploy (not enabled)
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.PAGES_ENABLED != 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - run: echo "::notice::The website was built but not published. Set the repository variable PAGES_ENABLED to true to publish it (docs/releasing.md)."
+
+  # Only this job can write, and it runs no project code: it commits the built
+  # files to gh-pages and pushes.
+  deploy:
+    name: Deploy
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # to push gh-pages
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: ${{ runner.temp }}/site
+      - name: Push to gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE: ${{ runner.temp }}/site
+          REMOTE: https://github.com/${{ github.repository }}.git
+        run: |
+          set -euo pipefail
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git init -q --initial-branch=gh-pages pages
+          cd pages
+          git config http.https://github.com/.extraheader "$auth"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "$REMOTE"
+          # Commit on top of the branch when it exists. The index starts empty, so
+          # the commit holds exactly the new build and drops files the site no
+          # longer has.
+          if git ls-remote --exit-code --heads origin gh-pages > /dev/null; then
+            git fetch -q --depth=1 origin gh-pages
+            git reset -q --soft FETCH_HEAD
+          fi
+          cp -R "$SITE"/. .
+          # Pages would run Jekyll otherwise, which drops Astro's _astro directory.
+          touch .nojekyll
+          git add -A
+          # Pagefind's index, entry file, and metadata differ between builds of
+          # the same pages. Its fragments hold each page's text, so the search
+          # changes only when they or the pages do.
+          if git diff --cached --quiet -- . ':!pagefind/index/' ':!pagefind/pagefind-entry.json' ':!pagefind/*.pf_meta'; then
+            echo "The site hasn't changed."
+            exit 0
+          fi
+          git commit -q -m "Publish the site from ${GITHUB_SHA}"
+          git push -q origin HEAD:gh-pages

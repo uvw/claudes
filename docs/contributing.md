@@ -91,6 +91,10 @@ Update a doc in the same change as the code it describes.
    repository. Update it in the same change as any command, flag, or safety rule
    it describes.
 
+The [website](#website) publishes the user docs and the README's "Commands"
+section, and its landing page shows the README's example output and install
+commands. Edit them here, never in `site/`.
+
 The README opens with `docs/demo/demo.gif`. When a command it shows changes its
 output, run `hack/demo.sh`, which needs Docker, to render it again from
 `docs/demo/demo.tape`. It runs against the made-up sessions and transcripts
@@ -132,6 +136,8 @@ tools/node_modules/.bin/prettier --check .
 tools/node_modules/.bin/markdownlint-cli2
 bash .github/workflows/hack/release-notes.sh test
 bash .github/workflows/hack/changes.sh test
+npm run check --prefix site
+npm run build --prefix site
 ```
 
 Both `go mod tidy -diff` commands and `gofmt -l` must print nothing. The quotes
@@ -154,7 +160,9 @@ checked each week:
    them. The `overrides` entry there pins katex, which markdownlint-cli2 pulls
    in, to a release with a security fix. Remove it once markdownlint-cli2 pulls
    in a fixed katex on its own.
-3. goreleaser, golangci-lint, syft, zizmor, gitleaks, and komac stay pinned in
+3. The website's packages are in `site/package.json`, pinned the same way.
+   Dependabot updates them.
+4. goreleaser, golangci-lint, syft, zizmor, gitleaks, and komac stay pinned in
    the workflows, each written once per workflow. The weekly Tool pins workflow
    (`.github/workflows/tool-pins.yaml`) keeps an issue labeled `tool-pins` open
    while any of them is behind its latest release, and opens one when the check
@@ -212,13 +220,66 @@ touches can affect them, as in a change to these docs. The list of such files is
 at the top of `.github/workflows/hack/changes.sh`, and any file not on it runs
 every job. When you make a test, a build, or a check read another file, make
 sure the list doesn't match it; `changes.sh test` checks the script, and CI runs
-it. A release, and the release pull request, run every job.
+it.
+
+CI builds the website only when a change touches `site/`, `docs/`, the README,
+the Node version, or CI itself. The same script holds that list.
+
+The release pull request runs every job. A release runs every job but the
+website's, since no archive contains the site.
 
 The weekly Security workflow (`.github/workflows/security.yaml`) runs CodeQL,
 and runs zizmor and govulncheck again for what arrives between pushes. The
 weekly Fuzz workflow fuzzes the targets [Tests](#tests) lists. Workflow steps
 longer than a few lines live in `.github/workflows/hack/`, so they run the same
 way locally.
+
+## Website
+
+`site/` is the website, <https://uvw.github.io/claudes/>, an Astro Starlight
+project:
+
+```sh
+npm ci --prefix site --ignore-scripts   # once, and after the lockfile changes
+npm run dev --prefix site               # http://localhost:4321/claudes/
+npm run check --prefix site             # type checks
+npm run build --prefix site             # builds into site/dist
+npm run preview --prefix site           # serves site/dist
+```
+
+1. **The docs in `docs/` are the only source.** `site/src/pages.ts` lists the
+   ones the site publishes, with each page's address, title, and description.
+   The build renders them, drops their top heading, and rewrites their links: to
+   another page for a published doc, and to GitHub for any other file.
+2. **The landing page reads the README.** It takes its terminal output from the
+   README's `console` blocks and checks its install commands against the README,
+   so a change there can fail the site's build. `site/src/landing/` holds that,
+   and the script that draws the sessions' lines.
+3. **The build checks itself.** It fails on a broken link or anchor, in the site
+   or into the repository, and on a character the site's font lacks.
+4. **The font is built by hand.** `site/src/fonts/` holds Cell Mono, a subset of
+   Iosevka Term with redrawn box-drawing characters, and its license.
+   `site/hack/fonts.py` says how to add a character and build it again.
+5. **The accent color means one thing:** a session on an old version. Use it for
+   nothing else.
+6. **The social preview** is `site/public/assets/social-preview.png`, a
+   screenshot of a page only `npm run dev` serves.
+   `site/src/social/SocialPreview.astro` says how to take it.
+7. `site/go.mod` makes the site a Go module of its own, with no code. It keeps
+   npm packages out of `./...`, and the site out of what `go install` downloads.
+
+CI's Website job builds the site on a pull request that touches it or the docs,
+and "CI (all green)" needs it, so a site that does not build cannot merge. On
+`main`, `.github/workflows/pages.yaml` builds it again and publishes it
+([releasing.md](releasing.md#repository-settings)).
+
+`site/package.json` overrides `css-what`, because `svgo`, which Astro pulls in,
+asks for a version with security advisories. Drop the override once
+`npm view svgo dependencies` and `npm view css-select dependencies` ask for
+css-what 8 or later.
+
+A pull request that changes only the site is `docs(site)` or `ci(site)`. `feat`
+or `fix` in its title would release a new claudes with nothing new in it.
 
 ## Tests
 
@@ -318,7 +379,7 @@ in lowercase imperative and no closing period, for example
 `test`, `refactor`, `ci`, and `chore`. `feat` and `fix` decide the next version
 and appear in the changelog. The scope names the area: the package's name for
 code under `internal/`, such as `cli` or `transcripts`; `e2e` for `test/e2e`;
-`skill` for `skills/claudes`; `hack` for the developer tools; `deps` for
-Dependabot's updates; and `release` or `docs`. Leave the scope out only when a
-commit spans several areas. Keep the body to one or two sentences about what
-changed and why.
+`skill` for `skills/claudes`; `site` for the website; `hack` for the developer
+tools; `deps` for Dependabot's updates; and `release` or `docs`. Leave the scope
+out only when a commit spans several areas. Keep the body to one or two
+sentences about what changed and why.

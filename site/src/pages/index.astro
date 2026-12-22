@@ -1,0 +1,264 @@
+---
+import Command from "../components/Command.astro";
+import Head from "../components/Head.astro";
+import Wordmark from "../components/Wordmark.astro";
+import { type Hole, holeAt, ripples, weightAt } from "../figures/fields.ts";
+import { lineObject } from "../figures/objects.ts";
+import { sheet } from "../figures/sheet.ts";
+import { paths, range, round } from "../figures/svg.ts";
+import { fontLicense } from "../fonts.ts";
+import { more, ways } from "../landing/content.ts";
+import {
+  listHtml,
+  matchColumn,
+  restartHtml,
+  searchHtml,
+  versionColumn,
+} from "../landing/terminal.ts";
+import { BASE, REPO } from "../pages.ts";
+import "../styles/landing.css";
+
+const wideSheet = sheet({
+  count: 28,
+  pinned: [9, 18],
+  y: 825,
+  rise: 325,
+  left: -80,
+  right: 5200,
+  update: 240,
+  restart: 560,
+  pause: 920,
+  resume: 1100,
+  batchGap: 8,
+});
+const narrowSheet = sheet({
+  count: 16,
+  pinned: [6],
+  y: 387,
+  rise: 200,
+  left: -100,
+  right: 1200,
+  update: 50,
+  restart: 110,
+  batchGap: 4,
+});
+
+// The two large figures without JavaScript. draw.ts replaces them with ones the lines run through.
+const still = (hole: Hole, height: number, left: number, right: number) =>
+  range((right - left) / 10)
+    .map((i) => left + i * 10 + 5.5)
+    .map((x) => {
+      const gap = round(holeAt(hole, x));
+      const width = weightAt(hole, x);
+      return `<path stroke-width="${width}" d="M${x} 0V${hole.y - gap}M${x} ${hole.y + gap}V${height}"/>`;
+    })
+    .join("");
+const wideField = still({ x: 560.5, y: 425, radius: 340 }, 850, 0, 4000);
+const narrowField = still({ x: 0, y: 250, radius: 145 }, 500, -520, 520);
+const wideWaves = `<path d="${ripples({ x: 80, y: 375.5, half: 375, reach: 1025, gap: 10 }, round)}"/><path class="heavy" d="M80 375.5H1180"/>`;
+const narrowWaves = `<path d="${ripples({ x: 20, y: 175.5, half: 175, reach: 290, gap: 7 }, round)}"/><path class="heavy" d="M20 175.5H330"/>`;
+
+const story =
+  "Example sessions drawn as lines, with time running to the right. Claude Code updates, and the lines turn to the old version. claudes restart breaks each one, four at a time, and joins it again on the new version. A pinned session never bends.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <svg class="run" aria-hidden="true"></svg>
+    {
+      [
+        ["top left", "M0 10.5H7M10.5 0V7"],
+        ["top right", "M8 10.5H15M4.5 0V7"],
+        ["bottom left", "M0 4.5H7M10.5 8V15"],
+        ["bottom right", "M8 4.5H15M4.5 8V15"],
+      ].map(([corner, d]) => (
+        <svg class={`trim ${corner}`} width="15" height="15" aria-hidden="true">
+          <path class="straight" d={d} />
+        </svg>
+      ))
+    }
+    <header>
+      <a class="mark" href={BASE} aria-label="claudes">
+        <Wordmark x={20} y={50} tail={5200} class="wide" />
+        <Wordmark x={10} y={25} tail={2000} class="narrow" />
+      </a>
+      <nav aria-label="Main">
+        <a href="#install">Install</a>
+        <a href={`${BASE}guide/`}>Docs</a>
+        <a href={REPO}>GitHub</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="hero">
+        <div class="say">
+          <h1 class="big">A pocketknife for your Claude Code sessions.</h1>
+          <p>
+            Claude Code updates, and every session stays on the old version. You reboot, and they
+            all die. claudes restarts or parks them in one command, and finds or cleans up the old
+            ones.
+          </p>
+          <p>
+            <a href="#install">Install claudes</a>
+            <span class="dim" aria-hidden="true">{"--->"}</span>
+          </p>
+        </div>
+        <svg
+          class="sheet wide"
+          role="img"
+          aria-label={`${story} claudes pause leaves a gap, and claudes resume carries on after it.`}
+        >
+          <Fragment set:html={paths(wideSheet)} />
+          <text x="240" y="858">2.1.325 is out</text>
+          <text x="560" y="858">claudes restart --outdated --ping</text>
+          <text x="920" y="533">claudes pause</text>
+          <text x="1100" y="533">claudes resume --ping</text>
+          <text x="1100" y="723">pinned, so left alone</text>
+        </svg>
+        <svg class="sheet narrow" role="img" aria-label={story}>
+          <Fragment set:html={paths(narrowSheet)} />
+          <text x="50" y="420">update</text>
+          <text x="150" y="420">claudes restart</text>
+        </svg>
+      </div>
+
+      <section>
+        <h2 class="big">Claude Code just updated</h2>
+        <p>
+          Your sessions still run the old version, and <code>claudes ls</code> marks them
+          <span class="old">(old)</span>. Restart those, and ping the ones that were busy.
+        </p>
+        <pre
+          class="output list"
+          tabindex="0"
+          role="region"
+          aria-label="Output of claudes ls"
+          data-start={versionColumn * 10}
+          set:html={listHtml}
+        />
+        <pre
+          class="output"
+          tabindex="0"
+          role="region"
+          aria-label="Output of claudes restart"
+          set:html={restartHtml}
+        />
+        <p>
+          <code>api-refactor</code> was mid-turn with three subagents at work. claudes stopped it,
+          resumed it on the new version, and told it to pick up where it left off.
+        </p>
+        <p>
+          The pinned <code>release-notes</code> stayed put, and <code>flaky-tests</code>, already
+          current, kept working. Add <code>--dry-run</code> to see the plan first.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="big">Rebooting</h2>
+        <p>
+          A reboot kills every session. Park them first, and bring them back after.
+          <code>pause</code> skips pinned sessions unless you add <code>--pinned</code>.
+        </p>
+        <p class="step"><code>claudes pause --pinned</code></p>
+      </section>
+      <div class="field">
+        <svg class="still wide" aria-hidden="true"><Fragment set:html={wideField} /></svg>
+        <svg class="still narrow" aria-hidden="true">
+          <svg x="50%" overflow="visible"><Fragment set:html={narrowField} /></svg>
+        </svg>
+        <span class="dim"># reboot</span>
+      </div>
+      <section class="resume">
+        <p><code>claudes resume --ping</code></p>
+      </section>
+
+      <section>
+        <h2 class="big">Finding an old session</h2>
+        <p>
+          “Which session fixed that lock race on Monday?” Search every session, running or long
+          finished, by what was said in it.
+        </p>
+        <pre
+          class="output"
+          style={`--hang: ${matchColumn}ch`}
+          tabindex="0"
+          role="region"
+          aria-label="Output of claudes session search"
+          set:html={searchHtml}
+        />
+      </section>
+      <div class="waves">
+        <svg class="still wide" aria-hidden="true"><Fragment set:html={wideWaves} /></svg>
+        <svg class="still narrow" aria-hidden="true"><Fragment set:html={narrowWaves} /></svg>
+      </div>
+
+      <section>
+        <h2 class="big">What else it does</h2>
+        <ul class="more">
+          {
+            more.map(({ object, command, text }) => (
+              <li>
+                <Fragment set:html={lineObject(object, 480, 32, "object")} />
+                <h3>
+                  <code>{command}</code>
+                </h3>
+                <p set:html={text} />
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="install">
+        <h2 class="big">Install</h2>
+        <p>claudes needs Claude Code with <code>claude agents</code> on <code>PATH</code>.</p>
+        <dl>
+          {
+            ways.map(({ name, commands }) => (
+              <>
+                <dt>{name}</dt>
+                <dd>
+                  {commands.map((command) => (
+                    <Command command={command} />
+                  ))}
+                </dd>
+              </>
+            ))
+          }
+        </dl>
+        <p>
+          Then run <code>claudes doctor</code>. It says whether claudes works with your Claude
+          Code. <a href={`${BASE}install/`}>Installing claudes</a> covers the other ways, shell
+          setup, and the agent skill.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <p><span data-to="found"><a href={REPO}>GitHub</a></span></p>
+      <p><span data-to="docs"><a href={`${BASE}guide/`}>Docs</a></span></p>
+      <p>
+        <span data-to="api-refactor"><a href={`${REPO}/blob/main/LICENSE`}>MIT license</a></span>
+      </p>
+      <p>
+        <span data-to="flaky-tests"
+          >Set in <a href="https://github.com/be5invis/Iosevka">Iosevka</a>, <a
+            href={fontLicense}>SIL Open Font License</a
+          ></span
+        >
+      </p>
+      <p><span data-to="release-notes">Unofficial. Not made by or affiliated with Anthropic.</span></p>
+    </footer>
+    <p class="unseen" role="status"></p>
+    <script>
+      import { start as copy } from "../landing/copy.ts";
+      import { start as draw } from "../landing/draw.ts";
+
+      copy();
+      draw();
+    </script>
+  </body>
+</html>

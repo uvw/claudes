@@ -1,0 +1,70 @@
+/* The fonts and colors every page uses. Starlight sets data-theme from its theme picker, and
+   without it the system's mode applies. site/hack/fonts.py builds the fonts. */
+@font-face {
+  font-family: "Cell Mono";
+  font-weight: 100;
+  font-display: swap;
+  src: url("../fonts/cell-mono-100.woff") format("woff");
+}
+@font-face {
+  font-family: "Cell Mono";
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/cell-mono-300.woff") format("woff");
+}
+@font-face {
+  font-family: "Cell Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/cell-mono-400.woff") format("woff");
+}
+@font-face {
+  font-family: "Cell Mono";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/cell-mono-700.woff") format("woff");
+}
+
+/* Stands in while Cell Mono loads. These fonts' characters are 0.6em wide and Cell Mono's 0.5em, so
+   scaled to fit, the text doesn't move when Cell Mono arrives. */
+@font-face {
+  font-family: "Cell Mono fallback";
+  size-adjust: 83.2%;
+  src:
+    local("Menlo"), local("Courier New"), local("DejaVu Sans Mono"), local("Liberation Mono"),
+    local("Roboto Mono"), local("Droid Sans Mono");
+}
+
+:root {
+  --paper: #eceeed;
+  --ink: #15181a;
+  --dim: #575e61;
+  --line: #c3c8c7;
+  /* The only accent. It always means a session on an old version. */
+  --old: #7d5a10;
+  --mono: "Cell Mono", "Cell Mono fallback", ui-monospace, monospace;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1112;
+    --ink: #d8dcdb;
+    --dim: #8d9496;
+    --line: #34393b;
+    --old: #c39a45;
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #0f1112;
+  --ink: #d8dcdb;
+  --dim: #8d9496;
+  --line: #34393b;
+  --old: #c39a45;
+
+  color-scheme: dark;
+}

@@ -55,6 +55,23 @@ updates:
       npm-tools:
         patterns: ["*"]
 
+  # The website, which never reaches the shipped binary.
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci(deps)
+    ignore:
+      # @astrojs/check supports TypeScript up to 6. Drop this once it takes 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+    groups:
+      site:
+        patterns: ["*"]
+
   # Copilot CLI, which writes the release notes (docs/releasing.md).
   - package-ecosystem: npm
     directory: /.github/release-notes

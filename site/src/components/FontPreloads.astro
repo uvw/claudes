@@ -1,0 +1,9 @@
+---
+interface Props {
+  fonts: string[];
+}
+
+const { fonts } = Astro.props;
+---
+
+{fonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff" crossorigin />)}

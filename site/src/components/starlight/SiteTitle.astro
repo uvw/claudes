@@ -1,0 +1,13 @@
+---
+import Wordmark from "../Wordmark.astro";
+import { BASE } from "../../pages.ts";
+---
+
+<a href={BASE} aria-label="claudes, home page"><Wordmark x={6} y={11} /></a>
+
+<style>
+  a {
+    display: flex;
+    color: var(--ink);
+  }
+</style>
