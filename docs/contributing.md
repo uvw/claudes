@@ -257,8 +257,9 @@ npm run preview --prefix site           # serves site/dist
    and the script that draws the sessions' lines.
 3. **The build checks itself.** It fails on a broken link or anchor, in the site
    or into the repository, on a character the site's font lacks, and on a code
-   block without a language. Use `console` for a session, with `$ ` before each
-   command, so the Copy button takes the commands and leaves the output.
+   block without a language. Use `console` for a session, with `$` and a space
+   before each command, so the Copy button takes the commands and leaves the
+   output.
 4. **The font is built by hand.** `site/src/fonts/` holds Cell Mono, a subset of
    Iosevka Term with redrawn box-drawing characters, and its license.
    `site/hack/fonts.py` says how to add a character and build it again.
