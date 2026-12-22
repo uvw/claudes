@@ -51,12 +51,11 @@
    `cli` needs it, such as the signals in `app_signals.go`.
 5. Code that differs by platform goes in `_unix.go` and `_windows.go` files with
    build tags, never in runtime checks.
-6. Keep to the README's [goals and non-goals](../README.md#goals-and-non-goals)
-   and
-   [decision 29](decisions.md#29-claudes-is-a-tool-for-claude-code-and-nothing-else):
+6. Keep to the README's [goals and non-goals](../README.md#goals-and-non-goals):
    Claudes closes gaps in Claude Code, a few small jobs done right. It never
    carries a session across the user's trust boundary, does not orchestrate
-   agents, and supports no other coding agent.
+   agents, and supports no other coding agent. Decision 29 in
+   [decisions.md](decisions.md) says why.
 7. Unknown commands pass through to `claude agents`. A new Claudes command name
    or alias hides a `claude agents` argument of the same name, so check
    `claude agents --help` before adding one.
@@ -118,7 +117,7 @@ say "folder".
 
 "Claudes" is a name, so write it with a capital letter in docs, help, and
 messages. Write it in lowercase only as code: the command, a file, a URL, or the
-`claudes: ` that starts an error. "Claude" is the model, and "Claude Code" the
+`claudes:` that starts an error. "Claude" is the model, and "Claude Code" the
 tool Claudes works with.
 
 Tell the reader what a job costs and where its data goes, when either is a fair
