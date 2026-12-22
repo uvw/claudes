@@ -53,7 +53,7 @@ export const travels = [
   },
   {
     lead: "It remembers.",
-    text: "The conversation, the subagents’ work, and the file history come along, so <code>/rewind</code> still works. Commit your changes first: those travel with git.",
+    text: "The conversation, the subagents’ work, and the file history come along, so <code>/rewind</code> still works. Commit and push your changes first: those travel with git.",
   },
   {
     lead: "It gets its bearings.",
