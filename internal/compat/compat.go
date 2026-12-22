@@ -32,9 +32,9 @@ func (r Range) CheckVersion(installed string) string {
 	case installed == "":
 		return ""
 	case version.Less(installed, r.Min):
-		return fmt.Sprintf("Claude Code %s is older than claudes was tested with (%s)", installed, r)
+		return fmt.Sprintf("Claude Code %s is older than Claudes was tested with (%s)", installed, r)
 	case version.Compare(version.Minor(installed), version.Minor(r.Max)) > 0:
-		return fmt.Sprintf("Claude Code %s is newer than claudes was tested with (%s)", installed, r)
+		return fmt.Sprintf("Claude Code %s is newer than Claudes was tested with (%s)", installed, r)
 	}
 	return ""
 }
@@ -58,7 +58,7 @@ func CheckSessions(sessions []claude.Session) []string {
 			problems = append(problems, fmt.Sprintf("%s has kind %q, not one of %s", who, s.Kind, listOf(kinds)))
 		}
 		if s.Running() && s.Status == "" {
-			problems = append(problems, fmt.Sprintf("%s is running but has no status, so claudes cannot tell whether it is mid-turn", who))
+			problems = append(problems, fmt.Sprintf("%s is running but has no status, so Claudes cannot tell whether it is mid-turn", who))
 		} else if !slices.Contains(statuses, s.Status) {
 			problems = append(problems, fmt.Sprintf("%s has status %q, not one of %s", who, s.Status, listOf(statuses)))
 		}

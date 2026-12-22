@@ -21,8 +21,8 @@ func (app *App) pauseCommand() *cobra.Command {
 		Short:   "Stop running sessions and remember them for claudes resume",
 		Long: `Stop running sessions and remember them in the park file, so claudes resume can
 bring them back, after a reboot if need be. With targets, pauses exactly those.
-Without, pauses every running background session except pinned ones; --pinned
-takes those too.`,
+Without, pauses every running background session except pinned ones, which
+--pinned takes too, and those that lead an agent team at work.`,
 		ValidArgsFunction: app.completeSessions(runningSession, false),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			return app.pause(cmd.Context(), args, &f)

@@ -106,7 +106,7 @@
     $userPath = @([Environment]::GetEnvironmentVariable('Path', 'User') -split ';' | Where-Object { $_ })
     if ($userPath -notcontains $Dir) {
         [Environment]::SetEnvironmentVariable('Path', (($userPath + $Dir) -join ';'), 'User')
-        Write-Host "Added $Dir to your PATH. Open a new terminal to use claudes."
+        Write-Host "Added $Dir to your PATH. Open a new terminal to use Claudes."
     }
     if (-not (($env:Path -split ';') -contains $Dir)) { $env:Path = "$env:Path;$Dir" }
 

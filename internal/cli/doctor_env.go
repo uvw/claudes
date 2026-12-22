@@ -34,8 +34,8 @@ func (app *App) doctorEnvCommand() *cobra.Command {
 	var out render.Format
 	cmd := &cobra.Command{
 		Use:   "env",
-		Short: "Print versions, claudes' files, and the variables that move them",
-		Long: `Print claudes' and claude's versions, where claudes finds its own files and
+		Short: "Print versions, Claudes' files, and the variables that move them",
+		Long: `Print Claudes' and claude's versions, where Claudes finds its own files and
 Claude Code's, and the environment variables that change either. Paste it into
 a bug report.`,
 		Args: cobra.NoArgs,

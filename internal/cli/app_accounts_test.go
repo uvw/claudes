@@ -143,7 +143,7 @@ func TestTheCompatGateCoversEachAccountsJobsDirectory(t *testing.T) {
 	writeFile(t, filepath.Join(acct.Jobs.Dir, "pins.json"), `["not a job id"]`)
 	h.err.Reset()
 	h.exits(t, exitRefused, "restart")
-	assertContains(t, h.err.String(), "pins.json of account work holds something claudes does not recognize")
+	assertContains(t, h.err.String(), "pins.json of account work holds something Claudes does not recognize")
 }
 
 func TestStopPingAndGcReachTheSessionsAccount(t *testing.T) {

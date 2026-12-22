@@ -37,16 +37,16 @@ func (app *App) doctorCommand() *cobra.Command {
 	var out render.Format
 	cmd := &cobra.Command{
 		Use:   "doctor",
-		Short: "Check that Claude Code still looks the way claudes expects",
-		Long: `Check claude's version against the range claudes was tested with, its command
-line for the commands and flags claudes calls, claude agents --json and
-pins.json for values claudes does not recognize, and claudes' own files.
+		Short: "Check that Claude Code still looks the way Claudes expects",
+		Long: `Check claude's version against the range Claudes was tested with, its command
+line for the commands Claudes calls and most flags, claude agents --json and
+pins.json for values Claudes does not recognize, and Claudes' own files.
 Exits 1 when a check fails.
 
-With more than one account, it lists each and where claudes found it, and
+With more than one account, it lists each and where Claudes found it, and
 checks each one's sessions, pins, and teams. When cswap is on PATH, it runs
-cswap list --json to check that its accounts match what claudes read from its
-files, and warns about a profile claudes skips that still runs background
+cswap list --json to check that its accounts match what Claudes read from its
+files, and warns about a profile Claudes skips that still runs background
 sessions.`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
@@ -174,7 +174,7 @@ func (app *App) checkCswap(ctx context.Context) (c check, ok bool) {
 			break
 		}
 		for _, d := range cswap.Differences(app.Found.Sequence, active, listed) {
-			warnings = append(warnings, d+": claudes reads sequence.json, so it may miss an account until cswap writes it")
+			warnings = append(warnings, d+": Claudes reads sequence.json, so it may miss an account until cswap writes it")
 		}
 	}
 	for _, p := range app.Found.Skipped {
@@ -183,7 +183,7 @@ func (app *App) checkCswap(ctx context.Context) (c check, ok bool) {
 		}
 		sessions, err := app.Agents.Sessions(ctx, claude.ConfigDir{Path: p.Dir}, false)
 		if err != nil {
-			warnings = append(warnings, fmt.Sprintf("claudes skips %s, since %s, and cannot tell whether it runs background sessions: %v", p.Dir, p.Skipped, err))
+			warnings = append(warnings, fmt.Sprintf("Claudes skips %s, since %s, and cannot tell whether it runs background sessions: %v", p.Dir, p.Skipped, err))
 			continue
 		}
 		running := 0
@@ -193,7 +193,7 @@ func (app *App) checkCswap(ctx context.Context) (c check, ok bool) {
 			}
 		}
 		if running > 0 {
-			warnings = append(warnings, fmt.Sprintf("claudes skips %s, since %s, but it runs %d background session(s). "+
+			warnings = append(warnings, fmt.Sprintf("Claudes skips %s, since %s, but it runs %d background session(s). "+
 				"To manage them, add it to config.yaml under accounts.dirs, such as: %s: %s",
 				p.Dir, p.Skipped, running, profileAccountName(p.Dir), p.Dir))
 		}
@@ -260,7 +260,7 @@ func (app *App) checkCommandLine(ctx context.Context) check {
 	if missing := compat.CheckHelp(root, agents); len(missing) > 0 {
 		return check{name, resultFail, "missing from claude's help: " + strings.Join(missing, ", ")}
 	}
-	return check{name, resultOK, "every command and flag claudes calls is there"}
+	return check{name, resultOK, "every command and flag Claudes looks for is there"}
 }
 
 func (app *App) checkSessions(ctx context.Context, a *account) check {
@@ -314,11 +314,11 @@ func (app *App) checkPinsLock(a *account) check {
 		return check{name, resultWarn, fmt.Sprintf("cannot read %s, so cannot tell how Claude Code writes pins.json: %v", a.MCP.ConfigFile, err)}
 	case on:
 		return check{name, resultWarn, compat.PinsFlag + " is on, so Claude Code may write pins.json without pins.json.lock: " +
-			"pinning from agent view and from claudes at the same moment could lose one of the pins"}
+			"pinning from agent view and from Claudes at the same moment could lose one of the pins"}
 	case found:
-		return check{name, resultOK, "Claude Code takes pins.json.lock, as claudes does (" + compat.PinsFlag + " is off)"}
+		return check{name, resultOK, "Claude Code takes pins.json.lock, as Claudes does (" + compat.PinsFlag + " is off)"}
 	}
-	return check{name, resultOK, "Claude Code takes pins.json.lock, as claudes does (" + compat.PinsFlag + " is not set)"}
+	return check{name, resultOK, "Claude Code takes pins.json.lock, as Claudes does (" + compat.PinsFlag + " is not set)"}
 }
 
 func (app *App) checkTranscripts() check {
@@ -328,7 +328,7 @@ func (app *App) checkTranscripts() check {
 	case err != nil:
 		return check{name, resultFail, err.Error()}
 	case !transcripts.FolderNamesMatch(list):
-		return check{name, resultFail, "recent sessions live in project directories claudes would not name that way, so claudes session mv would copy to the wrong one"}
+		return check{name, resultFail, "recent sessions live in project directories Claudes would not name that way, so claudes session mv would copy to the wrong one"}
 	}
 	where := app.Transcripts.Dir
 	if n := len(app.Transcripts.Projects); n > 0 {

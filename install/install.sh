@@ -23,7 +23,7 @@ die() {
 usage() {
   say "Usage: install.sh [--version vX.Y.Z] [--dir DIR]"
   say ""
-  say "Installs claudes into DIR, ~/.local/bin by default, from the latest"
+  say "Installs Claudes into DIR, ~/.local/bin by default, from the latest"
   say "release or the one --version names. Run it again to upgrade."
 }
 

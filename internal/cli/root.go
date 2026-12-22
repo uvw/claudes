@@ -167,15 +167,17 @@ func (app *App) rootCommand() *cobra.Command {
 	color := &choiceFlag{value: "auto", of: render.ColorModes}
 	root := &cobra.Command{
 		Use:   "claudes",
-		Short: "A wrapper around claude agents",
-		Long: `claudes lists, pins, restarts, pauses, and resumes Claude Code sessions.
+		Short: "A pocketknife for your Claude Code sessions",
+		Long: `Claudes closes gaps in Claude Code: it takes sessions to another computer, finds
+old ones, keeps running ones up to date, and cleans up after them. It goes
+online only for claudes upgrade.
 
-Run it with no command, or with arguments that are not a claudes command, and it
+Run it with no command, or with arguments that are not a Claudes command, and it
 runs claude agents with those arguments. claudes -- ARGS always does, even when
-ARGS starts with a claudes command.
+ARGS starts with a Claudes command.
 
-Bulk commands leave pinned sessions alone unless you name them. Pins are the
-same as Ctrl+T in agent view.`,
+Bulk commands leave pinned sessions alone unless you add --pinned or name them.
+Pins are the same as Ctrl+T in agent view.`,
 		Version:       version.Build(),
 		SilenceUsage:  true,
 		SilenceErrors: true,

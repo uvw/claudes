@@ -63,7 +63,7 @@ func TestANewerClaudeCodeWarnsOnce(t *testing.T) {
 	h.agents.version = "2.9.0"
 
 	h.ok(t, "restart")
-	if n := strings.Count(h.err.String(), "Claude Code 2.9.0 is newer than claudes was tested with"); n != 1 {
+	if n := strings.Count(h.err.String(), "Claude Code 2.9.0 is newer than Claudes was tested with"); n != 1 {
 		t.Fatalf("warned %d times:\n%s", n, h.err)
 	}
 	assertCallsBySession(t, h, []string{"respawn " + alpha.JobID}, []string{"respawn " + beta.JobID})

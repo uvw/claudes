@@ -220,7 +220,7 @@ func plan(d manifest, ids []string) ([]File, []error) {
 			found[shortID(r.SessionID)] = true
 			for _, f := range r.Files {
 				if other, twice := from[f.From]; twice {
-					problems = append(problems, fmt.Errorf("%s went to the trash twice, as %s and %s, so claudes cannot tell which to put back", f.From, other, f.To))
+					problems = append(problems, fmt.Errorf("%s went to the trash twice, as %s and %s, so Claudes cannot tell which to put back", f.From, other, f.To))
 					continue
 				}
 				from[f.From] = f.To
@@ -228,7 +228,7 @@ func plan(d manifest, ids []string) ([]File, []error) {
 				case !exists(f.To):
 					problems = append(problems, fmt.Errorf("%s is no longer in the trash, where it was %s", f.From, f.To))
 				case exists(f.From):
-					problems = append(problems, fmt.Errorf("%s exists, and claudes never replaces it", f.From))
+					problems = append(problems, fmt.Errorf("%s exists, and Claudes never replaces it", f.From))
 				}
 				out = append(out, f)
 			}
@@ -236,7 +236,7 @@ func plan(d manifest, ids []string) ([]File, []error) {
 	}
 	for _, id := range ids {
 		if !found[id] {
-			problems = append(problems, fmt.Errorf("claudes has no record of %s in the trash", id))
+			problems = append(problems, fmt.Errorf("no record of %s in the trash", id))
 		}
 	}
 	slices.SortStableFunc(out, func(a, b File) int {
@@ -355,7 +355,7 @@ func (m Manifest) load() (manifest, error) {
 		return d, fmt.Errorf("%s is not a valid trash record: %w", m.Path, err)
 	}
 	if d.Version > manifestVersion {
-		return d, fmt.Errorf("%s was written by a newer claudes (version %d): update claudes", m.Path, d.Version)
+		return d, fmt.Errorf("%s was written by a newer Claudes (version %d): update Claudes", m.Path, d.Version)
 	}
 	return d, nil
 }

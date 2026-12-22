@@ -36,7 +36,7 @@ func (app *App) sessionImportCommand() *cobra.Command {
 		Short: "Unpack an exported session, with its paths mapped to this machine",
 		Long: `Unpack an archive that claudes session export wrote, so claude --resume finds
 the session here. It lands in --to DIR, or else in the clone of the session's
-git repository that claudes finds in this directory or in one a past session
+git repository that Claudes finds in this directory or in one a past session
 ran in. Without either, it is refused.
 
 Paths in the session's records are mapped to this machine. The rule with the
@@ -48,14 +48,14 @@ longest matching old path wins, and a tie goes to the first of these:
   3. Each --map OLD=NEW, such as --map 'C:\=/mnt/c' for a WSL path.
 
 Separators and drive letters are converted, matching ignores case for a
-session from Windows or macOS, and macOS's /private/var is /var. claudes maps
+session from Windows or macOS, and macOS's /private/var is /var. Claudes maps
 each record's directory, the paths in tool calls' input, such as file_path, and
 the files file history tracks. Message text and tool output keep the old paths,
 and a path no rule matches stays as it was. --dry-run prints the rules and how
 many paths each would map, and writes nothing.
 
 A session id this machine already has is refused, and so is an archive of a
-format this claudes does not know, or with an entry that could land outside
+format this Claudes does not know, or with an entry that could land outside
 the session's directories. Logins, background jobs, and pins do not travel.
 
 --resume (-r) resumes the session in this terminal, or with --bg (-b) in the
@@ -95,7 +95,7 @@ func (app *App) importSession(ctx context.Context, file string, f importFlags) e
 		return refusal(fmt.Errorf("%w. Import it only once, or remove that one first", err))
 	}
 	if list, err := app.Transcripts.List(); err == nil && !transcripts.FolderNamesMatch(list) {
-		if err := app.refuse(app.Transcripts.Dir, []string{"recent sessions live in directories claudes would not name that way"}); err != nil {
+		if err := app.refuse(app.Transcripts.Dir, []string{"recent sessions live in directories Claudes would not name that way"}); err != nil {
 			return err
 		}
 	}
@@ -167,7 +167,7 @@ func (app *App) firstPrompt(ctx context.Context, a *transcripts.Archive, mapper 
 		return prompt, "", nil
 	}
 	note = filepath.Join(filepath.Dir(app.Park.Path), "arrivals", a.Manifest.SessionID+".md")
-	short := "claudes moved this session here from another machine. Before anything else, read " + note +
+	short := "Claudes moved this session here from another machine. Before anything else, read " + note +
 		", which says what changed and holds the handoff note when there is one."
 	if err := app.Agents.CheckPrompt(short); err != nil {
 		return "", "", fmt.Errorf("cannot resume it with what changed as its first prompt, so nothing was imported: %w. Import it without --resume", err)
@@ -189,7 +189,7 @@ func (app *App) importRoot(ctx context.Context, m transcripts.Manifest, to strin
 		return dir, err
 	}
 	if m.Remote == "" {
-		return "", refusal(fmt.Errorf("the session ran in %s, in no git repository with a remote, so claudes cannot find where it goes. Pass --to DIR", m.Cwd))
+		return "", refusal(fmt.Errorf("the session ran in %s, in no git repository with a remote, so Claudes cannot find where it goes. Pass --to DIR", m.Cwd))
 	}
 	return app.checkoutOf(ctx, m.Remote)
 }
@@ -232,7 +232,7 @@ func arrivalPrompt(m transcripts.Manifest, mapper *transcripts.Mapper, cwd strin
 	var b strings.Builder
 	line := func(format string, args ...any) { fmt.Fprintf(&b, format+"\n", args...) }
 	osName := func(goos string) string { return cmp.Or(osNames[goos], goos) }
-	line("claudes moved this session here from another machine. What changed:")
+	line("Claudes moved this session here from another machine. What changed:")
 	line("")
 	line("- The directory was %s and is now %s.", m.Cwd, cwd)
 	if m.OS == runtime.GOOS {
@@ -244,7 +244,7 @@ func arrivalPrompt(m transcripts.Manifest, mapper *transcripts.Mapper, cwd strin
 	for _, r := range mapper.Rules {
 		rules = append(rules, r.Old+" is now "+r.New)
 	}
-	line("- claudes rewrote the paths in tool calls and each record's directory: %s. Message text and tool output still show the old paths.", strings.Join(rules, "; "))
+	line("- Claudes rewrote the paths in tool calls and each record's directory: %s. Message text and tool output still show the old paths.", strings.Join(rules, "; "))
 	if m.Remote != "" || here.remote != "" {
 		line("- The git remote was %s and is now %s.", cmp.Or(m.Remote, "none"), cmp.Or(here.remote, "none"))
 	}

@@ -36,7 +36,7 @@ const (
 
 // SystemRestore is how the system puts back what claudes moved to the trash,
 // or "" when only Manifest can.
-const SystemRestore = "Windows puts back what claudes moved to the Recycle Bin: open it, select the files, and choose Restore."
+const SystemRestore = "Windows puts back what Claudes moved to the Recycle Bin: open it, select the files, and choose Restore."
 
 // Move moves path to the Recycle Bin. Windows deletes an item too big for the
 // Recycle Bin outright, without asking, since claudes cannot show a prompt. It

@@ -156,7 +156,7 @@ func (f File) Load() ([]Entry, error) {
 		return nil, fmt.Errorf("%s is not a valid park file: %w", f.Path, err)
 	}
 	if p.Version > fileVersion {
-		return nil, fmt.Errorf("%s was written by a newer claudes (version %d): update claudes", f.Path, p.Version)
+		return nil, fmt.Errorf("%s was written by a newer Claudes (version %d): update Claudes", f.Path, p.Version)
 	}
 	return p.Sessions, nil
 }

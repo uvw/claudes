@@ -23,7 +23,7 @@ func TestOneClaudesChangesSessionsAtATime(t *testing.T) {
 	}
 
 	h.exits(t, exitBusy, "stop", "api")
-	assertContains(t, h.err.String(), "another claudes is changing sessions")
+	assertContains(t, h.err.String(), "another Claudes is changing sessions")
 	h.ok(t, "restart", "--dry-run", "api")
 	h.ok(t, "ls")
 	if len(h.agents.calls) != 0 {

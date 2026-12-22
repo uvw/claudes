@@ -19,7 +19,7 @@ func (app *App) mcpProfilesCommand() *cobra.Command {
 		Use:   "profiles",
 		Short: "List the MCP profiles in config.yaml and the servers each keeps on",
 		Long: `List the profiles in config.yaml's mcp.profiles and the servers each keeps on.
-A server name that matches no server claudes can find gets a warning: one of
+A server name that matches no server Claudes can find gets a warning: one of
 the current directory's, any directory's in ~/.claude.json, or an installed
 plugin's. Change the profiles with claudes config edit.`,
 		Args: cobra.NoArgs,
@@ -35,7 +35,7 @@ plugin's. Change the profiles with claudes config edit.`,
 			list := mcp.Profiles(app.Config.MCP.Profiles, known)
 			for _, p := range list {
 				for _, s := range p.Unknown {
-					app.warn("claudes: profile %s names %q, which matches no MCP server claudes can find", p.Name, shell.Printable(s))
+					app.warn("claudes: profile %s names %q, which matches no MCP server Claudes can find", p.Name, shell.Printable(s))
 				}
 			}
 			if out != render.Text {

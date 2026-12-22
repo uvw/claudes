@@ -16,17 +16,18 @@ func (app *App) restartCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:     "restart [TARGET...]",
 		Aliases: []string{"respawn"},
-		Short:   "Restart running sessions: the named ones, or all but pinned ones",
+		Short:   "Restart running sessions: those named, or in the background",
 		Long: `Restart running sessions. With targets, restarts exactly those. Without,
-restarts every running background session except pinned ones; --pinned, or
---all as in claude respawn, takes those too.
+restarts every running background session except pinned ones, which --pinned, or
+--all as in claude respawn, takes too, and those that lead an agent team at
+work.
 
 Background sessions are restarted with claude respawn. A session that is busy,
 waiting on a question, or running a shell task comes back idle, so --ping sends
 it a prompt to carry on: it is stopped and resumed with the prompt instead.
 Interactive sessions are left alone unless asked.
 
-Up to --parallel sessions restart at a time. The session running claudes goes
+Up to --parallel sessions restart at a time. The session running Claudes goes
 last, alone, after everything else is printed, because stopping it ends this
 command.
 
