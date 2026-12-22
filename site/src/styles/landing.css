@@ -514,6 +514,18 @@ footer p {
   margin-bottom: 25px;
 }
 
+/* The lines are far enough out for a third column. */
+@media (min-width: 1960px) {
+  section:has(.more) {
+    max-width: none;
+  }
+
+  .more {
+    grid-template-columns: repeat(3, 480px);
+    column-gap: 60px;
+  }
+}
+
 /* draw.ts moves the lines to the page's right edge below this width. */
 @media (max-width: 1399px) {
   main section,

@@ -4,7 +4,7 @@ import Head from "../components/Head.astro";
 import Wordmark from "../components/Wordmark.astro";
 import { type Hole, holeAt, ripples, weightAt } from "../figures/fields.ts";
 import { lineObject } from "../figures/objects.ts";
-import { sheet } from "../figures/sheet.ts";
+import { heroSheet, sheet } from "../figures/sheet.ts";
 import { paths, range, round } from "../figures/svg.ts";
 import { fontLicense } from "../fonts.ts";
 import { more, ways } from "../landing/content.ts";
@@ -18,19 +18,8 @@ import {
 import { BASE, REPO } from "../pages.ts";
 import "../styles/landing.css";
 
-const wideSheet = sheet({
-  count: 28,
-  pinned: [9, 18],
-  y: 825,
-  rise: 325,
-  left: -80,
-  right: 5200,
-  update: 240,
-  restart: 560,
-  pause: 920,
-  resume: 1100,
-  batchGap: 8,
-});
+const hero = heroSheet(1440);
+const wideSheet = sheet(hero);
 const narrowSheet = sheet({
   count: 16,
   pinned: [6],
@@ -128,11 +117,11 @@ const story =
           aria-label={`${story} claudes pause leaves a gap, and claudes resume carries on after it.`}
         >
           <Fragment set:html={paths(wideSheet)} />
-          <text x="240" y="858">2.1.325 is out</text>
-          <text x="560" y="858">claudes restart --outdated --ping</text>
-          <text x="920" y="533">claudes pause</text>
-          <text x="1100" y="533">claudes resume --ping</text>
-          <text x="1100" y="723">pinned, so left alone</text>
+          <text data-event="update" x={hero.update} y="858">2.1.325 is out</text>
+          <text data-event="restart" x={hero.restart} y="858">claudes restart --outdated --ping</text>
+          <text data-event="pause" x={hero.pause} y="533">claudes pause</text>
+          <text data-event="resume" x={hero.resume} y="533">claudes resume --ping</text>
+          <text data-event="resume" x={hero.resume} y="723">pinned, so left alone</text>
         </svg>
         <svg class="sheet narrow" role="img" aria-label={story}>
           <Fragment set:html={paths(narrowSheet)} />
