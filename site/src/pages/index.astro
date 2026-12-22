@@ -58,6 +58,14 @@ const narrowField = still({ x: 0, y: 250, radius: 145 }, 500, -520, 520);
 const wideWaves = `<path d="${ripples({ x: 80, y: 375.5, half: 375, reach: 1025, gap: 10 }, round)}"/><path class="heavy" d="M80 375.5H1180"/>`;
 const narrowWaves = `<path d="${ripples({ x: 20, y: 175.5, half: 175, reach: 290, gap: 7 }, round)}"/><path class="heavy" d="M20 175.5H330"/>`;
 
+/** The printer's trim marks. The top ones belong to the header, whose paper would cover them. */
+const corners = [
+  ["top left", "M0 10.5H7M10.5 0V7"],
+  ["top right", "M8 10.5H15M4.5 0V7"],
+  ["bottom left", "M0 4.5H7M10.5 8V15"],
+  ["bottom right", "M8 4.5H15M4.5 8V15"],
+];
+
 const story =
   "Example sessions drawn as lines, with time running to the right. Claude Code updates, and the lines turn to the old version. claudes restart breaks each one, four at a time, and joins it again on the new version. A pinned session never bends.";
 ---
@@ -71,18 +79,22 @@ const story =
     <a class="skip" href="#main">Skip to content</a>
     <svg class="run" aria-hidden="true"></svg>
     {
-      [
-        ["top left", "M0 10.5H7M10.5 0V7"],
-        ["top right", "M8 10.5H15M4.5 0V7"],
-        ["bottom left", "M0 4.5H7M10.5 8V15"],
-        ["bottom right", "M8 4.5H15M4.5 8V15"],
-      ].map(([corner, d]) => (
+      corners.slice(2).map(([corner, d]) => (
         <svg class={`trim ${corner}`} width="15" height="15" aria-hidden="true">
           <path class="straight" d={d} />
         </svg>
       ))
     }
     <header>
+      <div class="paper"></div>
+      {
+        corners.slice(0, 2).map(([corner, d]) => (
+          <svg class={`trim ${corner}`} width="15" height="15" aria-hidden="true">
+            <path class="straight" d={d} />
+          </svg>
+        ))
+      }
+      <svg class="fold" aria-hidden="true"><path></path></svg>
       <a class="mark" href={BASE} aria-label="claudes">
         <Wordmark x={20} y={50} tail={5200} class="wide" />
         <Wordmark x={10} y={25} tail={2000} class="narrow" />
@@ -99,7 +111,7 @@ const story =
     <main id="main">
       <div class="hero">
         <div class="say">
-          <h1 class="big">A pocketknife for your Claude Code sessions.</h1>
+          <h1 class="big"><span>A pocketknife for your</span> <span>Claude Code sessions.</span></h1>
           <p>
             Claude Code updates, and every session stays on the old version. You reboot, and they
             all die. claudes restarts or parks them in one command, and finds or cleans up the old
@@ -259,10 +271,12 @@ const story =
     <script>
       import { start as copy } from "../landing/copy.ts";
       import { start as draw } from "../landing/draw.ts";
+      import { start as fold } from "../landing/fold.ts";
       import { start as theme } from "../landing/theme.ts";
 
       theme();
       copy();
+      fold();
       draw();
     </script>
   </body>
