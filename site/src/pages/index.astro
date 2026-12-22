@@ -91,6 +91,9 @@ const story =
         <a href="#install">Install</a>
         <a href={`${BASE}guide/`}>Docs</a>
         <a href={REPO}>GitHub</a>
+        <button type="button" class="theme" hidden
+          ><span class="unseen">Switch to </span><b>Dark</b><span class="unseen"> theme</span></button
+        >
       </nav>
     </header>
     <main id="main">
@@ -256,7 +259,9 @@ const story =
     <script>
       import { start as copy } from "../landing/copy.ts";
       import { start as draw } from "../landing/draw.ts";
+      import { start as theme } from "../landing/theme.ts";
 
+      theme();
       copy();
       draw();
     </script>

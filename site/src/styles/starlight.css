@@ -56,8 +56,8 @@
   /* The text gets the room. The side panels keep a fixed width, however wide the window is. */
   --sl-sidebar-width: 15rem;
   --sl-content-width: 66rem;
-  --toc-width: 13.75rem;
-  /* The width "On this page" takes now: none until 80rem, where it stops being a drop-down. */
+  --toc-width: 16rem;
+  /* The width "On this page" takes now: none until 88rem, where it stops being a drop-down. */
   --toc-space: 0rem;
 }
 
@@ -102,7 +102,7 @@
 }
 
 /* Starlight shows the panel from 72rem, which leaves the text too narrow. Keep the drop-down. */
-@media (min-width: 72rem) and (max-width: 79.99rem) {
+@media (min-width: 72rem) and (max-width: 87.99rem) {
   html[data-has-toc] {
     --sl-mobile-toc-height: 3rem;
 
@@ -124,7 +124,7 @@
   }
 }
 
-@media (min-width: 80rem) {
+@media (min-width: 88rem) {
   html[data-has-toc][data-theme] {
     --toc-space: var(--toc-width);
   }

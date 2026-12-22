@@ -207,7 +207,7 @@ header {
   pointer-events: none;
 }
 
-header a {
+header :is(a, button) {
   pointer-events: auto;
 }
 
@@ -425,6 +425,20 @@ button {
 
 button:hover {
   color: var(--ink);
+}
+
+/* The theme switch reads as one more link. */
+.theme {
+  position: relative;
+  color: var(--ink);
+}
+
+.theme b {
+  font-weight: 300;
+}
+
+.theme:hover {
+  text-decoration-style: dashed;
 }
 
 button[hidden] {
