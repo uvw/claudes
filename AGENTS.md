@@ -22,7 +22,7 @@ adds what an agent needs on top of them.
 | Shell completion                                | `internal/cli/app_complete.go`                            |
 | Listing sessions, past sessions, and team leads | `internal/cli/app_sessions.go`                            |
 | Which sessions a bulk command picks             | `internal/selection`, `internal/cli/app_selection.go`     |
-| The session running claudes                     | `internal/selection/host.go`                              |
+| The session running Claudes                     | `internal/selection/host.go`                              |
 | Accounts, `--account`, and per-account stores   | `internal/accounts`, `internal/cli/app_accounts.go`       |
 | cswap's accounts and profiles                   | `internal/cswap`                                          |
 | The `CLAUDE_CONFIG_DIR` each `claude` call gets | `internal/claude/configdir.go`                            |
@@ -40,19 +40,19 @@ adds what an agent needs on top of them.
 | Reading `~/.claude.json`                        | `internal/claude/config.go`                               |
 | Agent view's pins and per-job versions          | `internal/jobs`                                           |
 | The version a running session runs              | `internal/procs`, `internal/cli/app_compat.go`            |
-| Comparing versions, and claudes' own            | `internal/version`                                        |
+| Comparing versions, and Claudes' own            | `internal/version`                                        |
 | The park file                                   | `internal/park`                                           |
 | `config.yaml` and the editor                    | `internal/config`                                         |
 | Reading and copying transcripts                 | `internal/transcripts`                                    |
 | How `session search` matches and ranks          | `internal/transcripts/search.go`                          |
 | Session archives, and mapping paths on import   | `internal/transcripts/archive.go`, `pathmap.go`           |
 | Export's handoff note and import's first prompt | `internal/cli/session_export.go`, `session_import.go`     |
-| The git facts claudes reads, and finding clones | `internal/cli/app_git.go`                                 |
+| The git facts Claudes reads, and finding clones | `internal/cli/app_git.go`                                 |
 | Moving files to the system trash                | `internal/trash`, one file per platform                   |
 | Putting them back, and `trashed.json`           | `internal/trash/manifest.go`                              |
 | Agent teams, task lists, and `team ls` rows     | `internal/teams`                                          |
 | MCP servers and profiles                        | `internal/mcp`                                            |
-| Where claudes keeps its own files               | `internal/paths`, one file per platform                   |
+| Where Claudes keeps its own files               | `internal/paths`, one file per platform                   |
 | Checking directories: within, same, gone        | `internal/paths/dirs.go`                                  |
 | Atomic writes and lock directories              | `internal/files`                                          |
 | Colors, tables, cells, and `-o` formats         | `internal/render`                                         |
@@ -107,7 +107,7 @@ rules 1 and 2, and CI checks rule 5's coverage floor.
 
 ## The owner's sessions
 
-The owner's Claude Code sessions and their claudes install are live work. On the
+The owner's Claude Code sessions and their Claudes install are live work. On the
 owner's machine, run only the commands that "Before you change anything" in
 `skills/claudes/SKILL.md` lists as read-only. Every other command needs the
 owner's yes first, even one the skill lets an agent run when its user asks: that
@@ -146,8 +146,9 @@ heredoc, and never run it through Prettier.
 
 ## Gotchas
 
-1. **`claude stop`, `respawn`, `rm`, `logs`, and `attach` take the short job
-   id.** The full session UUID gets "No job matching". Use `Session.JobID`; the
+1. **Pass `claude stop`, `respawn`, `rm`, `logs`, and `attach` the short job
+   id.** The full session UUID gets "No job matching". `logs` and `attach` take
+   part of a name too, but it can fit several sessions. Use `Session.JobID`; the
    fake in the tests rejects anything else.
 2. **Only background sessions have a job id.** Interactive sessions are stopped
    through `procs.Terminate` and resumed with `claude --resume <session id>`.
@@ -160,17 +161,18 @@ heredoc, and never run it through Prettier.
    `--bg --resume`: Claude Code already wakes a background session with the
    options it started with.
 4. **`~/.claude/jobs/` and `claude agents --json` are not stable Claude Code
-   interfaces.** `internal/compat` checks what claudes reads, and a write
+   interfaces.** `internal/compat` checks what Claudes reads, and a write
    command refuses what it does not recognize. When the weekly Compatibility
    workflow opens an issue, run `claudes doctor`, update `kinds`, `statuses`,
    `commands`, or `flags` in `internal/compat` as needed, refresh the scrubbed
    samples in `internal/compat/testdata` from the run's log, and raise
-   `compat.Tested`.
+   `compat.Tested`. Then check the README's "Today's gaps" table
+   (docs/contributing.md, "Docs").
 5. **`pins.json` must stay byte-compatible with agent view.** It is a JSON array
    indented by two spaces with no trailing newline, written atomically under a
    `pins.json.lock` directory that goes stale after five seconds. Unpinning also
    deletes `jobs/<id>/order`.
-6. **The session running claudes goes last and is never pinged.** Stopping it
+6. **The session running Claudes goes last and is never pinged.** Stopping it
    ends the command, so every report, resume command, and park write must come
    first. The tests model this: `harness.host` cuts all output after the host
    stops.
@@ -180,10 +182,10 @@ heredoc, and never run it through Prettier.
    records the other.
 8. **`claude` runs without the calling session's variables.** `execRunner` drops
    `CLAUDECODE`, `CLAUDE_JOB_DIR`, and the rest of `sessionVars`, so a session
-   claudes starts is not taken for a child of the one claudes runs in. Add any
+   Claudes starts is not taken for a child of the one Claudes runs in. Add any
    new session-scoped variable there.
 9. **Change the park file only through `park.File.Update`.** It holds the park
-   file's lock, so two claudes runs cannot lose each other's entries.
+   file's lock, so two Claudes runs cannot lose each other's entries.
 10. **Every path a table shows goes through `render.DirCell`, every branch
     through `render.BranchCell`, and every table through `app.writeTable`.** A
     path or branch that skips them wraps every row, and
@@ -191,12 +193,12 @@ heredoc, and never run it through Prettier.
     `TestTablesPutBranchesThroughBranchCell` fails.
 11. **Every `claude` call for a session passes its `ConfigDir`, and `~/.claude`
     is reached with `CLAUDE_CONFIG_DIR` unset.** A call without it reaches the
-    account claudes runs as, so it misses the session or acts on another
+    account Claudes runs as, so it misses the session or acts on another
     account's job. Claude Code names its keychain entry after the variable's
     exact value, so setting it to `~/.claude` spelled out logs the call out. The
     fake in `harness_test.go` gives each account of `h.account` its own fake,
     which knows no job of another.
-12. **A transcript record type claudes does not know keeps the session out of
+12. **A transcript record type Claudes does not know keeps the session out of
     `session gc`'s empty, trivial, and headless kinds.** When Claude Code adds a
     type that holds no conversation, add it to `bookkeeping` in
     `internal/transcripts/transcripts.go`, or such sessions pile up.
