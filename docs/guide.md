@@ -384,9 +384,9 @@ records where the session ran
 and the name must end in `.zip`. It defaults to `NAME.claudes.zip` in the
 current directory. An existing file is refused unless you pass `--force`.
 
-It holds everything the session saw, secrets included, and export says so each
-time. Claudes writes the file and stops there. How it travels, and whether you
-encrypt it first, is up to you.
+It holds everything the session saw, secrets included. Claudes writes the file,
+tells you where it is, which session it holds, and that secrets may be in it,
+and stops there. How it travels, and whether you encrypt it first, is up to you.
 
 These stay behind:
 

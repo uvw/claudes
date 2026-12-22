@@ -669,11 +669,12 @@ format it does not know rather than guess at one. A session id already here is
 refused, since two transcripts of one id would read as copies of one session.
 The archive holds whatever the session saw, so export warns about secrets rather
 than filtering them, which no filter does reliably. It is a plain zip, not
-encrypted, by design: Claudes writes the file and stops there (decision 29). The
-user knows whether it goes onto a stick, over SSH, or through a cloud drive, and
-which tool protects it on the way. `--handoff` asks the session itself in a fork
-that `--no-session-persistence` never saves, so the original stays as it was and
-no stray session is left. It costs a model call, so it is opt-in.
+encrypted, by design: Claudes writes the file, says where it is and what it
+holds, and stops there (decision 29). The user knows whether it goes onto a
+stick, over SSH, or through a cloud drive, and which tool protects it on the
+way. `--handoff` asks the session itself in a fork that
+`--no-session-persistence` never saves, so the original stays as it was and no
+stray session is left. It costs a model call, so it is opt-in.
 
 Weighed: rewriting every string that looks like a path, which would change what
 the user and Claude said; leaving paths as they were, which resumes in the old
