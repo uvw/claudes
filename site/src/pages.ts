@@ -30,8 +30,9 @@ export function readRepoFile(path: string): string {
 export interface DocPage {
   /** The page's path under the base, without slashes. */
   slug: string;
-  /** The page's name in the sidebar and in its heading. */
   title: string;
+  /** The page's name in the sidebar and in the links to the next page: one word. */
+  label: string;
   description: string;
   /** Publishes only this `##` section of the file. */
   section?: string;
@@ -48,18 +49,21 @@ export const docPages: Record<string, DocPage> = {
   "docs/install.md": {
     slug: "install",
     title: "Installing claudes",
+    label: "Installation",
     description:
       "Every way to install claudes on macOS, Linux, and Windows, set up your shell, add the agent skill, upgrade, and uninstall.",
   },
   "README.md": {
     slug: "commands",
     title: "Commands",
+    label: "Commands",
     description: "Every claudes command and what it does.",
     section: "Commands",
   },
   "docs/guide.md": {
     slug: "guide",
     title: "Using claudes",
+    label: "Guide",
     description:
       "How claudes names and handles Claude Code sessions, what each kind of command does, and how it keeps work from being lost.",
     objects: {
@@ -74,17 +78,20 @@ export const docPages: Record<string, DocPage> = {
   "docs/reference.md": {
     slug: "reference",
     title: "Reference",
+    label: "Reference",
     description:
       "claudes' output formats, exit codes, configuration, compatibility checks, logging, session archives, and files.",
   },
   "docs/security.md": {
     slug: "security",
     title: "Security",
+    label: "Security",
     description: "How to report a problem in claudes, and how to check a download.",
   },
   "docs/changelog.md": {
     slug: "changelog",
     title: "Changelog",
+    label: "Changelog",
     description: "What each claudes release changed.",
   },
 };

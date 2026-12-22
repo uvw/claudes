@@ -56,8 +56,8 @@
   /* The text gets the room. The side panels keep a fixed width, however wide the window is. */
   --sl-sidebar-width: 15rem;
   --sl-content-width: 66rem;
-  --toc-width: 16rem;
-  /* The width "On this page" takes now: none until 88rem, where it stops being a drop-down. */
+  --toc-width: 13.75rem;
+  /* The width "On this page" takes now: none until 80rem, where it stops being a drop-down. */
   --toc-space: 0rem;
 }
 
@@ -102,7 +102,7 @@
 }
 
 /* Starlight shows the panel from 72rem, which leaves the text too narrow. Keep the drop-down. */
-@media (min-width: 72rem) and (max-width: 87.99rem) {
+@media (min-width: 72rem) and (max-width: 79.99rem) {
   html[data-has-toc] {
     --sl-mobile-toc-height: 3rem;
 
@@ -124,7 +124,7 @@
   }
 }
 
-@media (min-width: 88rem) {
+@media (min-width: 80rem) {
   html[data-has-toc][data-theme] {
     --toc-space: var(--toc-width);
   }
@@ -185,8 +185,18 @@
   padding-inline-end: 3.5rem;
 }
 
-/* Tables: a line under each row, and none between columns. */
+/* Code shows each character as typed: no arrow for ->, and two dashes for two dashes. */
+pre,
+code,
+kbd {
+  font-variant-ligatures: none;
+}
+
+/* Tables: a line under each row, none between columns, and the full width of the text. They wrap
+   rather than scroll, so the keyboard never has to reach a hidden column. */
 .sl-markdown-content table {
+  display: table;
+  width: 100%;
   font-size: var(--sl-text-sm);
   line-height: 1.5;
 }
@@ -194,6 +204,11 @@
 .sl-markdown-content :is(th, td) {
   padding: 0.5rem 1.25rem 0.5rem 0;
   border-bottom: 1px solid var(--line);
+  overflow-wrap: break-word;
+}
+
+.sl-markdown-content :is(th, td):last-child {
+  padding-inline-end: 0;
 }
 
 .sl-markdown-content th {
@@ -206,16 +221,13 @@
   background: none;
 }
 
-/* On a phone a table scrolls sideways before its last column gets too narrow to read. */
-.sl-markdown-content td:last-child {
-  min-width: 10rem;
-}
-
-/* Wide enough that no table scrolls, so their lines can run the width of the text. */
-@media (min-width: 72rem) {
+@media (max-width: 40rem) {
   .sl-markdown-content table {
-    display: table;
-    width: 100%;
+    font-size: 1rem;
+  }
+
+  .sl-markdown-content :is(th, td) {
+    padding-inline-end: 0.75rem;
   }
 }
 
@@ -274,10 +286,6 @@ site-search dialog {
 }
 
 @media (min-width: 50rem) {
-  .sl-markdown-content td:first-child code {
-    white-space: nowrap;
-  }
-
   .doc-object {
     display: block;
     float: right;

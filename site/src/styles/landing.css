@@ -263,10 +263,11 @@ nav {
   fill: var(--dim);
 }
 
-/* Time runs once, along the axis the sessions stand on. */
+/* Time runs once, along the axis the sessions stand on. It starts at the update, so the sessions
+   are there from the first frame. */
 @keyframes time {
   from {
-    clip-path: polygon(-80px 0, -80px 0, -460px 925px, -460px 925px);
+    clip-path: polygon(-80px 0, 580px 0, 200px 925px, -460px 925px);
   }
   to {
     clip-path: polygon(-80px 0, calc(100vw + 360px) 0, calc(100vw - 20px) 925px, -460px 925px);
@@ -279,7 +280,7 @@ nav {
   }
 
   .sheet.wide {
-    animation: time 7s linear;
+    animation: time 4s cubic-bezier(0.2, 0.6, 0.4, 1);
   }
 }
 

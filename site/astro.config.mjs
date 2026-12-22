@@ -1,7 +1,8 @@
 import { satteri } from "@astrojs/markdown-satteri";
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
-import { codeThemes } from "./src/code-theme.ts";
+import { grammars } from "./src/code/grammars.ts";
+import { codeThemes } from "./src/code/theme.ts";
 import { docsForSite } from "./src/markdown/docs-for-site.ts";
 import { BASE, CARD, CARD_ALT, DESCRIPTION, REPO, SITE, docPages } from "./src/pages.ts";
 import { verifyBuild } from "./src/verify-build.ts";
@@ -38,9 +39,12 @@ export default defineConfig({
         SiteTitle: "./src/components/starlight/SiteTitle.astro",
         Footer: "./src/components/starlight/Footer.astro",
       },
-      sidebar: Object.values(docPages).map(({ slug }) => slug),
+      sidebar: Object.values(docPages).map(({ slug, label }) => ({ slug, label })),
       expressiveCode: {
         themes: codeThemes,
+        // The theme's colors are readable as they are, so keep them from being adjusted.
+        minSyntaxHighlightingColorContrast: 0,
+        shiki: { langs: grammars },
         defaultProps: { frame: "none", wrap: false },
         styleOverrides: {
           borderRadius: "0",
