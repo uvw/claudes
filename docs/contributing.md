@@ -299,10 +299,10 @@ and "CI (all green)" needs it, so a site that does not build cannot merge. On
 `main`, `.github/workflows/pages.yaml` builds it again and publishes it
 ([releasing.md](releasing.md#repository-settings)).
 
-`site/package.json` overrides `css-what`, because `svgo`, which Astro pulls in,
-asks for a version with security advisories. Drop the override once
-`npm view svgo dependencies` and `npm view css-select dependencies` ask for
-css-what 8 or later.
+`site/package.json` overrides `css-what` and `domutils`, because `svgo`, which
+Astro pulls in, asks for versions with security advisories. Drop both overrides
+once `npm view svgo dependencies` and `npm view css-select dependencies` ask for
+css-what 8 or later and domutils 4.1 or later.
 
 A pull request that changes only the site is `docs(site)` or `ci(site)`. `feat`
 or `fix` in its title would release a new Claudes with nothing new in it.
